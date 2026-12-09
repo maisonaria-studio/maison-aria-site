@@ -1448,6 +1448,10 @@ function closeAcademy(){ acOv.hidden=true; document.body.classList.remove("lock"
 document.getElementById("ac-x").addEventListener("click",closeAcademy);
 acOv.addEventListener("click",e=>{ if(e.target===acOv) closeAcademy(); if(e.target.closest('a[href^="#"]')) closeAcademy(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !acOv.hidden) closeAcademy(); });
+// Identifiant de la tentative d'achat : un double clic ou un nouvel essai réutilise la même page de paiement Stripe
+const newAcReq=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+let acReq=newAcReq();
+["ac-name","ac-email"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{acReq=newAcReq();}));
 document.getElementById("acform").addEventListener("submit", async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), note=document.getElementById("ac-note"), btn=document.getElementById("ac-btn");
@@ -1457,7 +1461,7 @@ document.getElementById("acform").addEventListener("submit", async e=>{
   if(!document.getElementById("ac-now").checked){ note.hidden=false; note.textContent="Merci de confirmer que tu demandes l'accès immédiat à la formation."; return; }
   btn.disabled=true; note.hidden=false; note.textContent="Ouverture du paiement sécurisé…";
   try{
-    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,cgv:true,immediat:true})});
+    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,cgv:true,immediat:true,requestId:acReq})});
     const j=await r.json().catch(()=>({}));
     if(r.ok && j.url){ location.href=j.url; return; }
     if(!j.fallback){ note.textContent=j.error||"Le paiement n'a pas pu démarrer. Réessaie dans un instant."; btn.disabled=false; return; }

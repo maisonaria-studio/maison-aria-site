@@ -2,8 +2,15 @@ import { loadLearners, saveLearners, newCode } from "./galeries.mjs";
 import { ACADEMY, SITE, LEGAL_FOOTER, euros } from "./stripe.mjs";
 import { escHtml } from "./mail.mjs";
 
-// Une session Stripe payée et qui concerne bien Aria Academy
-export const isPaidAcademy = s => s?.object === "checkout.session" && s.payment_status === "paid" && s.metadata?.produit === ACADEMY.id;
+// Une session Stripe réglée (ou offerte à 100 % par un code promo) et qui concerne bien Aria Academy
+export const isPaidAcademy = s => s?.object === "checkout.session" && s.status === "complete"
+  && ["paid", "no_payment_required"].includes(s.payment_status) && s.metadata?.produit === ACADEMY.id;
+
+// Vérifie que la session achète bien le prix Aria Academy, en euros (session relue chez Stripe avec ses lignes)
+export function matchesAcademyPrice(s) {
+  const items = s.line_items?.data || [];
+  return s.currency === "eur" && items.length === 1 && items[0].price?.id === process.env.STRIPE_PRICE_ID && items[0].quantity === 1;
+}
 
 const buyerEmail = s => String(s.customer_details?.email || s.customer_email || "").trim().toLowerCase();
 
@@ -171,6 +178,13 @@ ${p("Une question ? Réponds simplement à cet e-mail.")}
 </td></tr></table></body></html>`;
 
   return { to: l.email, subject, text, html };
+}
+
+// Paiement différé qui a échoué (ex. virement ou prélèvement refusé) : on prévient Leïssa, aucun accès n'est créé
+export function failedNotice(s) {
+  const email = s.customer_details?.email || s.customer_email || "-";
+  return { to: process.env.NOTIFY_EMAIL || process.env.GMAIL_USER, subject: `Paiement Aria Academy échoué : ${s.metadata?.nom || email}`,
+    text: `Le paiement différé de ${s.metadata?.nom || "-"} (${email}) n'a pas abouti. Aucun accès n'a été créé.\n\nSession Stripe : ${s.id}\nTu peux recontacter la personne pour lui proposer de payer à nouveau.` };
 }
 
 // Petit e-mail pour Leïssa à chaque vente

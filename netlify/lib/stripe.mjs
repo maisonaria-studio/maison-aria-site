@@ -1,75 +1,58 @@
-import crypto from "node:crypto";
+import Stripe from "stripe";
+import { getStore } from "@netlify/blobs";
 
 // ---------- Vente en ligne d'Aria Academy (Stripe Checkout) ----------
-// Variables Netlify : STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (et, facultatif, ACADEMY_PRICE_CENTS)
+// Variables Netlify :
+//   STRIPE_SECRET_KEY      clé restreinte rk_… (Checkout Sessions : écriture ; Prices et Products : lecture)
+//   STRIPE_WEBHOOK_SECRET  secret de signature whsec_… du webhook /api/stripe-webhook
+//   STRIPE_PRICE_ID        prix « Aria Academy » créé dans Stripe (price_…)
+
+export const API_VERSION = "2026-11-18.endive";
+// Étiquette visible dans le tableau de bord Stripe pour suivre ce parcours de paiement
+export const INTEGRATION_ID = "aria-academy-checkout-qzmtrvkd";
 
 export const SITE = (process.env.URL || "https://maisonaria-studio.com").replace(/\/$/, "");
 
 export const ACADEMY = {
   id: "aria-academy",
   name: "Aria Academy · formation IA en ligne",
-  description: "9 modules, 43 leçons, quiz, attestation et communauté Discord. Accès immédiat à l'espace élève.",
-  priceCents: Number(process.env.ACADEMY_PRICE_CENTS || 9700),
+  priceCents: Number(process.env.ACADEMY_PRICE_CENTS || 9700), // affichage et contrôle ; le prix facturé est celui de STRIPE_PRICE_ID
 };
 
 export const LEGAL_FOOTER = "Leïssa Vedel, entrepreneur individuel (EI) · Maison Aria · SIRET 987 978 418 00034 · TVA non applicable, article 293 B du CGI";
 
 export const euros = cents => (cents / 100).toFixed(2).replace(".", ",") + " €";
-export const stripeReady = () => !!process.env.STRIPE_SECRET_KEY;
+export const stripeReady = () => !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID);
 
-// Encode un objet imbriqué au format attendu par l'API Stripe : line_items[0][price_data][currency]=eur
-export function formEncode(obj, prefix = "", out = new URLSearchParams()) {
-  for (const [k, v] of Object.entries(obj)) {
-    if (v === undefined || v === null) continue;
-    const key = prefix ? `${prefix}[${k}]` : k;
-    if (typeof v === "object") formEncode(v, key, out);
-    else out.append(key, String(v));
-  }
-  return out;
+let client;
+export function stripe() {
+  if (!client) client = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: API_VERSION,
+    httpClient: Stripe.createFetchHttpClient(),
+    maxNetworkRetries: 2,
+    appInfo: { name: "MaisonAria-AriaAcademy", url: "https://maisonaria-studio.com" }, // ASCII uniquement : ce nom part dans un en-tête HTTP
+  });
+  return client;
 }
 
-export async function stripeApi(path, { method = "POST", params } = {}) {
-  const headers = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` };
-  let url = `https://api.stripe.com/v1/${path}`, body;
-  if (params && method === "GET") url += "?" + formEncode(params);
-  else if (params) { body = formEncode(params); headers["Content-Type"] = "application/x-www-form-urlencoded"; }
-  const r = await fetch(url, { method, headers, body });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error?.message || `Stripe a répondu ${r.status}`);
-  return j;
-}
+// Tentatives de paiement enregistrées AVANT l'appel à Stripe (même paramètres à chaque nouvel essai)
+export const checkouts = () => getStore({ name: "academy-checkouts", consistency: "strong" });
 
 // Paramètres de la page de paiement Stripe pour un achat d'Aria Academy
-export function checkoutParams({ name, email, consent }) {
-  const meta = { produit: ACADEMY.id, nom: name, consentement: consent };
+export function checkoutParams({ name, email, consent, requestId }) {
+  const meta = { produit: ACADEMY.id, nom: name, consentement: consent, demande: requestId };
   return {
     mode: "payment",
+    ui_mode: "hosted_page",
     locale: "fr",
     customer_email: email,
-    line_items: [{
-      quantity: 1,
-      price_data: { currency: "eur", unit_amount: ACADEMY.priceCents, product_data: { name: ACADEMY.name, description: ACADEMY.description } },
-    }],
+    line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],
     metadata: meta,
     payment_intent_data: { description: ACADEMY.name, metadata: meta },
     invoice_creation: { enabled: true, invoice_data: { description: ACADEMY.name, footer: LEGAL_FOOTER, metadata: meta } },
     allow_promotion_codes: true,
+    integration_identifier: INTEGRATION_ID,
     success_url: `${SITE}/aria-academy/merci/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${SITE}/?acces=1#cat-formations-ia`,
   };
-}
-
-// Vérifie la signature envoyée par Stripe dans l'en-tête « Stripe-Signature » (t=…,v1=…)
-export function verifyStripeSignature(payload, header, secret, toleranceSec = 300, now = Date.now()) {
-  if (!header || !secret) return false;
-  let t = null; const sigs = [];
-  for (const part of String(header).split(",")) {
-    const [k, v] = part.split("=");
-    if (k === "t") t = v; else if (k === "v1" && v) sigs.push(v);
-  }
-  if (!t || !sigs.length) return false;
-  if (Math.abs(now / 1000 - Number(t)) > toleranceSec) return false;
-  const expected = crypto.createHmac("sha256", secret).update(`${t}.${payload}`, "utf8").digest("hex");
-  const a = Buffer.from(expected, "hex");
-  return sigs.some(s => { const b = Buffer.from(s, "hex"); return b.length === a.length && crypto.timingSafeEqual(a, b); });
 }
