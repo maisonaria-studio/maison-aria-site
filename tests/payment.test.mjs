@@ -8,7 +8,7 @@ import path from "node:path";
 import { BlobsServer } from "@netlify/blobs/server";
 import nodemailer from "nodemailer";
 
-const ROOT = process.argv[2];
+const ROOT = path.resolve(process.argv[2] || ".");
 const PRICE = "price_TEST_ACADEMY";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blobs-"));
 const server = new BlobsServer({ directory: dir, token: "tok", port: 0 });
