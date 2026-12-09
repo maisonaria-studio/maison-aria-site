@@ -5,13 +5,13 @@ import nodemailer from "nodemailer";
 
 export const mailReady = () => !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
 
-export async function sendMail({ to, subject, text, html, replyTo }) {
+export async function sendMail({ to, subject, text, html, replyTo, attachments }) {
   const user = process.env.GMAIL_USER;
   const transport = nodemailer.createTransport({
     service: "gmail",
     auth: { user, pass: String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "") },
   });
-  await transport.sendMail({ from: `"Maison Aria" <${user}>`, to, subject, text, html, replyTo: replyTo || user });
+  await transport.sendMail({ from: `"Maison Aria" <${user}>`, to, subject, text, html, attachments, replyTo: replyTo || user });
 }
 
 export const escHtml = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

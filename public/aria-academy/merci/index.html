@@ -51,6 +51,7 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
 .merci{max-width:680px}
 .codebox{margin:22px 0;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(244,241,234,.06)}
 .codebox p{margin:0 0 6px}.codebox .code{font:800 clamp(22px,5vw,30px) var(--display);letter-spacing:.06em;color:var(--orange);margin:6px 0 2px;word-break:break-all}
+.codebox.gift{border:2px solid var(--orange)}.codebox.gift h2{margin:0 0 8px;font:800 22px/1.2 var(--display);color:var(--cream)}.codebox.gift p{color:var(--cream-dim)}
 .wait{display:flex;align-items:center;gap:12px}.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 </style></head>
 <body><header><div class="wrap"><a href="/" aria-label="Maison Aria Studio, accueil"><img src="/logo.png" alt="Maison Aria Studio" width="120" height="68"></a>
@@ -80,7 +81,9 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
         const first = String(j.name || "").trim().split(/\s+/)[0];
         st.innerHTML = `<p class="lead">${first ? esc(first) + ", ton" : "Ton"} accès est prêt. Tu le reçois aussi par e-mail à <b>${esc(j.email)}</b>.</p>
 <div class="codebox"><p>Ton code d'accès</p><p class="code">${esc(j.code)}</p><p class="meta">À utiliser avec ton adresse e-mail sur l'espace élève.</p></div>
-<div class="ctas"><a class="btn" href="${esc(j.link)}">Commencer la formation ↗</a></div>`;
+<div class="ctas"><a class="btn" href="${esc(j.link)}">Commencer la formation ↗</a></div>
+<div class="codebox gift"><p class="eyebrow">Ton cadeau de bienvenue</p><h2>Les 50 prompts qui font gagner du temps</h2><p>50 prompts prêts à copier dans ChatGPT, Claude ou Gemini pour tes clients, tes e-mails, tes réseaux et ton administratif.</p><div class="ctas"><a class="btn alt" href="/formation/cadeau/Aria-Academy_Cadeau-50-prompts.pdf" download>Télécharger mon cadeau ↗</a></div></div>
+<p class="meta"><b>Ton accès est à vie</b> : toutes les mises à jour et les nouvelles leçons sont incluses, même si le prix augmente.</p>`;
         return;
       }
     } catch (_) {}

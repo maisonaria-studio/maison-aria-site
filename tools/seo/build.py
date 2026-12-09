@@ -334,9 +334,9 @@ course = {"@context": "https://schema.org", "@type": "Course", "name": "Aria Aca
 course = {k: v for k, v in course.items() if v is not None}
 mods = "".join(f'<div class="mod"><h3>Module {i + 1} · {e(m["title"])}</h3><ol>{"".join(f"<li>{e(l["title"])}</li>" for l in m["lessons"])}</ol></div>' for i, m in enumerate(MODS))
 body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne · Aria Academy</p><h1>{e(A["h1"])}</h1>
-<p class="lead">{e(A["lead"])}</p><div class="price"><small>Accès immédiat</small><b>{e(it["price"])}</b></div>
+<p class="lead">{e(A["lead"])}</p><div class="price"><small>Accès à vie</small><b>{e(it["price"])}</b></div>
 <div class="ctas"><a class="btn" href="/?acces=1#cat-formations-ia">Acheter la formation ↗</a><a class="btn alt" href="/formation/">Espace élève</a></div>
-<p class="meta">{len(MODS)} modules · {nb_l} leçons écrites et vidéo · {A["fiches"]} fiches pratiques à télécharger · communauté Discord</p></article>
+<p class="meta">{len(MODS)} modules · {nb_l} leçons écrites et vidéo · {A["fiches"]} fiches pratiques à télécharger · communauté Discord · accès à vie, mises à jour comprises</p></article>
 <section class="grid2"><div><h2>À qui s’adresse la formation ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["qui"])}</ul></div>
 <div><h2>Ce que vous saurez faire</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["resultats"])}</ul></div></section>
 <section><h2>Le programme en {len(MODS)} modules</h2><div class="mods">{mods}</div></section>

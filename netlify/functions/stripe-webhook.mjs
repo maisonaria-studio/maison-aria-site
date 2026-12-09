@@ -1,5 +1,5 @@
 import { verifyStripeSignature } from "../lib/stripe.mjs";
-import { isPaidAcademy, fulfillSession, markMailed, accessEmail, saleNotice } from "../lib/academy-order.mjs";
+import { isPaidAcademy, fulfillSession, markMailed, accessEmail, saleNotice, giftAttachment } from "../lib/academy-order.mjs";
 import { sendMail, mailReady } from "../lib/mail.mjs";
 
 // Stripe appelle cette adresse après chaque paiement : création du code d'accès + e-mail à l'élève.
@@ -22,7 +22,9 @@ export default async req => {
     const { learner, learners } = await fulfillSession(s);
     if (learner.mailed) return ok("déjà traité");
     if (!mailReady()) throw new Error("GMAIL_USER ou GMAIL_APP_PASSWORD manquant");
-    await sendMail(accessEmail(learner, s));
+    const gift = await giftAttachment();
+    if (!gift) console.error("cadeau PDF injoignable : e-mail envoyé avec le lien seulement");
+    await sendMail({ ...accessEmail(learner, s), attachments: gift ? [gift] : undefined });
     await markMailed(learners, learner);
     try { await sendMail(saleNotice(learner, s)); } catch (e) { console.error("notification", e.message); }
     return ok();
