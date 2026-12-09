@@ -334,8 +334,8 @@ course = {"@context": "https://schema.org", "@type": "Course", "name": "Aria Aca
 course = {k: v for k, v in course.items() if v is not None}
 mods = "".join(f'<div class="mod"><h3>Module {i + 1} · {e(m["title"])}</h3><ol>{"".join(f"<li>{e(l["title"])}</li>" for l in m["lessons"])}</ol></div>' for i, m in enumerate(MODS))
 body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne · Aria Academy</p><h1>{e(A["h1"])}</h1>
-<p class="lead">{e(A["lead"])}</p><div class="price"><small>À partir de</small><b>{e(it["price"])}</b></div>
-<div class="ctas"><a class="btn" href="/?acces=1#cat-formations-ia">Demander mon accès ↗</a><a class="btn alt" href="/formation/">Espace élève</a></div>
+<p class="lead">{e(A["lead"])}</p><div class="price"><small>Accès immédiat</small><b>{e(it["price"])}</b></div>
+<div class="ctas"><a class="btn" href="/?acces=1#cat-formations-ia">Acheter la formation ↗</a><a class="btn alt" href="/formation/">Espace élève</a></div>
 <p class="meta">{len(MODS)} modules · {nb_l} leçons écrites et vidéo · {A["fiches"]} fiches pratiques à télécharger · communauté Discord</p></article>
 <section class="grid2"><div><h2>À qui s’adresse la formation ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["qui"])}</ul></div>
 <div><h2>Ce que vous saurez faire</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["resultats"])}</ul></div></section>
@@ -345,7 +345,7 @@ body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne
 <section><h2>Pourquoi apprendre à automatiser ?</h2><div class="prose">{"".join(f"<p>{e(p)}</p>" for p in A["pourquoi"])}<p>Pour un premier aperçu de la méthode, lisez le guide <a href="/guides/automatiser-son-entreprise-avec-l-ia/">Automatiser son entreprise avec l’IA sans coder</a>. Pour aller plus loin : <a href="/guides/chatgpt-entreprise-usages-concrets/">20 usages concrets de ChatGPT en entreprise</a>, <a href="/guides/comment-ecrire-un-bon-prompt/">comment écrire un bon prompt</a>, <a href="/guides/zapier-make-n8n-comparatif/">Zapier, Make ou n8n</a> et <a href="/guides/ai-act-formation-ia-obligatoire/">la formation à l’IA est-elle obligatoire ?</a></p></div></section>
 {fq}
 <section><h2>Préférez-vous être accompagné en présentiel ?</h2><div class="cards">{card(ITEMS["formation-personnalisee"])}{card(ITEMS["audit-ia"])}{card(ITEMS["workflow-ia"])}</div></section>
-{band("Prêt à automatiser votre entreprise ?", "Demandez votre accès à Aria Academy : vous recevez vos identifiants par e-mail.", "/?acces=1#cat-formations-ia", "Demander mon accès ↗")}</main>
+{band("Prêt à automatiser votre entreprise ?", "Achetez Aria Academy en ligne : vous recevez vos identifiants par e-mail dès le paiement validé.", "/?acces=1#cat-formations-ia", "Acheter la formation ↗")}</main>
 """
 write(path, head(A["title"], A["meta"], path, [course, cr_ld, fq_ld]) + header("/aria-academy/") + body + footer())
 

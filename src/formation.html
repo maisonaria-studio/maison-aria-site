@@ -220,6 +220,15 @@ $("lform").addEventListener("submit", async e=>{
 });
 $("logout").addEventListener("click",()=>{ try{localStorage.removeItem("ma-learner");}catch(_){} location.reload(); });
 $("menuBtn").addEventListener("click",()=>$("toc").classList.toggle("open"));
+// Lien envoyé par e-mail après l'achat : /formation/#email=…&code=… (connexion directe)
+{ const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("email") && h.get("code")) {
+    AUTH = { email: h.get("email").trim(), code: h.get("code").trim() };
+    try { localStorage.setItem("ma-learner", JSON.stringify(AUTH)); } catch(_) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    if ($("l-email")) $("l-email").value = AUTH.email;
+    if ($("l-code")) $("l-code").value = AUTH.code;
+  } }
 if (AUTH) enter().catch(()=>{ $("login").hidden=false; });
 
 const lessons = () => DATA.course.modules.flatMap((m,mi)=>m.lessons.map((l,li)=>({...l, module:m.title, mi, li})));
