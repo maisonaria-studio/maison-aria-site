@@ -69,6 +69,7 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   assert.equal(p.mode, "payment"); assert.equal(p.metadata.produit, "aria-academy"); assert.equal(p.invoice_creation.enabled, true);
   assert.match(p.invoice_creation.invoice_data.footer, /293 B/); assert.match(p.integration_identifier, /^aria-academy-checkout-[a-z]{8}$/);
   assert.equal(p.payment_method_types, undefined, "moyens de paiement dynamiques");
+  assert.deepEqual(p.adaptive_pricing, { enabled: false }, "prix en euros uniquement");
   assert.equal(p.success_url, "https://maisonaria-studio.com/aria-academy/merci/?session_id={CHECKOUT_SESSION_ID}");
   console.log("✓ paramètres de la session (prix Stripe, facture, étiquette, moyens de paiement dynamiques)");
 }

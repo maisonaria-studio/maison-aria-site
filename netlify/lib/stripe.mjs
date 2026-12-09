@@ -51,6 +51,7 @@ export function checkoutParams({ name, email, consent, requestId }) {
     payment_intent_data: { description: ACADEMY.name, metadata: meta },
     invoice_creation: { enabled: true, invoice_data: { description: ACADEMY.name, footer: LEGAL_FOOTER, metadata: meta } },
     allow_promotion_codes: true,
+    adaptive_pricing: { enabled: false }, // prix toujours affiché et facturé en euros (CGV et factures en euros)
     integration_identifier: INTEGRATION_ID,
     success_url: `${SITE}/aria-academy/merci/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${SITE}/?acces=1#cat-formations-ia`,
