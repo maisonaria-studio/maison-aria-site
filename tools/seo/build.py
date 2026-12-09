@@ -302,7 +302,7 @@ for s, g in GUIDES.items():
            "datePublished": g.get("date", "2026-10-10"), "dateModified": g.get("date", "2026-10-10"), "image": SITE + "/og-image.png", "mainEntityOfPage": SITE + path, "inLanguage": "fr-FR"}
     rel_cards = "".join(f'<a class="card" href="/guides/{r}/"><b>{e(GUIDES[r]["h1"])}</b><span>{e(short(GUIDES[r]["lead"]))}</span><em>Lire le guide</em></a>' for r in g.get("related", []) if r in GUIDES)
     rel = f'<section><h2>À lire aussi</h2><div class="cards">{rel_cards}</div></section>' if rel_cards else ""
-    bnd = band("Apprenez à utiliser l’IA dans votre entreprise", "Aria Academy, la formation en ligne pour automatiser sans coder : accessible dès 390 €.", "/aria-academy/", "Découvrir la formation ↗") if g.get("cat") == "ia" else band()
+    bnd = band("Apprenez à utiliser l’IA dans votre entreprise", "Aria Academy, la formation en ligne pour automatiser sans coder : accessible dès 97 €.", "/aria-academy/", "Découvrir la formation ↗") if g.get("cat") == "ia" else band()
     body = f"""<main class="wrap">{cr}<article class="prose"><p class="eyebrow">Guide</p><h1>{e(g["h1"])}</h1><p class="lead">{e(g["lead"])}</p>
 <p class="meta">Par Leïssa Vedel, fondatrice de Maison Aria · mis à jour le {datetime.date.fromisoformat(g.get("date", "2026-10-10")).strftime("%d/%m/%Y")}</p>
 {g["body"]}</article>{fq}{rel}{bnd}</main>

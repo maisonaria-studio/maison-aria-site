@@ -97,7 +97,7 @@ EXPERTISES = {
         "Aria Academy est une formation en ligne en 9 modules pour identifier ses tâches répétitives, les transformer en processus clairs et les automatiser avec l'IA, sans coder. La formation personnalisée, elle, se déroule en présentiel dans le Var et porte directement sur vos outils et vos cas concrets."],
  points=["Des méthodes concrètes, appliquées à l'entreprise","Aucune compétence technique requise","Leçons écrites, vidéos, fiches pratiques et exercices","Communauté d'entraide sur Discord pour Aria Academy"],
  faq=[("Quelle formation choisir ?","Aria Academy si vous voulez avancer à votre rythme en ligne ; la formation personnalisée si vous préférez un accompagnement en présentiel sur vos propres dossiers."),
-      ("Combien coûte la formation ?","Aria Academy est à partir de 390 € et la formation personnalisée à partir de 490 €."),
+      ("Combien coûte la formation ?","Aria Academy est à partir de 97 € et la formation personnalisée à partir de 490 €."),
       ("Faut-il un abonnement payant à ChatGPT ?","Non, la plupart des exercices sont réalisables avec des offres gratuites."),
       ("Combien de temps dure Aria Academy ?","La formation compte 9 modules et 43 leçons, soit environ 15 heures dont 8 heures de pratique, à suivre à votre rythme ; chaque module se termine par un quiz, et la formation par une attestation vérifiable.")]),
 }
