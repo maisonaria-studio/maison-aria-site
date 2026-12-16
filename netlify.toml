@@ -7,6 +7,13 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Adresse courte pour la bio et les stories Instagram : les visites sont comptées à part des publicités
+[[redirects]]
+  from = "/ia"
+  to = "/formation-ia/?utm_source=instagram&utm_medium=bio&utm_campaign=bio&utm_content=bio-instagram"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/prestations/formation-ia-en-ligne/"
   to = "/aria-academy/"
