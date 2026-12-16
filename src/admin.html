@@ -508,8 +508,8 @@ function renderAvis(){
   $("avListe").innerHTML = AV.avis.length ? [...AV.avis].sort((a,b)=>ordre[a.statut]-ordre[b.statut]).map(a=>`<div class="card" data-id="${esc(a.id)}">
     <p style="margin:0 0 8px;font-weight:600">${nom[a.statut]} · ${a.note} sur 5 · ${esc(a.prenom)}${a.metier?", "+esc(a.metier):""}</p>
     <p style="margin:0 0 10px;white-space:pre-line">${esc(a.texte)}</p>
-    <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Reçu le ${jourFr(a.recu)}${a.maj?`, modifié le ${jourFr(a.maj)}`:""}. Accès ${a.offert?"offert":"acheté"} le ${jourFr(a.achat)}.${a.motif?` Raison du refus : ${esc(a.motif)}`:""}</p>
-    <div class="actions">${a.statut!=="publie"?`<button class="btn" type="button" data-v="publie">Publier</button>`:""}${a.statut!=="refuse"?`<button class="btn ghost" type="button" data-v="refuse">Refuser</button>`:""}<button class="btn ghost" type="button" data-v="offert">Marquer « accès ${a.offert?"acheté":"offert"} »</button><button class="btn ghost" type="button" data-v="supprimer">Supprimer</button></div></div>`).join("")
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Reçu le ${jourFr(a.recu)}${a.maj?`, modifié le ${jourFr(a.maj)}`:""}. Accès ${a.offert?"offert":"acheté"} le ${jourFr(a.achat)}.${a.proche?" Proche de Leïssa, hors moyenne.":""}${a.motif?` Raison du refus : ${esc(a.motif)}`:""}</p>
+    <div class="actions">${a.statut!=="publie"?`<button class="btn" type="button" data-v="publie">Publier</button>`:""}${a.statut!=="refuse"?`<button class="btn ghost" type="button" data-v="refuse">Refuser</button>`:""}<button class="btn ghost" type="button" data-v="offert">Marquer « accès ${a.offert?"acheté":"offert"} »</button><button class="btn ghost" type="button" data-v="proche">${a.proche?"Retirer":"Ajouter"} la mention « proche »</button><button class="btn ghost" type="button" data-v="supprimer">Supprimer</button></div></div>`).join("")
     : `<div class="card"><p style="margin:0;color:var(--muted)">Aucun avis pour l'instant. Envoie ton premier lien ci-dessous.</p></div>`;
   $("avEleves").innerHTML = !AV.eleves.length ? `<tr><td style="padding:32px;text-align:center;color:var(--muted)">Aucun élève sans avis.</td></tr>`
     : `<thead><tr><th>Élève</th><th>Accès</th><th>Leçons faites</th><th>Demande</th><th></th></tr></thead><tbody>`+AV.eleves.map(l=>`<tr data-code="${esc(l.code)}"><td><b>${esc(l.name||l.email)}</b><br><span style="color:var(--muted)">${esc(l.email)}</span></td><td>${l.offert?"Offert":"Acheté"}</td><td>${l.lecons}</td><td>${l.demande?"Envoyée le "+jourFr(l.demande):"Pas encore"}</td><td><div class="actions"><button class="btn" type="button" data-v="demander">Envoyer la demande</button><button class="btn ghost" type="button" data-v="copier">Copier le lien</button></div></td></tr>`).join("")+"</tbody>";
@@ -523,6 +523,7 @@ $("tabAvis").addEventListener("click", async e=>{
     if (v==="publie") { b.disabled=true; await api({action:"setAvis",id,statut:"publie"}); }
     if (v==="refuse") { const motif=prompt("Raison du refus, envoyée à l'élève. Une mauvaise note n'est pas une raison valable."); if(!motif) return; await api({action:"setAvis",id,statut:"refuse",motif}); }
     if (v==="offert") await api({action:"setAvis",id,offert:!a.offert});
+    if (v==="proche") await api({action:"setAvis",id,proche:!a.proche});
     if (v==="supprimer") { if(!confirm("Supprimer définitivement cet avis ? À faire seulement si son auteur le demande.")) return; await api({action:"deleteAvis",id}); }
     await loadAvis();
   } catch(err){ b.disabled=false; alert(err.message); }

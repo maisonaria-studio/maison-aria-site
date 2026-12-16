@@ -78,6 +78,7 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     <label class="f"><span>Ton avis</span><small>Qu’as-tu mis en place ? Qu’est-ce que ça a changé dans tes journées ? Qu’est-ce qui t’a manqué ?</small><textarea id="a-texte" maxlength="800"></textarea></label>
     <label class="f"><span>Ton prénom</span><input type="text" id="a-prenom" maxlength="40" autocomplete="given-name"></label>
     <label class="f"><span>Ton activité</span><small>Facultatif. Par exemple : photographe, fleuriste, artisan.</small><input type="text" id="a-metier" maxlength="60" autocomplete="organization-title"></label>
+    <label class="c"><input type="checkbox" id="a-proche"><span>Je suis de la famille ou un proche de Leïssa. Ce sera indiqué à côté de mon avis.</span></label>
     <label class="c"><input type="checkbox" id="a-ok"><span>J’accepte que mon prénom, mon activité, ma note et mon texte soient publiés sur maisonaria-studio.com.</span></label>
     <button class="btn" type="submit" id="a-btn">Envoyer mon avis</button>
     <p class="msg" id="a-msg" role="status"></p>
@@ -93,6 +94,7 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
       <li><b>Bons ou mauvais.</b> Les avis critiques sont publiés comme les autres, sans retouche du texte ni de la note.</li>
       <li><b>Ce qui est refusé.</b> Les propos injurieux ou illégaux, les données personnelles d’un tiers, la publicité et les textes sans rapport avec la formation. L’auteur reçoit la raison par e-mail et peut corriger son avis.</li>
       <li><b>Contrepartie.</b> Rien n’est payé ni offert en échange d’un bon avis. Quand l’accès à la formation a été offert, la mention « accès offert » s’affiche à côté de l’avis.</li>
+      <li><b>Les proches.</b> Une personne de l’entourage de Leïssa peut donner son avis si elle a vraiment suivi la formation avec son propre accès. La mention « proche de Leïssa » s’affiche, et sa note ne compte pas dans la moyenne.</li>
       <li><b>Délais et ordre.</b> Publication dans les 7 jours, affichage pendant 3 ans au plus, du plus récent au plus ancien. Chaque avis porte sa date de publication et le mois où l’élève a reçu son accès.</li>
       <li><b>Modifier ou retirer.</b> Tu peux modifier ton avis ici à tout moment : la nouvelle version est relue, puis remplace l’ancienne. Pour le retirer, écris à <a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a>.</li>
     </ul>
@@ -113,7 +115,7 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     const j = await call({});
     $("id").hidden = true; $("avis").hidden = false;
     $("a-prenom").value = j.prenom || "";
-    if (j.avis) { $("a-metier").value = j.avis.metier || ""; $("a-texte").value = j.avis.texte; document.querySelector(`[name=note][value="${j.avis.note}"]`).checked = true; $("a-btn").textContent = "Modifier mon avis"; }
+    if (j.avis) { $("a-metier").value = j.avis.metier || ""; $("a-texte").value = j.avis.texte; $("a-proche").checked = j.avis.proche; document.querySelector(`[name=note][value="${j.avis.note}"]`).checked = true; $("a-btn").textContent = "Modifier mon avis"; }
   };
   // Lien reçu par e-mail (#email=…&code=…), ou élève déjà connecté sur cet appareil
   const h = new URLSearchParams(location.hash.slice(1));
@@ -133,7 +135,7 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     const note = document.querySelector("[name=note]:checked"), b = $("a-btn"), m = $("a-msg");
     m.textContent = ""; b.disabled = true;
     try {
-      await call({ note: note ? +note.value : 0, texte: $("a-texte").value, prenom: $("a-prenom").value, metier: $("a-metier").value, accord: $("a-ok").checked });
+      await call({ note: note ? +note.value : 0, texte: $("a-texte").value, prenom: $("a-prenom").value, metier: $("a-metier").value, proche: $("a-proche").checked, accord: $("a-ok").checked });
       $("avis").hidden = true; $("haut").hidden = true; $("fin").hidden = false; $("fin").focus(); scrollTo(0, 0);
     } catch (x) { m.textContent = err(x); b.disabled = false; }
   });

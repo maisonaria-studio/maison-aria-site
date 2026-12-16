@@ -135,6 +135,7 @@ export default async req => {
       const store = avis(), a = await store.get(String(body.id || ""), { type: "json" });
       if (!a) return json({ error: "Avis introuvable" }, 404);
       if (typeof body.offert === "boolean") a.offert = body.offert;
+      if (typeof body.proche === "boolean") a.proche = body.proche;
       if (body.statut === "publie") { a.statut = "publie"; a.publie = a.publie || new Date().toISOString(); a.motif = ""; }
       if (body.statut === "refuse") {
         const motif = String(body.motif || "").trim().slice(0, 300);

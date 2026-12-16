@@ -13,13 +13,13 @@ export default async req => {
   const r = await findLearner(b.email, b.code);
   if (r.error) return json({ error: r.error }, r.status);
   const store = avis(), key = avisKey(r.learner), old = await store.get(key, { type: "json" });
-  if (b.texte === undefined) return json({ prenom: old?.prenom || String(r.learner.name || "").trim().split(/\s+/)[0] || "", avis: old ? { metier: old.metier, note: old.note, texte: old.texte, statut: old.statut } : null });
+  if (b.texte === undefined) return json({ prenom: old?.prenom || String(r.learner.name || "").trim().split(/\s+/)[0] || "", avis: old ? { metier: old.metier, note: old.note, texte: old.texte, proche: !!old.proche, statut: old.statut } : null });
   const c = readAvis(b, r.learner, old);
   if (c.error) return json({ error: c.error }, 400);
   await store.setJSON(key, c.avis);
   if (mailReady()) {
     const a = c.avis;
-    await sendMail({ to: process.env.GMAIL_USER, subject: `Nouvel avis à relire : ${a.note}/5 de ${a.prenom}`, text: `${a.prenom}${a.metier ? ", " + a.metier : ""} · ${a.note}/5${a.offert ? " · accès offert" : ""}\n\n${a.texte}\n\nÀ publier ou refuser dans les 7 jours : ${SITE}/admin/ (onglet Avis)` }).catch(e => console.error("E-mail avis", e?.message));
+    await sendMail({ to: process.env.GMAIL_USER, subject: `Nouvel avis à relire : ${a.note}/5 de ${a.prenom}`, text: `${a.prenom}${a.metier ? ", " + a.metier : ""} · ${a.note}/5${a.offert ? " · accès offert" : ""}${a.proche ? " · proche" : ""}\n\n${a.texte}\n\nÀ publier ou refuser dans les 7 jours : ${SITE}/admin/ (onglet Avis)` }).catch(e => console.error("E-mail avis", e?.message));
   }
   return json({ ok: true });
 };

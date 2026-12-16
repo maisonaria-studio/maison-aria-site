@@ -21,7 +21,7 @@ export function readAvis(b, l, old) {
   if (a.texte.length < 30) return { error: "Écris au moins une phrase : ce que tu as fait, ce qui a changé ou ce qui t'a manqué." };
   if (b.accord !== true) return { error: "Coche la case pour autoriser la publication." };
   const now = new Date().toISOString();
-  return { avis: { id: avisKey(l), ...a, offert: old?.offert ?? isOffered(l), achat: l.created || now.slice(0, 10), recu: old?.recu || now, maj: old ? now : null, publie: old?.publie || null, statut: "attente", motif: "" } };
+  return { avis: { id: avisKey(l), ...a, offert: old?.offert ?? isOffered(l), proche: b.proche === true, achat: l.created || now.slice(0, 10), recu: old?.recu || now, maj: old ? now : null, publie: old?.publie || null, statut: "attente", motif: "" } };
 }
 
 export async function allAvis() {
@@ -33,8 +33,9 @@ export async function allAvis() {
 // Ce que voit le public : uniquement les avis publiés, sans e-mail ni code
 export async function publicAvis() {
   const rows = (await allAvis()).filter(a => a.statut === "publie" && Date.now() - new Date(a.publie) < MAX_AGE);
-  const n = rows.length;
-  return { n, moyenne: n ? Math.round(rows.reduce((t, a) => t + a.note, 0) / n * 10) / 10 : null, avis: rows.map(({ prenom, metier, note, texte, offert, achat, publie, maj }) => ({ prenom, metier, note, texte, offert, achat, publie: publie.slice(0, 10), maj: maj && maj > publie ? maj.slice(0, 10) : null })) };
+  // La moyenne ne compte pas les proches de Leïssa : leurs avis sont affichés, avec ce lien indiqué
+  const n = rows.length, notes = rows.filter(a => !a.proche).map(a => a.note);
+  return { n, notes: notes.length, moyenne: notes.length ? Math.round(notes.reduce((t, x) => t + x, 0) / notes.length * 10) / 10 : null, avis: rows.map(({ prenom, metier, note, texte, offert, proche, achat, publie, maj }) => ({ prenom, metier, note, texte, offert, proche: !!proche, achat, publie: publie.slice(0, 10), maj: maj && maj > publie ? maj.slice(0, 10) : null })) };
 }
 
 const page = (titre, corps) => `<div style="background:#F4F1EA;padding:28px 14px;font:16px/1.6 'Helvetica Neue',Arial,sans-serif;color:#071A8C"><div style="max-width:560px;margin:auto;background:#fff;border-radius:14px;padding:28px"><h1 style="font-size:24px;line-height:1.2;margin:0 0 16px">${titre}</h1>${corps}<p style="margin:24px 0 0">Leïssa<br>Maison Aria</p></div></div>`;

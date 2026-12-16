@@ -252,6 +252,7 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   await adm({ action: "askAvis", code: "ARIA-BBBB-2222" }); assert.equal(sent.at(-1).to, "marc@x.fr"); assert.match(sent.at(-1).text, /ARIA-BBBB-2222/);
   await post({ ...ok, email: "marc@x.fr", code: "ARIA-BBBB-2222", prenom: "Marc", note: 2 }); L = await (await adm({ action: "listAvis" })).json(); const m = L.avis.find(a => a.prenom === "Marc"); assert.equal(m.offert, true);
   await adm({ action: "setAvis", id: m.id, statut: "publie" }); P = await pub(); assert.equal(P.avis[0].offert, true); assert.equal(P.moyenne, 2);
+  await adm({ action: "setAvis", id: m.id, proche: true }); P = await pub(); assert.equal(P.n, 1); assert.equal(P.avis[0].proche, true); assert.equal(P.notes, 0); assert.equal(P.moyenne, null); // proche : affiché, hors moyenne
   console.log("✓ avis : code d'élève obligatoire, relecture, refus motivé, accès offert signalé, aucune donnée privée publiée");
 }
 

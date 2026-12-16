@@ -206,7 +206,7 @@ footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;
     <p class="sub">4 minutes, avec ma voix et mon écran : monte le son. Tu vois comment l’IA rédige la réponse et te l’envoie pour relecture. C’est une vraie leçon de la formation, la même que celle des élèves.</p>
     <div class="lesson">
       <video id="video" controls playsinline preload="none" poster="lecon-devis.webp" width="1280" height="720">
-        <source src="lecon-devis-voix.mp4" type="video/mp4">
+        <source src="lecon-devis-v3.mp4" type="video/mp4">
         <track kind="captions" srclang="fr" label="Français" src="lecon-devis.vtt">
       </video>
       <p class="note">L’IA prépare, tu relis et tu envoies. Le client ne reçoit rien sans toi.</p>
@@ -395,10 +395,10 @@ footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;
   fetch("/api/avis").then(r => r.json()).then(d => {
     if (!d.n) return;
     const jour = x => new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), mois = x => new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-    $("avis-t").textContent = d.n > 1 ? `${String(d.moyenne).replace(".", ",")} sur 5, d’après ${d.n} avis.` : "Le premier avis est arrivé.";
+    $("avis-t").textContent = d.notes > 1 ? `${String(d.moyenne).replace(".", ",")} sur 5, d’après ${d.notes} avis.` : "Les premiers retours."; 
     const li = a => { const l = document.createElement("li"), q = document.createElement("q"), p = document.createElement("p"), i = document.createElement("small");
       q.textContent = a.texte; p.textContent = `${a.prenom}${a.metier ? ", " + a.metier : ""}`;
-      i.textContent = `${a.note} sur 5. Accès ${a.offert ? "offert" : "acheté"} en ${mois(a.achat)}, avis publié le ${jour(a.publie)}${a.maj ? `, modifié le ${jour(a.maj)}` : ""}.`;
+      i.textContent = `${a.note} sur 5. ${a.proche ? "Proche de Leïssa. " : ""}Accès ${a.offert ? "offert" : "acheté"} en ${mois(a.achat)}, avis publié le ${jour(a.publie)}${a.maj ? `, modifié le ${jour(a.maj)}` : ""}.`;
       p.append(i); l.append(q, p); return l; };
     $("avis-l").append(...d.avis.slice(0, 4).map(li));
     if (d.avis.length > 4) { $("avis-plus").hidden = false; $("avis-plus").onclick = () => { $("avis-l").append(...d.avis.slice(4).map(li)); $("avis-plus").hidden = true; }; }
