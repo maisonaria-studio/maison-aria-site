@@ -245,7 +245,7 @@ td .mini.sure{background:var(--danger);color:#fff}
       <label style="font-weight:600;font-size:15px">Période<select id="tDays"><option value="7">7 jours</option><option value="14" selected>14 jours</option><option value="30">30 jours</option><option value="90">90 jours</option></select></label>
     </div>
     <div class="card" style="margin-bottom:20px">
-      <div class="fgrid"><label>Dépensé en pub sur la période (€)<input id="tCost" type="number" min="0" step="1" placeholder="Ex. 70"></label><div class="actions"><p id="tCall" style="margin:0;font-weight:600"></p></div></div>
+      <div class="fgrid"><label>Dépense affichée par Meta sur la période (€)<input id="tCost" type="number" min="0" step="1" placeholder="Ex. 70"></label><div class="actions"><p id="tCall" style="margin:0;font-weight:600"></p></div></div>
     </div>
     <div class="tbl"><table id="tTable"></table></div>
     <p style="color:var(--muted);font-size:14px;margin-top:14px">Une ligne par publicité, d'après son nom dans Meta. Les visites sont comptées sans cookie : une personne qui revient compte deux fois.</p>
@@ -493,10 +493,10 @@ async function loadTunnel(){ tunnel = (await api({action:"funnel",days:+$("tDays
 function renderTunnel(){
   const sum=k=>tunnel.reduce((a,r)=>a+r[k],0), v=sum("vue"), s=sum("vente"), ca=sum("ca"), cost=+$("tCost").value||0, pc=(a,b)=>b?(a/b*100).toFixed(1).replace(".",",")+" %":"-";
   $("tStats").textContent = `${v} visite${v>1?"s":""} · ${s} vente${s>1?"s":""} · ${Math.round(ca)} €`;
-  // Seuils calculés sur environ 75 € net par vente à 97 €
-  const cpa = s ? cost/s : 0;
-  $("tCall").textContent = !cost ? "Indique ta dépense Meta pour savoir quoi faire." : !s ? (cost>=140 ? "140 € sans vente : arrête la pub et retravaille la page ou l'offre." : "Pas encore de vente : laisse tourner jusqu'à 140 €.")
-    : cpa<40 ? `${Math.round(cpa)} € par vente : augmente le budget de 20 %, puis attends 4 jours.` : cpa<=75 ? `${Math.round(cpa)} € par vente : garde ce budget et améliore la page.` : `${Math.round(cpa)} € par vente : tu perds de l'argent, coupe la pub.`;
+  // Coût réel = montant affiché par Meta + 3 % de frais France, puis 20 % de TVA à autoliquider. Seuils pour environ 70 € net par vente à 97 €
+  const cpa = s ? cost/s : 0, reel = n => Math.round(n*1.236), dit = `${Math.round(cpa)} € par vente affichés, ${reel(cpa)} € réels`;
+  $("tCall").textContent = !cost ? "Indique ta dépense Meta pour savoir quoi faire." : !s ? (cost>=140 ? `${reel(cost)} € réels sans vente : arrête la pub et retravaille la page ou l'offre.` : `${reel(cost)} € réels, pas encore de vente : laisse tourner jusqu'à 140 € affichés.`)
+    : cpa<40 ? `${dit} : augmente le budget de 20 %, puis attends 4 jours.` : cpa<=55 ? `${dit} : garde ce budget et améliore la page.` : `${dit} : tu perds de l'argent, coupe la pub.`;
   $("tTable").innerHTML = !tunnel.length ? `<tr><td style="padding:32px;text-align:center;color:var(--muted)">Aucune visite sur cette période.</td></tr>`
     : `<thead><tr><th>Publicité</th><th>Visites</th><th>Leçon lancée</th><th>Paiement ouvert</th><th>E-mails</th><th>Ventes</th><th>Visite → vente</th><th>Encaissé</th></tr></thead><tbody>`+tunnel.map(r=>`<tr><td><b>${esc(r.ad)}</b></td><td>${r.vue}</td><td>${r.lecon}</td><td>${r.paiement}</td><td>${r.email}</td><td><b>${r.vente}</b></td><td>${pc(r.vente,r.vue)}</td><td>${Math.round(r.ca)} €</td></tr>`).join("")+"</tbody>";
 }
