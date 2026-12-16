@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donner mon avis sur Aria Academy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A22AE">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Madefor Display";src:url(/fonts/madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Madefor Text";src:url(/fonts/madefor-text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --blue:#0A22AE;--deep:#071A8C;--cream:#F4F1EA;--paper:#FFFDF8;--orange:#F0993F;--orange-h:#FFAD57;--ink:#16237A;--mute:#4A5590;--cream-dim:#CFD6F5;--line:#D9D3C5;--line-blue:#3349C4;--error:#A3260F;
+  --display:"Madefor Display","Helvetica Neue",Arial,sans-serif;--text:"Madefor Text","Helvetica Neue",Arial,sans-serif;
+  --r:14px;--pill:999px;--wrap:1120px;--gap:clamp(64px,9vw,112px);--shadow:0 18px 50px rgb(7 26 140 / .28);--veil:rgb(7 26 140 / .96);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,fieldset{margin:0}ul{padding:0;list-style:none}fieldset{border:0;padding:0;min-width:0}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:26px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:680px;margin-inline:auto;padding-inline:20px}
+header{background:var(--blue);padding-block:16px}header a{display:inline-block}header img{display:block;width:76px;height:auto}
+main{padding-block:48px 72px}
+.sub{margin-top:16px;color:var(--mute)}
+form{display:grid;gap:24px;margin-top:36px}
+label.f span,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
+label.f small{display:block;font-size:15px;color:var(--mute);margin:-4px 0 8px}
+input[type=text],input[type=email],textarea{width:100%;min-height:54px;padding:12px 16px;border:1.5px solid var(--mute);border-radius:10px;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--text)}
+textarea{min-height:170px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline-offset:1px;border-color:var(--blue)}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px}
+.notes label{position:relative;cursor:pointer}
+.notes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.notes b{display:grid;place-items:center;min-height:56px;border:1.5px solid var(--mute);border-radius:10px;background:var(--paper);font:800 22px/1 var(--display)}
+.notes input:hover+b{border-color:var(--blue)}.notes input:checked+b{background:var(--blue);border-color:var(--blue);color:var(--cream)}
+.notes input:focus-visible+b{outline:3px solid var(--orange);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;max-width:360px;margin-top:8px;font-size:15px;color:var(--mute)}
+label.c{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5;cursor:pointer}
+label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 28px;border:0;border-radius:var(--pill);background:var(--orange);color:var(--deep);font:700 17px/1.2 var(--text);text-decoration:none;text-align:center;cursor:pointer;transition:transform .18s ease,background-color .18s ease}
+.btn:hover{background:var(--orange-h);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:var(--line);color:var(--mute);cursor:progress;transform:none}
+.btn{justify-self:start;background:var(--blue);color:var(--cream)}.btn:hover{background:var(--deep)}
+@media(max-width:520px){.btn{width:100%}}
+.msg{font-weight:600;color:var(--error)}.msg:empty{display:none}
+.done{background:var(--blue);color:var(--cream);border-radius:20px;padding:32px}.done p{margin-top:12px}.done a{color:var(--cream)}
+.regles{margin-top:72px;padding-top:32px;border-top:1px solid var(--line)}
+.regles ul{display:grid;gap:12px;margin-top:20px;font-size:16px;color:var(--mute)}.regles b{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/formation-ia/"><img src="/logo.png" alt="Maison Aria" width="120" height="68"></a></div></header>
+<main class="wrap">
+  <div id="haut">
+    <h1>Ton avis sur Aria Academy</h1>
+    <p class="sub">Deux minutes suffisent. Dis ce qui t’a servi et ce qui t’a manqué : les deux m’aident, et les deux sont publiés.</p>
+  </div>
+
+  <form id="id" novalidate hidden>
+    <label class="f"><span>Ton e-mail d’élève</span><input type="email" id="i-email" autocomplete="email" inputmode="email"></label>
+    <label class="f"><span>Ton code d’accès</span><small>Il commence par ARIA. Tu le trouves dans l’e-mail qui t’a donné accès à la formation.</small><input type="text" id="i-code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <button class="btn" type="submit">Continuer</button>
+    <p class="msg" id="i-msg" role="status"></p>
+  </form>
+
+  <form id="avis" novalidate hidden>
+    <fieldset><legend>Ta note</legend>
+      <div class="notes"><label><input type="radio" name="note" value="1" aria-label="1 sur 5"><b>1</b></label><label><input type="radio" name="note" value="2" aria-label="2 sur 5"><b>2</b></label><label><input type="radio" name="note" value="3" aria-label="3 sur 5"><b>3</b></label><label><input type="radio" name="note" value="4" aria-label="4 sur 5"><b>4</b></label><label><input type="radio" name="note" value="5" aria-label="5 sur 5"><b>5</b></label></div>
+      <p class="ends"><span>Déçu</span><span>Très satisfait</span></p>
+    </fieldset>
+    <label class="f"><span>Ton avis</span><small>Qu’as-tu mis en place ? Qu’est-ce que ça a changé dans tes journées ? Qu’est-ce qui t’a manqué ?</small><textarea id="a-texte" maxlength="800"></textarea></label>
+    <label class="f"><span>Ton prénom</span><input type="text" id="a-prenom" maxlength="40" autocomplete="given-name"></label>
+    <label class="f"><span>Ton activité</span><small>Facultatif. Par exemple : photographe, fleuriste, artisan.</small><input type="text" id="a-metier" maxlength="60" autocomplete="organization-title"></label>
+    <label class="c"><input type="checkbox" id="a-ok"><span>J’accepte que mon prénom, mon activité, ma note et mon texte soient publiés sur maisonaria-studio.com.</span></label>
+    <button class="btn" type="submit" id="a-btn">Envoyer mon avis</button>
+    <p class="msg" id="a-msg" role="status"></p>
+  </form>
+
+  <div class="done" id="fin" hidden tabindex="-1"><h2>Merci, ton avis est bien arrivé</h2><p>Je le lis et je le publie dans les 7 jours. Pour le modifier plus tard, reviens simplement sur cette page.</p><p><a href="/formation/">Retourner à ma formation</a></p></div>
+
+  <section class="regles" id="regles">
+    <h2>Comment fonctionnent les avis</h2>
+    <ul>
+      <li><b>Qui peut écrire.</b> Seuls les élèves d’Aria Academy, reconnus par leur e-mail et leur code d’accès personnel. Un seul avis par élève.</li>
+      <li><b>Le contrôle.</b> Chaque avis est lu avant d’être publié. Maison Aria peut contacter son auteur par e-mail.</li>
+      <li><b>Bons ou mauvais.</b> Les avis critiques sont publiés comme les autres, sans retouche du texte ni de la note.</li>
+      <li><b>Ce qui est refusé.</b> Les propos injurieux ou illégaux, les données personnelles d’un tiers, la publicité et les textes sans rapport avec la formation. L’auteur reçoit la raison par e-mail et peut corriger son avis.</li>
+      <li><b>Contrepartie.</b> Rien n’est payé ni offert en échange d’un bon avis. Quand l’accès à la formation a été offert, la mention « accès offert » s’affiche à côté de l’avis.</li>
+      <li><b>Délais et ordre.</b> Publication dans les 7 jours, affichage pendant 3 ans au plus, du plus récent au plus ancien. Chaque avis porte sa date de publication et le mois où l’élève a reçu son accès.</li>
+      <li><b>Modifier ou retirer.</b> Tu peux modifier ton avis ici à tout moment : la nouvelle version est relue, puis remplace l’ancienne. Pour le retirer, écris à <a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a>.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let auth = null;
+  const call = async extra => {
+    const r = await fetch("/api/avis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...auth, ...extra }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "L’envoi n’a pas marché. Réessaie dans un instant.");
+    return j;
+  };
+  const err = e => e.name === "TypeError" ? "Connexion impossible. Réessaie dans un instant." : e.message;
+  const ouvrir = async () => {
+    const j = await call({});
+    $("id").hidden = true; $("avis").hidden = false;
+    $("a-prenom").value = j.prenom || "";
+    if (j.avis) { $("a-metier").value = j.avis.metier || ""; $("a-texte").value = j.avis.texte; document.querySelector(`[name=note][value="${j.avis.note}"]`).checked = true; $("a-btn").textContent = "Modifier mon avis"; }
+  };
+  // Lien reçu par e-mail (#email=…&code=…), ou élève déjà connecté sur cet appareil
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("email") && h.get("code")) { auth = { email: h.get("email").trim(), code: h.get("code").trim() }; history.replaceState(null, "", location.pathname); }
+  else { try { const s = JSON.parse(localStorage.getItem("ma-learner") || "null"); if (s && s.email && s.code) auth = { email: s.email, code: s.code }; } catch (_) {} }
+  if (auth) ouvrir().catch(() => { $("i-email").value = auth.email; $("id").hidden = false; }); else $("id").hidden = false;
+
+  $("id").addEventListener("submit", async e => {
+    e.preventDefault();
+    auth = { email: $("i-email").value.trim(), code: $("i-code").value.trim() };
+    $("i-msg").textContent = "";
+    if (!auth.email || !auth.code) { $("i-msg").textContent = "Indique ton e-mail et ton code d’accès."; return; }
+    try { await ouvrir(); } catch (x) { $("i-msg").textContent = err(x); }
+  });
+  $("avis").addEventListener("submit", async e => {
+    e.preventDefault();
+    const note = document.querySelector("[name=note]:checked"), b = $("a-btn"), m = $("a-msg");
+    m.textContent = ""; b.disabled = true;
+    try {
+      await call({ note: note ? +note.value : 0, texte: $("a-texte").value, prenom: $("a-prenom").value, metier: $("a-metier").value, accord: $("a-ok").checked });
+      $("avis").hidden = true; $("haut").hidden = true; $("fin").hidden = false; $("fin").focus(); scrollTo(0, 0);
+    } catch (x) { m.textContent = err(x); b.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

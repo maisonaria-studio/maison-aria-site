@@ -225,5 +225,35 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   await purge(Date.now() + 366 * D); assert.equal(await leads().get(leadKey("hugo@x.fr"), { type: "json" }), null); assert.equal((await leads().get(l.key, { type: "json" })).stop, true);
   console.log("✓ mini-série : 3 e-mails, désinscription, acheteurs exclus, effacement après un an");
 }
+// Avis des élèves : seulement avec un code valide, relus avant publication, mention « accès offert » automatique
+{
+  const avisFn = (await imp("netlify/functions/avis.mjs")).default, adminFn = (await imp("netlify/functions/admin.mjs")).default;
+  process.env.ADMIN_PASSWORD = "mdp-test";
+  const post = b => avisFn(new Request("https://x/api/avis", { method: "POST", body: JSON.stringify(b) })), pub = async () => (await avisFn(new Request("https://x/api/avis"))).json();
+  const adm = b => adminFn(new Request("https://x/api/admin", { method: "POST", headers: { authorization: "Bearer mdp-test" }, body: JSON.stringify(b) }));
+  const ls = await loadLearners();
+  ls.push({ code: "ARIA-AAAA-1111", name: "Inès Roux", email: "ines@x.fr", created: "2026-12-01", active: true, done: [], paid: { amount: 9700 } }, { code: "ARIA-BBBB-2222", name: "Marc Petit", email: "marc@x.fr", created: "2026-12-05", active: true, done: [] });
+  await saveLearners(ls);
+  const ok = { email: "ines@x.fr", code: "aria aaaa 1111", prenom: "Inès", metier: "Fleuriste", note: 4, texte: "J'ai monté l'atelier devis en une matinée, il m'a manqué un exemple pour le mariage.", accord: true };
+  assert.equal((await post({ ...ok, code: "ARIA-FAUX-0000" })).status, 401);
+  for (const bad of [{ note: 6 }, { texte: "Top" }, { accord: false }, { prenom: " " }]) assert.equal((await post({ ...ok, ...bad })).status, 400);
+  const avant = sent.length;
+  assert.equal((await post(ok)).status, 200); assert.equal(sent.length, avant + 1); assert.match(sent.at(-1).subject, /4\/5 de Inès/);
+  assert.equal((await pub()).n, 0); // pas en ligne avant relecture
+  assert.equal((await adminFn(new Request("https://x/api/admin", { method: "POST", body: JSON.stringify({ action: "listAvis" }) }))).status, 401);
+  let L = await (await adm({ action: "listAvis" })).json(); const id = L.avis[0].id;
+  assert.equal(L.avis[0].offert, false); assert.ok(L.eleves.some(e => e.email === "marc@x.fr" && e.offert && e.lien.includes("/avis/#email=marc%40x.fr")));
+  await adm({ action: "setAvis", id, statut: "publie" });
+  let P = await pub(); assert.equal(P.n, 1); assert.equal(P.moyenne, 4); assert.equal(P.avis[0].achat, "2026-12-01"); assert.ok(!JSON.stringify(P).includes("ines@x.fr") && !JSON.stringify(P).includes("AAAA"));
+  assert.equal((await post({ ...ok, note: 5 })).status, 200); assert.equal((await pub()).n, 0); // modifié : relu de nouveau, toujours un seul avis
+  await adm({ action: "setAvis", id, statut: "publie" }); assert.equal((await pub()).n, 1);
+  assert.equal((await adm({ action: "setAvis", id, statut: "refuse" })).status, 400); // refus sans raison impossible
+  await adm({ action: "setAvis", id, statut: "refuse", motif: "Le texte cite un client par son nom." }); assert.equal(sent.at(-1).to, "ines@x.fr"); assert.match(sent.at(-1).text, /cite un client/); assert.equal((await pub()).n, 0);
+  await adm({ action: "askAvis", code: "ARIA-BBBB-2222" }); assert.equal(sent.at(-1).to, "marc@x.fr"); assert.match(sent.at(-1).text, /ARIA-BBBB-2222/);
+  await post({ ...ok, email: "marc@x.fr", code: "ARIA-BBBB-2222", prenom: "Marc", note: 2 }); L = await (await adm({ action: "listAvis" })).json(); const m = L.avis.find(a => a.prenom === "Marc"); assert.equal(m.offert, true);
+  await adm({ action: "setAvis", id: m.id, statut: "publie" }); P = await pub(); assert.equal(P.avis[0].offert, true); assert.equal(P.moyenne, 2);
+  console.log("✓ avis : code d'élève obligatoire, relecture, refus motivé, accès offert signalé, aucune donnée privée publiée");
+}
+
 await server.stop();
 console.log("\nTous les tests sont passés.");

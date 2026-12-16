@@ -98,6 +98,14 @@ h1{font-size:clamp(38px,6.1vw,66px)}
 .fit li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:2px;background:var(--orange)}
 @media(min-width:860px){.fit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 
+/* Avis */
+.avis ul{display:grid;gap:40px;margin-block:40px 32px}
+.avis li{border-top:2px solid var(--blue);padding-top:20px}
+.avis li q{display:block;quotes:none;font:500 clamp(18px,1.9vw,22px)/1.5 var(--display);white-space:pre-line}
+.avis li p{margin-top:16px;font-weight:600}.avis li small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.avis button.link{background:none;border:0;color:var(--blue);font:600 17px var(--text);cursor:pointer;margin-bottom:24px}
+@media(min-width:860px){.avis ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}}
+
 /* Achat */
 .buy{display:grid;gap:40px;align-items:start}
 .price{font:800 clamp(72px,13vw,132px)/.95 var(--display);letter-spacing:-.045em;color:var(--orange)}
@@ -248,7 +256,16 @@ footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;
   </div>
 </section>
 
-<!-- AVIS : dès que tu as de vrais avis d'élèves, ajoute ici une section avec leur prénom, leur métier et leur texte exact. -->
+<!-- Avis des élèves : remplis par /api/avis, la section reste cachée tant qu'aucun avis n'est publié -->
+<section class="light avis" id="avis" hidden>
+  <div class="wrap">
+    <h2>Ce que les élèves en disent</h2>
+    <p class="sub" id="avis-t"></p>
+    <ul id="avis-l"></ul>
+    <button class="link" type="button" id="avis-plus" hidden>Lire tous les avis</button>
+    <p class="note">Avis écrits par des élèves reconnus par leur code d’accès, relus avant publication, du plus récent au plus ancien. <a href="/avis/#regles">Comment ça marche</a></p>
+  </div>
+</section>
 
 <section id="acheter">
   <div class="wrap buy">
@@ -373,6 +390,20 @@ footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;
     } catch (_) { stop("Connexion impossible. Vérifie ta connexion et réessaie."); }
   });
   addEventListener("pageshow", e => { if (e.persisted) { $("a-btn").disabled = false; $("a-msg").textContent = ""; } });
+
+  // Avis publiés
+  fetch("/api/avis").then(r => r.json()).then(d => {
+    if (!d.n) return;
+    const jour = x => new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), mois = x => new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    $("avis-t").textContent = d.n > 1 ? `${String(d.moyenne).replace(".", ",")} sur 5, d’après ${d.n} avis.` : "Le premier avis est arrivé.";
+    const li = a => { const l = document.createElement("li"), q = document.createElement("q"), p = document.createElement("p"), i = document.createElement("small");
+      q.textContent = a.texte; p.textContent = `${a.prenom}${a.metier ? ", " + a.metier : ""}`;
+      i.textContent = `${a.note} sur 5. Accès ${a.offert ? "offert" : "acheté"} en ${mois(a.achat)}, avis publié le ${jour(a.publie)}${a.maj ? `, modifié le ${jour(a.maj)}` : ""}.`;
+      p.append(i); l.append(q, p); return l; };
+    $("avis-l").append(...d.avis.slice(0, 4).map(li));
+    if (d.avis.length > 4) { $("avis-plus").hidden = false; $("avis-plus").onclick = () => { $("avis-l").append(...d.avis.slice(4).map(li)); $("avis-plus").hidden = true; }; }
+    $("avis").hidden = false;
+  }).catch(() => {});
 
   // Les 5 prompts
   $("lead").addEventListener("submit", async e => {

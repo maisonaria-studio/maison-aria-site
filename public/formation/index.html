@@ -249,6 +249,7 @@ function renderToc(){
     ${DATA.course.final?.length?`<div class="mod final"><h3><small>Validation</small>Évaluation et attestation</h3>
       <button type="button" class="les quiz${qz("final").passed?" ok":""}${cur==="q:final"?" cur":""}" data-l="q:final"><i>${qz("final").passed?"✓":"?"}</i>Évaluation finale${qz("final").best!=null?`<small>${qz("final").best} %</small>`:""}</button>
       <button type="button" class="les${DATA.learner.certificate?" ok":""}${cur==="cert"?" cur":""}" data-l="cert"><i>${DATA.learner.certificate?"✓":"🎓"}</i>Mon attestation</button></div>`:""}
+    <div class="group">Ton retour compte : <a href="/avis/">donner mon avis</a></div>
     ${DATA.course.groupUrl?`<div class="group">Des questions ? <a href="${esc(DATA.course.groupUrl)}" target="_blank" rel="noopener">Rejoindre le groupe d'accompagnement ↗</a></div>`:""}
     ${DATA.learner.expires?`<div class="group" style="color:var(--muted)">Accès valable jusqu'au ${new Date(DATA.learner.expires+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</div>`:""}`;
 }
@@ -379,7 +380,7 @@ async function showCert(){
     <p>Compétences : comprendre l'IA et ses limites, cartographier et documenter ses processus, utiliser les assistants IA, créer des automatisations sans code, connecter l'IA à ses outils, mesurer les gains.</p>
     <div class="meta"><span>Délivrée le<b>${new Date(c.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</b></span><span>Score moyen<b>${c.average} %</b></span><span>N° d'attestation<b>${esc(c.id)}</b></span><span>Vérifier<b>maisonaria-studio.com/formation/verifier</b></span></div></div></div>`;
   L.innerHTML = `<span class="crumb">Validation de la formation</span><h1>Mon attestation</h1>
-    ${c ? certHtml(c) + `<div class="foot" style="max-width:1000px"><span style="color:var(--muted)">Astuce : dans la fenêtre d'impression, choisis « Enregistrer au format PDF ».</span><button class="btn orange" type="button" id="printCert">Télécharger / imprimer (PDF)</button></div>`
+    ${c ? certHtml(c) + `<div class="foot" style="max-width:1000px"><span style="color:var(--muted)">Astuce : dans la fenêtre d'impression, choisis « Enregistrer au format PDF ».</span><button class="btn orange" type="button" id="printCert">Télécharger / imprimer (PDF)</button></div><p style="max-width:1000px;margin-top:20px">Tu as terminé toute la formation. <a href="/avis/">Dis-moi ce que tu en as pensé</a>, deux minutes suffisent.</p>`
       : `<div class="body"><p>Ton attestation se débloque quand les trois conditions sont remplies :</p></div>
         <ul class="checks"><li class="${nDone===all.length?"ok":""}"><i>${nDone===all.length?"✓":""}</i>Toutes les leçons terminées · ${nDone} / ${all.length}</li>
         <li class="${nQuiz===mods.length?"ok":""}"><i>${nQuiz===mods.length?"✓":""}</i>Tous les quiz de module validés · ${nQuiz} / ${mods.length}</li>

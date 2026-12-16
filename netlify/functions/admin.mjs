@@ -1,5 +1,7 @@
 import { loadEvents, saveEvents, photos, json, isAdmin, slug, files, loadCourse, saveCourse, loadLearners, saveLearners, newCode } from "../lib/galeries.mjs";
 import { funnelStats } from "../lib/funnel.mjs";
+import { avis, avisKey, avisLink, allAvis, isOffered, askEmail, refusedEmail } from "../lib/avis.mjs";
+import { sendMail, mailReady } from "../lib/mail.mjs";
 
 // Actions de l'espace dédié (protégées par ADMIN_PASSWORD)
 export default async req => {
@@ -121,6 +123,40 @@ export default async req => {
     case "deleteLearner": {
       await saveLearners((await loadLearners()).filter(x => x.code !== body.code));
       return json({ ok: true });
+    }
+
+    // ----- Avis des élèves -----
+    case "listAvis": {
+      const [rows, learners] = await Promise.all([allAvis(), loadLearners()]);
+      const done = new Set(rows.map(a => a.id));
+      return json({ avis: rows, eleves: learners.filter(l => l.active !== false && !done.has(avisKey(l))).map(l => ({ code: l.code, name: l.name, email: l.email, created: l.created, offert: isOffered(l), lecons: (l.done || []).length, demande: l.avisDemande || null, lien: avisLink(l) })) });
+    }
+    case "setAvis": {
+      const store = avis(), a = await store.get(String(body.id || ""), { type: "json" });
+      if (!a) return json({ error: "Avis introuvable" }, 404);
+      if (typeof body.offert === "boolean") a.offert = body.offert;
+      if (body.statut === "publie") { a.statut = "publie"; a.publie = a.publie || new Date().toISOString(); a.motif = ""; }
+      if (body.statut === "refuse") {
+        const motif = String(body.motif || "").trim().slice(0, 300);
+        if (motif.length < 5) return json({ error: "Indique la raison du refus : elle est envoyée à l'élève." }, 400);
+        a.statut = "refuse"; a.motif = motif;
+        const l = (await loadLearners()).find(x => avisKey(x) === a.id);
+        if (l && mailReady()) await sendMail(refusedEmail(l, motif));
+      }
+      await store.setJSON(a.id, a);
+      return json({ ok: true, avis: a });
+    }
+    case "deleteAvis":
+      await avis().delete(String(body.id || ""));
+      return json({ ok: true });
+    case "askAvis": {
+      const learners = await loadLearners(), l = learners.find(x => x.code === body.code);
+      if (!l) return json({ error: "Élève introuvable" }, 404);
+      if (!mailReady()) return json({ error: "L'envoi d'e-mails n'est pas configuré" }, 503);
+      await sendMail(askEmail(l));
+      l.avisDemande = new Date().toISOString().slice(0, 10);
+      await saveLearners(learners);
+      return json({ ok: true, demande: l.avisDemande });
     }
 
     case "getCourse":
