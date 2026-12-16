@@ -17,11 +17,6 @@
   to = "/aria-academy/"
   status = 301
 
-[[redirects]]
-  from = "/formation-ia"
-  to = "/aria-academy/"
-  status = 301
-
 [[headers]]
   for = "/formation/*"
   [headers.values]
@@ -43,3 +38,13 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+[[headers]]
+  for = "/formation-ia/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

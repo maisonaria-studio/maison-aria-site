@@ -756,10 +756,11 @@ footer small{color:var(--cream-dim);font-size:14px}
 <!-- Bandeau de consentement -->
 <div class="cc" id="cc" hidden role="dialog" aria-labelledby="cc-title" aria-describedby="cc-desc">
   <h2 id="cc-title">Vos choix sur les cookies</h2>
-  <p id="cc-desc">Ce site n'utilise ni publicité ni mesure d'audience. Avec votre accord, il affiche les publications Instagram de Maison Aria, ce qui permet à Instagram et à son prestataire de recueillir des données sur votre navigation. <a href="#cookies">En savoir plus</a></p>
+  <p id="cc-desc">Avec votre accord, ce site affiche les publications Instagram de Maison Aria et mesure l'efficacité de ses publicités avec Meta. Ces services recueillent alors des données sur votre navigation. Sans votre accord, rien n'est chargé. <a href="#cookies">En savoir plus</a></p>
   <div class="cc-prefs" id="cc-prefs" hidden>
     <div class="cc-row"><div><b>Nécessaires</b><span>Mémorisent vos choix. Toujours actifs.</span></div><label class="sw"><input type="checkbox" checked disabled aria-label="Cookies nécessaires, toujours actifs"><i></i></label></div>
     <div class="cc-row"><div><b>Contenus Instagram</b><span>Affichage des fils @maisonaria_studio et @maisonaria_visuals.</span></div><label class="sw"><input type="checkbox" id="cc-social" aria-label="Autoriser les contenus Instagram"><i></i></label></div>
+    <div class="cc-row"><div><b>Mesure des publicités</b><span>Savoir si les publicités Aria Academy sur Instagram sont utiles (Meta).</span></div><label class="sw"><input type="checkbox" id="cc-ads" aria-label="Autoriser la mesure des publicités"><i></i></label></div>
   </div>
   <div class="cc-btns">
     <button type="button" id="cc-refuse">Tout refuser</button>
@@ -821,6 +822,8 @@ footer small{color:var(--cream-dim);font-size:14px}
   <li><b>Demande de devis ou de contact :</b> nom, e-mail, téléphone et entreprise (facultatifs), prestation souhaitée, message.</li>
   <li><b>Commande de photos :</b> nom, e-mail, téléphone (facultatif), événement, références des photos choisies, message.</li>
   <li><b>Formation en ligne (Aria Academy) :</b> nom, e-mail, code d'accès, date de fin d'accès, leçons terminées et date de dernière connexion.</li>
+  <li><b>Série d'e-mails « 5 prompts » :</b> adresse e-mail, date d'inscription et e-mails déjà envoyés.</li>
+  <li><b>Mesure des publicités, uniquement avec votre accord :</b> identifiants des cookies Meta, adresse IP, navigateur et, en cas d'achat, adresse e-mail sous forme d'empreinte (SHA-256) et montant.</li>
   <li><b>Relation client :</b> échanges par e-mail, devis, factures, informations nécessaires à la réalisation de la prestation.</li>
   <li><b>Photographies et vidéos :</b> images réalisées lors d'événements ou de prestations, sur lesquelles des personnes peuvent être identifiables.</li>
   <li><b>Données techniques :</b> l'hébergeur enregistre des journaux de connexion (adresse IP, date, pages consultées) pour assurer la sécurité du site.</li>
@@ -836,6 +839,8 @@ footer small{color:var(--cream-dim);font-size:14px}
     <tr><td>Présenter et proposer à la vente les photos d'événements dans les galeries</td><td>Intérêt légitime de Maison Aria, avec possibilité de retrait sur simple demande</td></tr>
     <tr><td>Présenter des réalisations dans le portfolio et sur les réseaux sociaux</td><td>Accord du client ou de la personne photographiée</td></tr>
     <tr><td>Afficher les publications Instagram sur le site</td><td>Votre consentement (bandeau cookies)</td></tr>
+    <tr><td>Envoyer la série d'e-mails « 5 prompts », dont le dernier présente Aria Academy</td><td>Votre consentement, retiré en un clic dans chaque e-mail</td></tr>
+    <tr><td>Mesurer l'efficacité des publicités Aria Academy</td><td>Votre consentement (bandeau cookies)</td></tr>
     <tr><td>Sécurité du site</td><td>Intérêt légitime</td></tr>
   </tbody>
 </table></div>
@@ -847,6 +852,8 @@ footer small{color:var(--cream-dim);font-size:14px}
   <li>Comptes de formation en ligne : pendant la durée de l'accès, puis 3 ans.</li>
   <li>Devis signés, factures et pièces comptables : 10 ans (article L123-22 du Code de commerce).</li>
   <li>Photos des galeries d'événements : <span data-l="galerieDuree"></span> après l'événement, sauf demande de retrait anticipé.</li>
+  <li>Série d'e-mails « 5 prompts » : 1 an après l'inscription, ou jusqu'à votre désinscription.</li>
+  <li>Données techniques de mesure d'un achat : effacées dès que la vente est enregistrée, et au plus tard sous 30 jours.</li>
   <li>Journaux de connexion : 12 mois au maximum.</li>
   <li>Vos choix concernant les cookies : 6 mois.</li>
 </ul>
@@ -857,7 +864,8 @@ footer small{color:var(--cream-dim);font-size:14px}
   <li>Netlify, Inc. (hébergement du site et réception des formulaires), États-Unis ;</li>
   <li>Google (messagerie Gmail, y compris l'envoi des codes d'accès à la formation), qui peut traiter des données hors de l'Union européenne ;</li>
   <li>Stripe Payments Europe, Limited (paiement en ligne d'Aria Academy et facture), Irlande : les coordonnées bancaires sont saisies directement chez Stripe et ne sont jamais transmises à Maison Aria ;</li>
-  <li>Behold et Meta Platforms (Instagram), uniquement si vous acceptez l'affichage des contenus Instagram.</li>
+  <li>Behold et Meta Platforms (Instagram), uniquement si vous acceptez l'affichage des contenus Instagram ;</li>
+  <li>Meta Platforms Ireland Limited (mesure des publicités), uniquement si vous l'acceptez. Maison Aria et Meta sont responsables conjoints de la collecte et de la transmission de ces données ; leur utilisation par Meta est décrite dans sa <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">politique de confidentialité</a>.</li>
 </ul>
 <p>Lorsque des données sont transférées hors de l'Union européenne, ces transferts sont encadrés par des garanties appropriées : décision d'adéquation (Data Privacy Framework UE–États-Unis) ou clauses contractuelles types de la Commission européenne.</p>
 
@@ -876,7 +884,7 @@ footer small{color:var(--cream-dim);font-size:14px}
 <template id="t-cookies">
 <h2 class="doc-h1">Cookies</h2>
 <p class="upd">Dernière mise à jour : <span data-l="maj"></span></p>
-<p>Un cookie (ou traceur) est un petit fichier ou une information enregistrée dans votre navigateur lors de la consultation d'un site. Ce site en utilise très peu : il n'y a <b>ni publicité, ni mesure d'audience</b>.</p>
+<p>Un cookie (ou traceur) est un petit fichier ou une information enregistrée dans votre navigateur lors de la consultation d'un site. Ce site en utilise très peu, et <b>aucun traceur publicitaire n'est déposé sans votre accord</b>.</p>
 
 <h2>Ce qui est utilisé sur ce site</h2>
 <div class="tbl"><table>
@@ -884,6 +892,8 @@ footer small{color:var(--cream-dim);font-size:14px}
   <tbody>
     <tr><td>Mémorisation de vos choix (stockage local « ma-consent »)</td><td>Retenir votre décision sur ce bandeau pour ne pas vous la redemander à chaque visite</td><td>6 mois</td><td>Non, nécessaire</td></tr>
     <tr><td>Fils Instagram (Behold et Instagram)</td><td>Afficher les publications de @maisonaria_studio et @maisonaria_visuals. Ces services peuvent recueillir votre adresse IP et des données de navigation.</td><td>Selon les politiques de Behold et de Meta</td><td>Oui</td></tr>
+    <tr><td>Mesure des publicités (pixel Meta, cookies « _fbp » et « _fbc »)</td><td>Savoir si une visite ou un achat d'Aria Academy vient d'une publicité Instagram ou Facebook. Chargé uniquement sur la page de la formation et la page de confirmation d'achat.</td><td>90 jours</td><td>Oui</td></tr>
+    <tr><td>Compteur de la page Aria Academy</td><td>Compter les visites, les inscriptions et les achats par publicité. Aucun cookie, aucune adresse IP ni aucun identifiant n'est enregistré.</td><td>Aucune</td><td>Non, données anonymes</td></tr>
     <tr><td>Polices d'écriture (Google Fonts)</td><td>Afficher les polices du site. Votre adresse IP est transmise à Google pour charger les polices. Aucun cookie n'est déposé.</td><td>Aucune</td><td>Non</td></tr>
   </tbody>
 </table></div>
@@ -1013,7 +1023,7 @@ const LEGAL = {
   acompte: "30 %",
   preavis: "un mois",
   galerieDuree: "12 mois",
-  maj: "9 décembre 2026"
+  maj: "16 décembre 2026"
 };
 // 1) Fils Instagram : sur behold.so, crée un flux par compte et colle chaque identifiant ("Feed ID").
 const INSTAGRAM = [
@@ -1167,20 +1177,20 @@ document.getElementById("plans").innerHTML = PLANS.map(p=>`
 const CONSENT_KEY = "ma-consent", SIX_MONTHS = 182*864e5;
 let consent = null;
 try { const c = JSON.parse(localStorage.getItem(CONSENT_KEY)); if (c && Date.now()-c.t < SIX_MONTHS) consent = c; } catch(_) {}
-const cc = document.getElementById("cc"), ccPrefs = document.getElementById("cc-prefs"), ccSocial = document.getElementById("cc-social"), ccCustom = document.getElementById("cc-custom");
-function openCC(){ ccSocial.checked = !!consent?.social; ccPrefs.hidden = true; ccCustom.textContent = "Personnaliser"; cc.hidden = false; }
-function saveConsent(social){
+const cc = document.getElementById("cc"), ccPrefs = document.getElementById("cc-prefs"), ccSocial = document.getElementById("cc-social"), ccAds = document.getElementById("cc-ads"), ccCustom = document.getElementById("cc-custom");
+function openCC(){ ccSocial.checked = !!consent?.social; ccAds.checked = !!consent?.ads; ccPrefs.hidden = true; ccCustom.textContent = "Personnaliser"; cc.hidden = false; }
+function saveConsent(social, ads = consent?.ads){
   const hadSocial = !!consent?.social;
-  consent = {t:Date.now(), social:!!social};
+  consent = {t:Date.now(), social:!!social, ...(typeof ads==="boolean" ? {ads} : {})};
   try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); } catch(_) {}
   cc.hidden = true;
   if (hadSocial && !social && igLoaded) location.reload(); else renderIG();
 }
-document.getElementById("cc-accept").addEventListener("click",()=>saveConsent(true));
-document.getElementById("cc-refuse").addEventListener("click",()=>saveConsent(false));
+document.getElementById("cc-accept").addEventListener("click",()=>saveConsent(true,true));
+document.getElementById("cc-refuse").addEventListener("click",()=>saveConsent(false,false));
 ccCustom.addEventListener("click",()=>{
   if (ccPrefs.hidden) { ccPrefs.hidden = false; ccCustom.textContent = "Enregistrer"; }
-  else saveConsent(ccSocial.checked);
+  else saveConsent(ccSocial.checked, ccAds.checked);
 });
 document.addEventListener("click",e=>{ if (e.target.closest("[data-cc-open]")) { e.preventDefault(); openCC(); } });
 
@@ -1213,7 +1223,7 @@ function renderIG(){
 }
 document.getElementById("igs").addEventListener("click",e=>{ if (e.target.closest("[data-ig-ok]")) saveConsent(true); });
 renderIG();
-if (!consent) setTimeout(()=>{ if(!consent) openCC(); }, 1200);
+if (typeof consent?.social !== "boolean") setTimeout(()=>{ if(typeof consent?.social !== "boolean") openCC(); }, 1200);
 
 // Pages légales
 const DOCS = ["mentions-legales","confidentialite","cookies","propriete-intellectuelle","cgv"];

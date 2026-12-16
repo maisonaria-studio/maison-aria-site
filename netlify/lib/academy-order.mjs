@@ -196,6 +196,7 @@ Nom : ${l.name || "-"}
 E-mail : ${l.email}
 Code créé : ${l.code}
 Montant : ${euros(s.amount_total ?? ACADEMY.priceCents)}
+Origine : ${[s.metadata?.source, s.metadata?.campagne, s.metadata?.pub].filter(Boolean).join(" / ") || "directe ou inconnue"}
 Session Stripe : ${s.id}
 ${s.invoice ? "Facture Stripe : " + s.invoice : ""}
 

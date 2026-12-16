@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aria Academy : la formation en ligne pour confier tes devis et tes e-mails à l’IA</title>
+<meta name="description" content="Formation en ligne, sans coder : fais préparer tes réponses aux devis, tes relances et tes e-mails par l’IA. 9 modules, 43 leçons, accès à vie. 97 €.">
+<!-- Page d'arrivée des publicités : la page référencée sur Google reste /aria-academy/ -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Tes réponses aux demandes de devis, déjà écrites">
+<meta property="og:description" content="Aria Academy, la formation IA en ligne, sans coder. 97 €, accès à vie.">
+<meta property="og:image" content="https://maisonaria-studio.com/formation-ia/partage.png">
+<meta name="theme-color" content="#0A22AE">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/madefor-text.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · v2.0.0 · page de vente · système de marque Maison Aria (bleu, crème, orange, Wix Madefor) · job : acheter · signature : le brouillon qui s'écrit sous la demande */
+/* critique : une promesse, une démonstration réelle, un seul prix ; aucun avis ni chiffre inventé */
+/* waive 79 : page de vente avec formulaire, foire aux questions et mentions obligatoires, plus de 450 mots */
+@font-face{font-family:"Madefor Display";src:url(/fonts/madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Madefor Text";src:url(/fonts/madefor-text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --blue:#0A22AE;--deep:#071A8C;--cream:#F4F1EA;--paper:#FFFDF8;--orange:#F0993F;--orange-h:#FFAD57;--ink:#16237A;--mute:#4A5590;--cream-dim:#CFD6F5;--line:#D9D3C5;--line-blue:#3349C4;--error:#A3260F;
+  --display:"Madefor Display","Helvetica Neue",Arial,sans-serif;--text:"Madefor Text","Helvetica Neue",Arial,sans-serif;
+  --r:14px;--pill:999px;--wrap:1120px;--gap:clamp(64px,9vw,112px);--shadow:0 18px 50px rgb(7 26 140 / .28);--veil:rgb(7 26 140 / .96);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--blue);color:var(--cream);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.022em;line-height:1.06;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,5vw,40px)}
+.nw{white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;background:var(--cream);color:var(--blue);padding:8px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+section{padding-block:var(--gap)}
+.light{background:var(--cream);color:var(--ink)}
+.sub{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin-top:16px}
+.light .sub{color:var(--mute)}
+
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 28px;border:0;border-radius:var(--pill);background:var(--orange);color:var(--deep);font:700 17px/1.2 var(--text);text-decoration:none;text-align:center;cursor:pointer;transition:transform .18s ease,background-color .18s ease}
+.btn:hover{background:var(--orange-h);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:var(--line);color:var(--mute);cursor:progress;transform:none}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding:8px 0}
+
+/* Haut de page */
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.top img{width:76px;height:auto}.top p{font-size:15px;color:var(--cream-dim)}
+.hero{padding-block:clamp(20px,4vw,52px) var(--gap)}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+h1{font-size:clamp(38px,6.1vw,66px)}
+.hero .sub{color:var(--cream-dim);max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}
+.fine{font-size:15px;color:var(--cream-dim);margin-top:16px;max-width:44ch}
+@media(min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px}}
+
+/* La démonstration : la demande, puis le brouillon */
+.demo{display:grid;gap:16px}
+.ask,.draft{border-radius:var(--r);padding:20px 24px;font-size:16px;line-height:1.55}
+.ask{background:var(--deep);color:var(--cream);border:1px solid var(--line-blue);margin-right:clamp(0px,8%,56px)}
+.draft{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);margin-left:clamp(0px,8%,56px)}
+.demo b{display:block;font:700 16px/1.35 var(--display);margin-bottom:8px}
+.ask b{color:var(--orange)}.draft b{color:var(--blue)}
+.draft p+p,.draft ul,.draft ul+p{margin-top:8px}.draft li{padding-left:16px;position:relative}.draft li::before{content:"–";position:absolute;left:0}
+.demo figcaption{font-size:14px;color:var(--cream-dim)}
+@media(prefers-reduced-motion:no-preference){
+  .anime .draft [data-l]{animation:ecrit .5s ease both;animation-delay:calc(.9s + var(--i)*.42s)}
+  @keyframes ecrit{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* Leçon */
+.lesson{display:grid;gap:28px;margin-top:32px}
+.lesson video{width:100%;aspect-ratio:16/9;border-radius:var(--r);background:var(--deep);box-shadow:var(--shadow)}
+.note{font-size:15px;color:var(--mute)}
+
+/* Ateliers */
+.build{display:grid;gap:clamp(44px,6vw,72px);margin-top:44px}
+.build li{display:grid;gap:24px;align-items:center}
+.build img{width:100%;border-radius:var(--r);background:var(--cream);box-shadow:var(--shadow)}
+.build p{margin-top:8px;color:var(--cream-dim);max-width:46ch}
+@media(min-width:860px){.build li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.build li:nth-child(even) .pic{order:2}}
+
+/* Programme */
+.prog{margin-top:32px;border-top:1px solid var(--line);counter-reset:m}
+.prog li{counter-increment:m;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.prog li::before{content:counter(m);font:800 22px/1.3 var(--display);color:var(--blue)}
+.prog b{font:700 19px/1.35 var(--display);color:var(--ink)}.prog span{grid-column:2;color:var(--mute);font-size:16px}
+@media(min-width:860px){.prog li{grid-template-columns:3em minmax(0,1fr) minmax(0,1.1fr);align-items:baseline}.prog span{grid-column:3}}
+.fit{display:grid;gap:36px;margin-top:var(--gap)}
+.fit ul{margin-top:16px;display:grid;gap:12px}.fit li{padding-left:24px;position:relative}
+.fit li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:2px;background:var(--orange)}
+@media(min-width:860px){.fit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+
+/* Achat */
+.buy{display:grid;gap:40px;align-items:start}
+.price{font:800 clamp(72px,13vw,132px)/.95 var(--display);letter-spacing:-.045em;color:var(--orange)}
+.incl{display:grid;gap:8px;margin-top:24px}.incl li{padding-left:24px;position:relative}
+.incl li::before{content:"";position:absolute;left:2px;top:.5em;width:13px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
+.panel{background:var(--cream);color:var(--ink);border-radius:20px;padding:clamp(24px,4vw,36px);box-shadow:var(--shadow)}
+.panel h3{margin-bottom:16px;color:var(--blue)}
+label.f{display:block;font-weight:600;margin-bottom:16px}
+label.f span{display:block;margin-bottom:8px;font-size:16px}
+input[type=text],input[type=email]{width:100%;min-height:54px;padding:12px 16px;border:1.5px solid var(--mute);border-radius:10px;background:var(--paper);color:var(--ink);font:400 17px var(--text)}
+input:hover{border-color:var(--blue)}input:focus-visible{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--blue)}
+input[aria-invalid=true]{border-color:var(--error)}
+label.c{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;margin-bottom:16px;cursor:pointer}
+label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.panel .btn{width:100%;margin-top:8px}
+.msg{margin-top:12px;font-weight:600;color:var(--error)}.msg:empty{display:none}.panel .tiny{margin-top:16px}.msg.ok{color:var(--blue)}
+.panel .tiny{font-size:14px;color:var(--mute);line-height:1.5}
+@media(min-width:900px){.buy{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px}}
+
+.who{display:grid;gap:16px;max-width:64ch}.who p{font-size:clamp(18px,1.8vw,21px)}
+.faq{margin-top:32px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:700 19px/1.35 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;margin-top:8px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.faq details p{padding-bottom:24px;max-width:66ch;color:var(--mute)}
+
+.mini .wrap{display:grid;gap:32px}
+.mini form{display:grid;gap:12px}.mini form .row{display:grid;gap:12px}
+.mini .tiny{font-size:14px;color:var(--cream-dim)}.mini .tiny a{color:var(--cream)}.mini label span{color:var(--cream)}
+.mini .msg{color:var(--orange)}
+@media(min-width:860px){.mini .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+footer{background:var(--deep);padding-block:32px 112px;font-size:15px;color:var(--cream-dim)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px}footer a{padding:8px 0}
+footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* Barre d'achat sur téléphone */
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--veil);border-top:1px solid var(--line-blue);transition:transform .25s ease,visibility .25s}
+.js .bar:not(.on){transform:translateY(110%);visibility:hidden}.bar p{font-weight:700;line-height:1.25}.bar small{display:block;font-weight:400;font-size:14px;color:var(--cream-dim)}.bar .btn{min-height:48px;padding:8px 24px;font-size:16px}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:32px}}
+
+.accord{position:fixed;z-index:8;inset:auto 12px 12px;max-width:440px;background:var(--cream);color:var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);font-size:15px}
+.accord[hidden]{display:none}.accord h2{font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
+.accord div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.accord button{min-height:48px;border-radius:var(--pill);border:2px solid var(--blue);background:var(--paper);color:var(--blue);font:700 16px var(--text);cursor:pointer}
+.accord button:hover{background:var(--cream-dim)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#acheter">Aller à l’achat</a>
+
+<header class="wrap top">
+  <img src="/logo.png" alt="Maison Aria" width="120" height="68">
+  <p>Aria Academy, formation en ligne</p>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tes réponses aux demandes de devis, déjà écrites.</h1>
+      <p class="sub">La formation en ligne pour confier tes devis et tes <span class="nw">e-mails</span> à l’IA, sans coder.</p>
+      <div class="acts">
+        <a class="btn" href="#acheter">Accéder à la formation, 97 €</a>
+        <a class="link" href="#lecon">Voir une vraie leçon</a>
+      </div>
+      <p class="fine">Accès à vie. Tes identifiants arrivent par e-mail dès le paiement validé.</p>
+    </div>
+    <figure class="demo" id="demo">
+      <div class="ask">
+        <b>Thomas, 23 h 55</b>
+        <p>« Bonjour, nous aimerions une vidéo de nos vendanges pour notre site et Instagram. »</p>
+      </div>
+      <div class="draft">
+        <b data-l style="--i:0">Le brouillon qui t’attend</b>
+        <p data-l style="--i:1">Bonjour Thomas,</p>
+        <p data-l style="--i:2">Merci beaucoup pour votre message et pour l’intérêt que vous portez à notre travail.</p>
+        <p data-l style="--i:3">Pour vous proposer un devis précis, pourriez-vous me préciser :</p>
+        <ul>
+          <li data-l style="--i:4">la durée souhaitée et les formats ;</li>
+          <li data-l style="--i:5">la période idéale pour le tournage ;</li>
+          <li data-l style="--i:6">si vous avez déjà une charte graphique.</li>
+        </ul>
+        <p data-l style="--i:7">Seriez-vous disponible pour un appel de 15 minutes cette semaine ?</p>
+      </div>
+      <figcaption>Extrait de l’atelier du module 7, réalisé avec un compte de démonstration.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="light" id="lecon">
+  <div class="wrap">
+    <h2>Regarde une leçon en entier</h2>
+    <p class="sub">4 minutes, avec ma voix et mon écran. Tu vois comment l’IA rédige la réponse et te l’envoie pour relecture. C’est une vraie leçon de la formation, la même que celle des élèves.</p>
+    <div class="lesson">
+      <video id="video" controls playsinline preload="none" poster="lecon-devis.webp" width="1280" height="720">
+        <source src="lecon-devis.mp4" type="video/mp4">
+        <track kind="captions" srclang="fr" label="Français" src="lecon-devis.vtt">
+      </video>
+      <p class="note">L’IA prépare, tu relis et tu envoies. Le client ne reçoit rien sans toi.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ateliers">
+  <div class="wrap">
+    <h2>Ce que tu construis</h2>
+    <ul class="build">
+      <li>
+        <div class="pic"><img src="brouillon.webp" width="640" height="380" loading="lazy" alt="Capture de n8n : la réponse rédigée par l’IA pour Thomas, du Domaine des Vignes"></div>
+        <div><h3>La réponse aux demandes de devis</h3><p>Une demande arrive. L’IA prépare un brouillon avec le prénom du client, son projet et trois questions utiles. Elle n’annonce jamais de prix.</p></div>
+      </li>
+      <li>
+        <div class="pic"><img src="relance.webp" width="648" height="506" loading="lazy" alt="Capture de n8n : chaque lundi à 9 h, les demandes non traitées sont triées selon leur budget"></div>
+        <div><h3>Le tri du lundi matin</h3><p>À 9 h, les demandes oubliées ressortent. À partir de 1 000 €, tu reçois une alerte. En dessous, le client reçoit un message. C’est toi qui fixes le montant.</p></div>
+      </li>
+      <li>
+        <div class="pic"><img src="agent.webp" width="628" height="416" loading="lazy" alt="Capture d’une conversation : l’assistant confirme la réservation d’un créneau à Julie"></div>
+        <div><h3>L’assistant qui réserve</h3><p>Un client écrit. L’assistant lit ton planning, propose les créneaux libres et réserve celui qu’il choisit. Si on lui demande un tarif, il renvoie vers toi.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="light" id="programme">
+  <div class="wrap">
+    <h2>Le programme</h2>
+    <p class="sub">9 modules, 43 leçons écrites et filmées, 5 ateliers pas à pas. Environ 15 heures, dont 8 heures de pratique sur ton activité.</p>
+    <ol class="prog">
+      <li><b>Comprendre l’IA et l’automatisation</b><span>Ce qu’elle fait bien, ses limites, et les règles pour protéger tes données.</span></li>
+      <li><b>Repérer où part ton temps</b><span>L’audit de ta semaine et la matrice pour choisir quoi automatiser en premier.</span></li>
+      <li><b>Écrire tes procédures</b><span>Des étapes claires et des modèles que tu réutilises.</span></li>
+      <li><b>Utiliser les assistants IA</b><span>ChatGPT, Claude, Gemini, Mistral : lequel choisir et comment lui parler.</span></li>
+      <li><b>Créer tes propres assistants</b><span>Un assistant qui connaît ton métier, ton ton et tes règles.</span></li>
+      <li><b>Automatiser sans coder</b><span>Tes premières automatisations dans n8n, Make ou Zapier, clic par clic.</span></li>
+      <li><b>Brancher l’IA sur tes outils</b><span>E-mails, agenda, devis et factures.</span></li>
+      <li><b>Tester et mesurer</b><span>Vérifier avant de lancer, puis compter le temps gagné.</span></li>
+      <li><b>Ton projet</b><span>Trois cas pratiques, puis un processus de ton activité automatisé.</span></li>
+    </ol>
+    <div class="fit">
+      <div><h3>C’est pour toi si</h3><ul><li>tu gères ton activité et l’administratif déborde sur tes soirées ;</li><li>tu utilises ChatGPT de temps en temps, sans méthode ;</li><li>tu n’as jamais écrit une ligne de code.</li></ul></div>
+      <div><h3>Passe ton chemin si</h3><ul><li>tu veux que quelqu’un s’en occupe à ta place ;</li><li>tu cherches une formation finançable par le CPF ;</li><li>tu construis déjà tes automatisations dans n8n ou Make.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS : dès que tu as de vrais avis d'élèves, ajoute ici une section avec leur prénom, leur métier et leur texte exact. -->
+
+<section id="acheter">
+  <div class="wrap buy">
+    <div>
+      <h2>Une seule fois, pour toujours</h2>
+      <p class="price" style="margin-top:22px">97&nbsp;€</p>
+      <ul class="incl">
+        <li>Les 9 modules et les 43 leçons, à vie</li>
+        <li>Toutes les mises à jour, même si le prix augmente</li>
+        <li>30 fiches à télécharger et 4 modèles d’automatisation à importer</li>
+        <li>Une attestation à ton nom après l’évaluation finale</li>
+        <li>La communauté Discord pour poser tes questions</li>
+        <li>En cadeau, le guide « Les 50 prompts qui font gagner du temps »</li>
+      </ul>
+    </div>
+    <form class="panel" id="achat" novalidate>
+      <h3>Reçois ton accès</h3>
+      <label class="f"><span>Ton nom et ton prénom</span><input type="text" id="a-name" autocomplete="name" required></label>
+      <label class="f"><span>Ton e-mail</span><input type="email" id="a-email" autocomplete="email" inputmode="email" required></label>
+      <label class="c"><input type="checkbox" id="a-cgv"><span>J’ai lu et j’accepte les <a href="/#cgv" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
+      <label class="c"><input type="checkbox" id="a-now"><span>Je demande l’accès immédiat à la formation et je reconnais perdre mon droit de rétractation dès cet accès.</span></label>
+      <button class="btn" type="submit" id="a-btn">Payer 97 €</button>
+      <p class="msg" id="a-msg" role="status"></p>
+      <p class="tiny">Carte, Apple Pay ou Google Pay. Le paiement se fait sur la page sécurisée de Stripe, Maison Aria ne voit jamais ta carte. TVA non applicable, article 293 B du CGI. <a href="/#confidentialite" target="_blank" rel="noopener">Tes données</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="who">
+      <h2>Je m’appelle Leïssa</h2>
+      <p>J’ai fondé Maison Aria, un studio de communication, de photo et de vidéo dans le Golfe de Saint-Tropez. Je gère seule les devis, les plannings et les contenus, et je m’appuie sur l’IA tous les jours pour y arriver.</p>
+      <p>Aria Academy, c’est ma méthode, leçon après leçon. C’est ma voix que tu entends dans les vidéos. Une question avant d’acheter ? Écris-moi à <a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a>.</p>
+    </div>
+    <div class="faq" style="margin-top:var(--gap)">
+      <details><summary>Il faut savoir coder ?</summary><p>Non. Si tu sais utiliser une messagerie et un tableur, tu peux suivre la formation. Les ateliers se font clic par clic, avec des modèles à importer.</p></details>
+      <details><summary>Combien de temps ça prend ?</summary><p>Environ 15 heures au total, dont 8 heures de pratique. Par exemple, deux créneaux par semaine pendant 4 à 6 semaines. Ton accès est à vie, tu peux t’arrêter et reprendre.</p></details>
+      <details><summary>Je dois payer d’autres outils ?</summary><p>Tu peux commencer avec les offres gratuites de Make ou de Zapier et avec l’essai gratuit de n8n. Pour brancher une IA dans une automatisation, l’usage est facturé à part par son éditeur : en général moins d’un centime par brouillon d’e-mail avec un petit modèle. La formation t’explique comment fixer une limite de dépense.</p></details>
+      <details><summary>Et les données de mes clients ?</summary><p>Une leçon entière y est consacrée : ce que tu peux confier à l’IA, ce que tu ne dois jamais y coller, et tes obligations (RGPD et règlement européen sur l’IA).</p></details>
+      <details><summary>Je peux me faire rembourser ?</summary><p>Tu reçois l’accès tout de suite, donc tu renonces au délai de rétractation de 14 jours au moment de l’achat. C’est pour ça que j’ai mis une leçon entière en accès libre : regarde-la avant de te décider.</p></details>
+      <details><summary>Comment je reçois mon accès ?</summary><p>Dès que ton paiement est validé, tu reçois par e-mail ton code personnel, ta facture et ton cadeau. Tu te connectes avec ton e-mail et ce code, depuis un ordinateur ou un téléphone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="mini" id="prompts">
+  <div class="wrap">
+    <div>
+      <h2>Tu hésites ? Commence par 5 prompts</h2>
+      <p class="sub" style="color:var(--cream-dim)">Répondre à un devis, relancer, répondre à «&nbsp;c’est trop cher&nbsp;»&nbsp;: reçois 5 textes à copier dans ChatGPT, Claude ou Gemini. C’est gratuit.</p>
+    </div>
+    <form id="lead" novalidate>
+      <label class="f" style="margin:0"><span>Ton e-mail</span><input type="email" id="l-email" autocomplete="email" inputmode="email" required></label>
+      <label class="trap" aria-hidden="true">Ne pas remplir<input type="text" id="l-site" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit" id="l-btn">Recevoir les 5 prompts</button>
+      <p class="msg" id="l-msg" role="status"></p>
+      <p class="tiny">Tu reçois les prompts tout de suite, puis deux autres e-mails dans les 4 jours. Le dernier te présente la formation. Désinscription en un clic. <a href="/#confidentialite" target="_blank" rel="noopener">Tes données</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Maison Aria</span>
+    <a href="/#mentions-legales">Mentions légales</a>
+    <a href="/#cgv">CGV</a>
+    <a href="/#confidentialite">Confidentialité</a>
+    <a href="/#cookies">Cookies</a>
+    <button type="button" data-accord hidden>Gérer les cookies</button>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><p>97 €<small>Accès à vie</small></p><a class="btn" href="#acheter">Accéder à la formation</a></div>
+
+<div class="accord" id="accord" role="dialog" aria-labelledby="accord-t" hidden>
+  <h2 id="accord-t">Cookies publicitaires</h2>
+  <p>Avec ton accord, Meta dépose des cookies pour nous dire si nos publicités sont utiles. Refuser ne change rien à ta visite. <a href="/#cookies">En savoir plus</a></p>
+  <div><button type="button" data-non>Refuser</button><button type="button" data-oui>Accepter</button></div>
+</div>
+
+<script>document.documentElement.classList.add("js")</script>
+<script src="/js/mesure.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), M = window.Mesure, okMail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  $("demo").classList.add("anime");
+
+  // Étapes du tunnel
+  setTimeout(() => { if (!document.hidden) M.hit("vue"); }, 1500);
+  M.event("ViewContent", { content_name: "Aria Academy", value: 97, currency: "EUR" });
+  $("video").addEventListener("play", () => M.hit("lecon"), { once: true });
+
+  // Barre d'achat : visible après le haut de page, cachée quand le formulaire est à l'écran
+  if ("IntersectionObserver" in window) {
+    const seen = new Map(), bar = $("bar");
+    const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); bar.classList.toggle("on", ![...seen.values()].some(Boolean)); });
+    [document.querySelector(".hero .acts"), $("acheter"), $("prompts")].forEach(el => io.observe(el));
+  }
+
+  // Achat : même logique que le formulaire de l'accueil (un double clic ne crée pas deux paiements)
+  const newReq = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  let req = newReq();
+  ["a-name", "a-email"].forEach(id => $(id).addEventListener("input", () => { req = newReq(); $(id).removeAttribute("aria-invalid"); }));
+  const fail = (t, id) => { $("a-msg").textContent = t; if (id) { $(id).setAttribute("aria-invalid", "true"); $(id).focus(); } };
+  $("achat").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("a-name").value.trim(), email = $("a-email").value.trim(), btn = $("a-btn"), msg = $("a-msg");
+    if (!name) return fail("Indique ton nom et ton prénom.", "a-name");
+    if (!okMail(email)) return fail("Vérifie ton adresse e-mail, ton accès y sera envoyé.", "a-email");
+    if (!$("a-cgv").checked) return fail("Coche la case des conditions générales de vente.", "a-cgv");
+    if (!$("a-now").checked) return fail("Coche la case de l’accès immédiat.", "a-now");
+    btn.disabled = true; msg.className = "msg ok"; msg.textContent = "Ouverture du paiement sécurisé…";
+    M.event("InitiateCheckout", { content_name: "Aria Academy", value: 97, currency: "EUR" });
+    const stop = t => { msg.className = "msg"; msg.textContent = t; btn.disabled = false; };
+    try {
+      const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, cgv: true, immediat: true, requestId: req, tunnel: true, track: M.track() }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { location.href = j.url; return; }
+      stop(j.fallback ? "Le paiement en ligne est indisponible. Écris à maisonaria.contact@gmail.com, je t’envoie ton accès." : (j.error || "Le paiement n’a pas pu démarrer. Réessaie dans un instant."));
+    } catch (_) { stop("Connexion impossible. Vérifie ta connexion et réessaie."); }
+  });
+  addEventListener("pageshow", e => { if (e.persisted) { $("a-btn").disabled = false; $("a-msg").textContent = ""; } });
+
+  // Les 5 prompts
+  $("lead").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("l-email").value.trim(), btn = $("l-btn"), msg = $("l-msg");
+    if (!okMail(email)) { msg.textContent = "Vérifie ton adresse e-mail."; $("l-email").setAttribute("aria-invalid", "true"); $("l-email").focus(); return; }
+    btn.disabled = true; msg.textContent = "Envoi en cours…";
+    try {
+      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, site: $("l-site").value, ad: M.ad || M.source }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error);
+      msg.textContent = j.already ? "Tu es déjà inscrit, regarde dans tes e-mails ou tes spams." : "C’est parti ! Regarde tes e-mails, et tes spams si tu ne vois rien d’ici 5 minutes.";
+      if (!j.already) M.event("Lead", { content_name: "5 prompts devis" });
+    } catch (err) { msg.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "L’envoi n’a pas marché. Réessaie dans un instant."; btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

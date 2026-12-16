@@ -14,6 +14,6 @@ export default async req => {
   if (!isPaidAcademy(s)) return json({ status: "pending" });
   const l = (await loadLearners()).find(x => x.stripe === s.id);
   if (!l) return json({ status: "processing" });
-  return json({ status: "ready", name: l.name, email: l.email, code: l.code, link: loginLink(l), mailed: !!l.mailed });
+  return json({ status: "ready", name: l.name, email: l.email, code: l.code, link: loginLink(l), mailed: !!l.mailed, value: (s.amount_total || 0) / 100 });
 };
 export const config = { path: "/api/order-status" };

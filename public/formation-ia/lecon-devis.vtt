@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.264
+Dans cet atelier, on ajoute l'IA dans une automatisation, à l'écran, étape par étape.
+
+2
+00:00:06.414 --> 00:00:13.903
+À chaque demande de devis, l'IA rédige un brouillon de réponse personnalisé, et te l'envoie pour relecture.
+
+3
+00:00:14.053 --> 00:00:21.634
+Quand tu ouvres ta boîte, la réponse est déjà écrite. Deux minutes au lieu de quinze.
+
+4
+00:00:21.784 --> 00:00:28.864
+Une règle importante : l'IA rédige un brouillon, qui arrive chez toi, pas chez le client.
+
+5
+00:00:29.014 --> 00:00:34.146
+C'est la règle du feu orange vue au module 1.
+
+6
+00:00:34.296 --> 00:00:38.928
+Voici le workflow : le formulaire, l'étape IA, puis l'e-mail.
+
+7
+00:00:39.078 --> 00:00:45.342
+Remarque la bulle sous l'étape IA : c'est le modèle de langage, ici OpenAI.
+
+8
+00:00:45.492 --> 00:00:53.481
+C'est un sous-nœud : tu peux le remplacer par Claude, Gemini ou Mistral, sans toucher au reste.
+
+9
+00:00:53.631 --> 00:00:57.038
+Après le formulaire, clique sur le plus.
+
+10
+00:00:57.188 --> 00:01:02.728
+Le menu propose une catégorie AI : agents, résumés, classement, extraction.
+
+11
+00:01:02.878 --> 00:01:10.050
+Pour rédiger un texte à partir d'une consigne, le plus simple est Basic LLM Chain.
+
+12
+00:01:10.200 --> 00:01:13.199
+D'autres étapes IA sont très utiles.
+
+13
+00:01:13.349 --> 00:01:19.613
+Text Classifier range un texte dans une catégorie : devis, SAV, facture ou spam.
+
+14
+00:01:19.763 --> 00:01:25.211
+Information Extractor sort une date, un nom ou un montant d'un e-mail.
+
+15
+00:01:25.361 --> 00:01:29.993
+Sentiment Analysis détecte si un avis est positif ou négatif.
+
+16
+00:01:30.143 --> 00:01:36.499
+Et AI Agent laisse l'IA choisir et utiliser des outils, comme ton agenda.
+
+17
+00:01:36.649 --> 00:01:39.648
+Ouvre l'étape IA. Deux zones comptent.
+
+18
+00:01:39.798 --> 00:01:46.062
+D'abord le prompt : la demande, avec les données du formulaire insérées par expressions.
+
+19
+00:01:46.212 --> 00:01:57.874
+Ensuite le message System : le rôle et les règles de l'IA, toujours les mêmes. C'est ici que tu colles ton prompt métier du module 4.
+
+20
+00:01:58.024 --> 00:02:01.432
+Voici le message System utilisé dans l'atelier.
+
+21
+00:02:01.582 --> 00:02:12.428
+La dernière phrase compte : sans elle, l'IA pourrait annoncer un tarif. Écris toujours noir sur blanc ce que l'IA ne doit jamais faire.
+
+22
+00:02:12.578 --> 00:02:17.617
+Sous l'étape IA, branche le modèle, par exemple OpenAI Chat Model.
+
+23
+00:02:17.767 --> 00:02:25.348
+Un petit modèle suffit largement pour un e-mail, et une température basse donne des réponses régulières.
+
+24
+00:02:25.498 --> 00:02:31.354
+La première fois, crée l'identifiant : il suffit de coller ta clé API.
+
+25
+00:02:31.504 --> 00:02:39.085
+Tu la trouves dans la console développeur de ton fournisseur : OpenAI, Anthropic, Google ou Mistral.
+
+26
+00:02:39.235 --> 00:02:45.499
+Attention : l'API est facturée à l'usage, séparément de ton abonnement ChatGPT ou Claude.
+
+27
+00:02:45.649 --> 00:02:56.495
+Pour ce type de brouillon, compte souvent moins d'un centime par e-mail. Fixe une limite de dépense mensuelle, et ne partage jamais ta clé.
+
+28
+00:02:56.645 --> 00:03:02.093
+Ajoute l'e-mail. Le texte rédigé par l'IA s'insère avec une simple expression.
+
+29
+00:03:02.243 --> 00:03:09.415
+Avec Gmail, tu peux même créer directement un brouillon dans ta boîte, prêt à envoyer.
+
+30
+00:03:09.565 --> 00:03:14.605
+Clique sur Execute workflow, remplis le formulaire de test et envoie.
+
+31
+00:03:14.755 --> 00:03:19.887
+Toutes les étapes passent au vert, y compris le modèle.
+
+32
+00:03:20.037 --> 00:03:24.668
+Ouvre l'étape IA : à gauche, la demande de Camille.
+
+33
+00:03:24.818 --> 00:03:34.440
+À droite, le brouillon rédigé. Pour ces captures, nous avons utilisé un compte de démonstration : c'est un exemple de réponse.
+
+34
+00:03:34.590 --> 00:03:43.395
+Et l'e-mail est parti vers ta boîte, avec l'adresse du client rappelée en tête pour répondre en un clic.
+
+35
+00:03:43.545 --> 00:03:48.993
+Pour des réponses fiables : donne du contexte dans le message System.
+
+36
+00:03:49.143 --> 00:03:51.593
+Demande un format précis.
+
+37
+00:03:51.743 --> 00:03:57.599
+Teste des cas difficiles : un message vide, en anglais, ou hors sujet.
+
+38
+00:03:57.749 --> 00:04:01.156
+Relis toujours, au moins le premier mois.
+
+39
+00:04:01.306 --> 00:04:05.621
+Et n'envoie à l'IA que les données utiles.
+
+40
+00:04:05.771 --> 00:04:08.221
+À toi de jouer.
+
+41
+00:04:08.371 --> 00:04:11.779
+Choisis un message que tu écris souvent.
+
+42
+00:04:11.929 --> 00:04:18.193
+Construis le workflow avec ton propre message System, et teste-le sur cinq demandes différentes.
+
+43
+00:04:18.343 --> 00:04:23.883
+Pour chaque défaut des brouillons, ajoute une règle dans la consigne.

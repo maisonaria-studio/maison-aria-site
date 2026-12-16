@@ -1,7 +1,9 @@
 import { json } from "../lib/galeries.mjs";
 import { stripe, stripeReady, checkoutParams, checkouts } from "../lib/stripe.mjs";
+import { readTrack } from "../lib/meta.mjs";
+import { addHit } from "../lib/funnel.mjs";
 
-// Achat d'Aria Academy : POST { name, email, cgv: true, immediat: true, requestId } → { url } de la page de paiement Stripe
+// Achat d'Aria Academy : POST { name, email, cgv: true, immediat: true, requestId, tunnel?, track? } → { url } de la page de paiement Stripe
 // requestId est tiré au hasard par le navigateur à l'ouverture du formulaire : un double clic ou un nouvel essai
 // réutilise la même tentative (mêmes paramètres, même clé d'idempotence), donc la même page de paiement.
 export default async req => {
@@ -21,14 +23,15 @@ export default async req => {
     const store = checkouts();
     let rec = await store.get(requestId, { type: "json" });
     if (!rec) {
-      rec = { name, email, consent: `CGV acceptées ; accès immédiat demandé avec renonciation au droit de rétractation (art. L221-28 13° C. conso) le ${new Date().toISOString()}`, at: new Date().toISOString() };
+      rec = { name, email, consent: `CGV acceptées ; accès immédiat demandé avec renonciation au droit de rétractation (art. L221-28 13° C. conso) le ${new Date().toISOString()}`, at: new Date().toISOString(), tunnel: b.tunnel === true, track: readTrack(b, req) };
       await store.setJSON(requestId, rec);
+      if (rec.tunnel) { try { await addHit("paiement", rec.track.ad || rec.track.source); } catch (e) { console.error("hit", e.message); } }
     } else if (rec.name !== name || rec.email !== email) {
       return json({ error: "Tes informations ont changé : recharge la page et réessaie." }, 409);
     }
     // 2. Même tentative = mêmes paramètres + même clé d'idempotence → Stripe renvoie la même session
     const s = await stripe().checkout.sessions.create(
-      checkoutParams({ name: rec.name, email: rec.email, consent: rec.consent, requestId }),
+      checkoutParams({ name: rec.name, email: rec.email, consent: rec.consent, requestId, track: rec.track, tunnel: rec.tunnel }),
       { idempotencyKey: `aria-academy-checkout-${requestId}` }
     );
     if (rec.session !== s.id) { rec.session = s.id; await store.setJSON(requestId, rec); }

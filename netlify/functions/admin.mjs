@@ -1,4 +1,5 @@
 import { loadEvents, saveEvents, photos, json, isAdmin, slug, files, loadCourse, saveCourse, loadLearners, saveLearners, newCode } from "../lib/galeries.mjs";
+import { funnelStats } from "../lib/funnel.mjs";
 
 // Actions de l'espace dédié (protégées par ADMIN_PASSWORD)
 export default async req => {
@@ -40,6 +41,9 @@ export default async req => {
     case "login":
     case "list":
       return json({ events });
+
+    case "funnel":
+      return json({ rows: await funnelStats(Number(body.days) || 14) });
 
     case "saveEvent": {
       const e = body.event || {};

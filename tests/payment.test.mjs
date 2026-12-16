@@ -21,7 +21,7 @@ const sent = []; let failNext = false, failAttach = false;
 nodemailer.createTransport = () => ({ sendMail: async m => { if (failNext) { failNext = false; throw new Error("SMTP KO"); } sent.push(m); } });
 
 // Faux Stripe (le SDK passe par fetch)
-const calls = []; const sessions = {}; let created = 0;
+const calls = []; const metaCalls = []; const sessions = {}; let created = 0;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opt = {}) => {
   const u = String(url);
@@ -37,6 +37,7 @@ globalThis.fetch = async (url, opt = {}) => {
     const id = u.split("/v1/checkout/sessions/")[1]?.split("?")[0];
     return sessions[id] ? j(sessions[id]) : j({ error: { type: "invalid_request_error", message: "No such session" } }, 404);
   }
+  if (u.startsWith("https://graph.facebook.com/")) { metaCalls.push({ url: u, body: JSON.parse(opt.body) }); return new Response("{}"); }
   return realFetch(url, opt);
 };
 
@@ -165,6 +166,64 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   const d = await (await course(new Request("https://x/api/course", { method: "POST", body: JSON.stringify({ email: "JULIE@x.fr", code: j.code.toLowerCase() }) }))).json();
   assert.ok(d.course.modules.flatMap(m => m.lessons).find(l => l.id === "a1l0").resources.some(r => r.url.includes("Cadeau-50-prompts")));
   console.log("✓ page merci (prêt, en attente, en cours, id invalide) ; espace élève avec le cadeau");
+}
+// Tunnel : origine de la vente, compteur, Meta seulement avec l'accord, mini-série e-mail
+{
+  const lead = (await imp("netlify/functions/lead.mjs")).default, stopFn = (await imp("netlify/functions/lead-stop.mjs")).default, hit = (await imp("netlify/functions/hit.mjs")).default;
+  const { runSeries, purge } = await imp("netlify/functions/lead-emails.mjs");
+  const { funnelStats, leads, leadKey } = await imp("netlify/lib/funnel.mjs");
+  const { checkouts } = await imp("netlify/lib/stripe.mjs");
+  const H = { "user-agent": "Test/1.0", "x-nf-client-connection-ip": "203.0.113.9" };
+  const buy = (requestId, track) => checkout(new Request("https://x/api/checkout", { method: "POST", headers: H, body: JSON.stringify({ name: "Nina", email: "nina@x.fr", cgv: true, immediat: true, requestId, tunnel: true, track }) }));
+  const TR = { ad: "Réel Devis", campaign: "academy", source: "instagram", ads: true, fbp: "fb.1.1700000000000.123456", fbc: "fb.1.1700000000000.AbC-d_1" };
+  const paid = (id, req) => pay(id, id.toLowerCase() + "@x.fr", { metadata: { produit: "aria-academy", nom: "Nina", demande: req, pub: "Réel Devis", source: "instagram" } });
+
+  // Pixel non configuré : aucune donnée Meta gardée, même si le navigateur en envoie
+  assert.equal((await buy("tunnel-0000-0000-0001", TR)).status, 200);
+  const p1 = new URLSearchParams(calls.at(-1).body);
+  assert.equal(p1.get("metadata[pub]"), "Réel Devis"); assert.equal(p1.get("cancel_url"), "https://maisonaria-studio.com/formation-ia/?utm_content=R%C3%A9el%20Devis#acheter");
+  assert.equal((await checkouts().get("tunnel-0000-0000-0001", { type: "json" })).track.ads, undefined);
+  await paid("cs_test_T1", "tunnel-0000-0000-0001"); assert.equal(metaCalls.length, 0);
+
+  // Pixel configuré, accord refusé : rien ne part chez Meta
+  Object.assign(process.env, { META_PIXEL_ID: "1234567890123456", META_CAPI_TOKEN: "tok" });
+  await buy("tunnel-0000-0000-0002", { ...TR, ads: false }); await paid("cs_test_T2", "tunnel-0000-0000-0002"); assert.equal(metaCalls.length, 0);
+
+  // Accord donné : une vente, même numéro que le pixel, e-mail haché, données techniques effacées ensuite
+  await buy("tunnel-0000-0000-0003", TR); await paid("cs_test_T3", "tunnel-0000-0000-0003"); await paid("cs_test_T3", "tunnel-0000-0000-0003");
+  assert.equal(metaCalls.length, 1);
+  const ev = metaCalls[0].body.data[0];
+  assert.equal(ev.event_name, "Purchase"); assert.equal(ev.event_id, "cs_test_T3"); assert.equal(ev.custom_data.value, 97); assert.match(ev.user_data.em[0], /^[a-f0-9]{64}$/); assert.equal(ev.user_data.fbc, TR.fbc);
+  const left = await checkouts().get("tunnel-0000-0000-0003", { type: "json" });
+  assert.deepEqual(Object.keys(left.track), ["ad", "campaign", "source"]);
+  assert.match(sent.filter(m => /^Nouvelle vente/.test(m.subject)).at(-1).text, /Origine : instagram \/ Réel Devis/);
+
+  await hit(new Request("https://x/api/hit", { method: "POST", body: JSON.stringify({ s: "vue", c: "Réel Devis" }) }));
+  await hit(new Request("https://x/api/hit", { method: "POST", body: JSON.stringify({ s: "vente", c: "triche" }) }));
+  const row = (await funnelStats(7)).find(r => r.ad === "reel-devis");
+  assert.deepEqual({ vue: row.vue, paiement: row.paiement, vente: row.vente, ca: row.ca }, { vue: 1, paiement: 3, vente: 3, ca: 291 });
+  assert.ok(!(await funnelStats(7)).some(r => r.ad === "triche"), "une vente ne peut pas être déclarée par le navigateur");
+  console.log("✓ tunnel : origine de la vente, compteur par pub, Meta uniquement avec accord, effacement");
+
+  const sub = b => lead(new Request("https://x/api/lead", { method: "POST", body: JSON.stringify(b) }));
+  const n0 = sent.length;
+  assert.equal((await sub({ email: "pas-un-mail" })).status, 400);
+  await sub({ email: "robot@x.fr", site: "http://spam" }); assert.equal(sent.length, n0, "robot ignoré");
+  await sub({ email: "Hugo@x.fr", ad: "Réel Devis" }); await sub({ email: "hugo@x.fr" }); assert.equal(sent.length, n0 + 1, "jamais deux inscriptions");
+  assert.match(sent.at(-1).headers["List-Unsubscribe"], /lead-stop/); assert.match(sent.at(-1).text, /1\. Répondre à une demande de devis/);
+  await sub({ email: "cs_test_t1@x.fr" }); await sub({ email: "stop@x.fr" });
+  const n1 = sent.length, D = 864e5;
+  assert.equal(await runSeries(Date.now() + D), 0, "rien avant J+2");
+  const l = await leads().get(leadKey("stop@x.fr"), { type: "json" });
+  await stopFn(new Request(`https://x/api/lead-stop?c=${l.key}&t=mauvais`)); assert.ok(!(await leads().get(l.key, { type: "json" })).stop);
+  await stopFn(new Request(`https://x/api/lead-stop?c=${l.key}&t=${l.token}`));
+  const gone = await leads().get(l.key, { type: "json" }); assert.equal(gone.stop, true); assert.equal(gone.email, undefined);
+  assert.equal(await runSeries(Date.now() + 2.1 * D), 1, "Hugo seulement : ni l'acheteur, ni la personne désinscrite");
+  assert.equal(sent.at(-1).to, "hugo@x.fr"); assert.equal(await runSeries(Date.now() + 2.2 * D), 0);
+  assert.equal(await runSeries(Date.now() + 4.1 * D), 1); assert.equal(await runSeries(Date.now() + 9 * D), 0, "3 e-mails, pas un de plus");
+  assert.equal(sent.length, n1 + 2);
+  await purge(Date.now() + 366 * D); assert.equal(await leads().get(leadKey("hugo@x.fr"), { type: "json" }), null); assert.equal((await leads().get(l.key, { type: "json" })).stop, true);
+  console.log("✓ mini-série : 3 e-mails, désinscription, acheteurs exclus, effacement après un an");
 }
 await server.stop();
 console.log("\nTous les tests sont passés.");

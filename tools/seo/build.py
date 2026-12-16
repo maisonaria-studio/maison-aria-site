@@ -200,6 +200,9 @@ for slug, it in ITEMS.items():
     write(path, head(title_for(d["kw"], it["price"]), d["meta"], path, ld) + header("/prestations/") + body + footer())
 
 # ---------- Expertises ----------
+DEVIS_CTA = '<a class="btn" href="/#contact">Demander un devis gratuit ↗</a>'
+ACADEMY_CTA = '<a class="btn" href="/aria-academy/">Voir la formation ↗</a>'
+ACADEMY_STEPS = '<ol class="steps"><li><b>Vous achetez en ligne</b>, en une fois, par carte, Apple Pay ou Google Pay.</li><li><b>Vous recevez vos identifiants</b> par e-mail dès le paiement validé.</li><li><b>Vous avancez à votre rythme</b>, depuis un ordinateur ou un téléphone.</li><li><b>Vous obtenez votre attestation</b> après l’évaluation finale.</li></ol>'
 GUIDE_LINKS = {
     "strategie-reseaux-sociaux": ["tarif-community-manager", "idees-reels-restaurant-commerce", "optimiser-fiche-google-business-profile"],
     "video-montage": ["prix-video-professionnelle-entreprise", "idees-reels-restaurant-commerce"],
@@ -222,9 +225,9 @@ for c in CATS:
     extra = '<p class="meta"><a href="/aria-academy/">Découvrir le programme complet d’Aria Academy →</a></p>' if c["slug"] in ("formations-ia", "intelligence-artificielle-automatisation") else ""
     body = f"""<main class="wrap">{cr}<p class="eyebrow">Maison Aria {"Visuals" if c["u"] == "visuals" else "Studio"}</p><h1>{e(d["h1"])}</h1>
 <div class="prose">{"".join(f'<p class="lead">{e(p)}</p>' if i == 0 else f"<p>{e(p)}</p>" for i, p in enumerate(d["intro"]))}</div>
-<div class="ctas"><a class="btn" href="/#contact">Demander un devis gratuit ↗</a></div>
+<div class="ctas">{ACADEMY_CTA if c["slug"] == "formations-ia" else DEVIS_CTA}</div>
 <section><h2>{"La formation en ligne" if c["slug"] == "formations-ia" else f"{len(items)} prestation" + ("s" if len(items) > 1 else "") + " " + e(c["label"].lower())}</h2><div class="cards">{"".join(card(x) for x in items)}</div>{extra}</section>
-<section class="grid2"><div><h2>Pourquoi Maison Aria ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in d["points"])}</ul></div><div><h2>Comment ça se passe ?</h2>{STEPS}</div></section>
+<section class="grid2"><div><h2>Pourquoi Maison Aria ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in d["points"])}</ul></div><div><h2>Comment ça se passe ?</h2>{ACADEMY_STEPS if c["slug"] == "formations-ia" else STEPS}</div></section>
 {fq}
 {f'<section><h2>Pour aller plus loin</h2><div class="cards">{guides}</div></section>' if guides else ''}
 <section><h2>Zones d’intervention</h2><p>Saint-Tropez, Sainte-Maxime, Grimaud, Port Grimaud, Cogolin, Gassin, Ramatuelle, La Croix-Valmer, Cavalaire-sur-Mer, Le Plan-de-la-Tour, Fréjus, Saint-Raphaël et alentours.</p>{zones_chips()}</section>
@@ -335,7 +338,7 @@ course = {k: v for k, v in course.items() if v is not None}
 mods = "".join(f'<div class="mod"><h3>Module {i + 1} · {e(m["title"])}</h3><ol>{"".join(f"<li>{e(l["title"])}</li>" for l in m["lessons"])}</ol></div>' for i, m in enumerate(MODS))
 body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne · Aria Academy</p><h1>{e(A["h1"])}</h1>
 <p class="lead">{e(A["lead"])}</p><div class="price"><small>Accès à vie</small><b>{e(it["price"])}</b></div>
-<div class="ctas"><a class="btn" href="/?acces=1#cat-formations-ia">Acheter la formation ↗</a><a class="btn alt" href="/formation/">Espace élève</a></div>
+<div class="ctas"><a class="btn" href="/formation-ia/#acheter">Acheter la formation ↗</a><a class="btn alt" href="/formation/">Espace élève</a></div>
 <p class="meta">{len(MODS)} modules · {nb_l} leçons écrites et vidéo · {A["fiches"]} fiches pratiques à télécharger · communauté Discord · accès à vie, mises à jour comprises</p></article>
 <section class="grid2"><div><h2>À qui s’adresse la formation ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["qui"])}</ul></div>
 <div><h2>Ce que vous saurez faire</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["resultats"])}</ul></div></section>
@@ -345,7 +348,7 @@ body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne
 <section><h2>Pourquoi apprendre à automatiser ?</h2><div class="prose">{"".join(f"<p>{e(p)}</p>" for p in A["pourquoi"])}<p>Pour un premier aperçu de la méthode, lisez le guide <a href="/guides/automatiser-son-entreprise-avec-l-ia/">Automatiser son entreprise avec l’IA sans coder</a>. Pour aller plus loin : <a href="/guides/chatgpt-entreprise-usages-concrets/">20 usages concrets de ChatGPT en entreprise</a>, <a href="/guides/comment-ecrire-un-bon-prompt/">comment écrire un bon prompt</a>, <a href="/guides/zapier-make-n8n-comparatif/">Zapier, Make ou n8n</a> et <a href="/guides/ai-act-formation-ia-obligatoire/">la formation à l’IA est-elle obligatoire ?</a></p></div></section>
 {fq}
 <section><h2>Préférez-vous que Maison Aria le fasse pour vous ?</h2><div class="cards">{card(ITEMS["audit-ia"])}{card(ITEMS["automatisation-simple"])}{card(ITEMS["workflow-ia"])}</div></section>
-{band("Prêt à automatiser votre entreprise ?", "Achetez Aria Academy en ligne : vous recevez vos identifiants par e-mail dès le paiement validé.", "/?acces=1#cat-formations-ia", "Acheter la formation ↗")}</main>
+{band("Prêt à automatiser votre entreprise ?", "Achetez Aria Academy en ligne : vous recevez vos identifiants par e-mail dès le paiement validé.", "/formation-ia/#acheter", "Acheter la formation ↗")}</main>
 """
 write(path, head(A["title"], A["meta"], path, [course, cr_ld, fq_ld]) + header("/aria-academy/") + body + footer())
 

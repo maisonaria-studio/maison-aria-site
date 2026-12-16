@@ -1,4 +1,6 @@
-import { stripe } from "../lib/stripe.mjs";
+import { stripe, checkouts } from "../lib/stripe.mjs";
+import { sendPurchase } from "../lib/meta.mjs";
+import { addHit } from "../lib/funnel.mjs";
 import { isPaidAcademy, matchesAcademyPrice, fulfillSession, markMailed, accessEmail, saleNotice, failedNotice, giftAttachment } from "../lib/academy-order.mjs";
 import { sendMail, mailReady } from "../lib/mail.mjs";
 
@@ -35,10 +37,25 @@ export default async req => {
     await sendMail({ ...accessEmail(learner, s), attachments: gift ? [gift] : undefined });
     await markMailed(learners, learner);
     try { await sendMail(saleNotice(learner, s)); } catch (e) { console.error("notification", e.message); }
+    await measureSale(s);
     return ok();
   } catch (err) {
     console.error("stripe-webhook", event.data?.object?.id, err.message);
     return new Response("Erreur, à renvoyer", { status: 500 });
   }
 };
+// Mesure de la vente : compteur du tunnel, puis Meta si l'acheteur avait donné son accord.
+// Une erreur ici ne bloque jamais l'accès de l'élève.
+async function measureSale(s) {
+  try {
+    const store = checkouts(), id = s.metadata?.demande;
+    const rec = id ? await store.get(id, { type: "json" }) : null;
+    if (s.amount_total > 0) {
+      await addHit("vente", rec?.track?.ad || rec?.track?.source || "direct", s.amount_total);
+      await sendPurchase(s, rec?.track);
+    }
+    // Les données techniques ne servaient qu'à cette mesure : on les efface
+    if (rec?.track?.ads) { rec.track = { ad: rec.track.ad, campaign: rec.track.campaign, source: rec.track.source }; await store.setJSON(id, rec); }
+  } catch (e) { console.error("mesure", e.message); }
+}
 export const config = { path: "/api/stripe-webhook" };

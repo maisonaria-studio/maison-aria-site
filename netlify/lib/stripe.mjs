@@ -39,8 +39,10 @@ export function stripe() {
 export const checkouts = () => getStore({ name: "academy-checkouts", consistency: "strong" });
 
 // Paramètres de la page de paiement Stripe pour un achat d'Aria Academy
-export function checkoutParams({ name, email, consent, requestId }) {
+export function checkoutParams({ name, email, consent, requestId, track, tunnel }) {
   const meta = { produit: ACADEMY.id, nom: name, consentement: consent, demande: requestId };
+  // Origine de la vente (nom de la pub, campagne), visible dans Stripe et dans l'e-mail de vente
+  for (const [k, v] of [["pub", track?.ad], ["campagne", track?.campaign], ["source", track?.source]]) if (v) meta[k] = v;
   return {
     mode: "payment",
     ui_mode: "hosted_page",
@@ -54,6 +56,6 @@ export function checkoutParams({ name, email, consent, requestId }) {
     adaptive_pricing: { enabled: false }, // prix toujours affiché et facturé en euros (CGV et factures en euros)
     integration_identifier: INTEGRATION_ID,
     success_url: `${SITE}/aria-academy/merci/?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${SITE}/?acces=1#cat-formations-ia`,
+    cancel_url: tunnel ? `${SITE}/formation-ia/${track?.ad ? `?utm_content=${encodeURIComponent(track.ad)}` : ""}#acheter` : `${SITE}/?acces=1#cat-formations-ia`,
   };
 }
