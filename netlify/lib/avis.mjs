@@ -21,7 +21,7 @@ export function readAvis(b, l, old) {
   if (a.texte.length < 30) return { error: "Écris au moins une phrase : ce que tu as fait, ce qui a changé ou ce qui t'a manqué." };
   if (b.accord !== true) return { error: "Coche la case pour autoriser la publication." };
   const now = new Date().toISOString();
-  return { avis: { id: avisKey(l), ...a, offert: old?.offert ?? isOffered(l), proche: b.proche === true, achat: l.created || now.slice(0, 10), recu: old?.recu || now, maj: old ? now : null, publie: old?.publie || null, statut: "attente", motif: "" } };
+  return { avis: { id: avisKey(l), ...a, offert: old?.offert ?? isOffered(l), proche: old?.proche === true, achat: l.created || now.slice(0, 10), recu: old?.recu || now, maj: old ? now : null, publie: old?.publie || null, statut: "attente", motif: "" } };
 }
 
 export async function allAvis() {

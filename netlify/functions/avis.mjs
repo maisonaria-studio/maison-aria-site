@@ -13,7 +13,7 @@ export default async req => {
   const r = await findLearner(b.email, b.code);
   if (r.error) return json({ error: r.error }, r.status);
   const store = avis(), key = avisKey(r.learner), old = await store.get(key, { type: "json" });
-  if (b.texte === undefined) return json({ prenom: old?.prenom || String(r.learner.name || "").trim().split(/\s+/)[0] || "", avis: old ? { metier: old.metier, note: old.note, texte: old.texte, proche: !!old.proche, statut: old.statut } : null });
+  if (b.texte === undefined) return json({ prenom: old?.prenom || String(r.learner.name || "").trim().split(/\s+/)[0] || "", avis: old ? { metier: old.metier, note: old.note, texte: old.texte, statut: old.statut } : null });
   const c = readAvis(b, r.learner, old);
   if (c.error) return json({ error: c.error }, 400);
   await store.setJSON(key, c.avis);
