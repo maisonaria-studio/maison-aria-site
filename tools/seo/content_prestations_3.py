@@ -116,13 +116,4 @@ P8 = {
       ("Peut-on avoir plusieurs couleurs ?","Oui, selon les matières disponibles et la conception.")]),
 }
 
-P9 = {
-"formation-personnalisee": dict(
- kw="Formation IA en entreprise, en présentiel dans le Var",
- meta="Formation IA personnalisée en présentiel dans le Var : ChatGPT, prompts, automatisations, appliqués à vos propres cas. Dès 490 €. Maison Aria.",
- txt="Pour aller vite et travailler directement sur vos dossiers, rien ne remplace une formation en présentiel construite pour vous. Après un diagnostic, Maison Aria adapte le contenu à votre activité et à vos outils : prise en main des assistants IA, méthodes de prompting, création de contenus, organisation, premières automatisations. Chaque exercice porte sur vos situations réelles et vous repartez avec des modèles et prompts réutilisables.",
- qui=["Dirigeants et équipes de TPE/PME","Commerces et établissements touristiques","Indépendants qui veulent un accompagnement individuel","Associations"],
- faq=[("Où se déroule la formation ?","Dans vos locaux, dans le Golfe de Saint-Tropez et alentours (Var). Une formule à distance peut être étudiée."),
-      ("Quelle différence avec Aria Academy ?","Aria Academy est une formation en ligne à suivre à votre rythme ; la formation personnalisée est en présentiel et entièrement construite sur vos cas."),
-      ("Faut-il un niveau particulier ?","Non, le contenu est adapté à votre niveau de départ.")]),
-}
+P9 = {}   # la seule formation est Aria Academy, en ligne : elle a sa propre page /aria-academy/

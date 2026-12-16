@@ -13,6 +13,11 @@
   status = 301
 
 [[redirects]]
+  from = "/prestations/formation-personnalisee/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
   from = "/formation-ia"
   to = "/aria-academy/"
   status = 301
