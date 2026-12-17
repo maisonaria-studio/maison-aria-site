@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /formation/
 Disallow: /api/
+Allow: /api/avis
 
 Sitemap: https://maisonaria-studio.com/sitemap.xml
