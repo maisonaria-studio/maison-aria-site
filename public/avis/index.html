@@ -63,6 +63,8 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     <p class="sub">Deux minutes suffisent. Dis ce qui t’a servi et ce qui t’a manqué : les deux m’aident, et les deux sont publiés.</p>
   </div>
 
+  <p class="msg" id="l-msg" role="status"></p>
+
   <form id="id" novalidate hidden>
     <label class="f"><span>Ton e-mail d’élève</span><input type="email" id="i-email" autocomplete="email" inputmode="email"></label>
     <label class="f"><span>Ton code d’accès</span><small>Il commence par ARIA. Tu le trouves dans l’e-mail qui t’a donné accès à la formation.</small><input type="text" id="i-code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
@@ -83,12 +85,12 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     <p class="msg" id="a-msg" role="status"></p>
   </form>
 
-  <div class="done" id="fin" hidden tabindex="-1"><h2>Merci, ton avis est bien arrivé</h2><p>Je le lis et je le publie dans les 7 jours. Pour le modifier plus tard, reviens simplement sur cette page.</p><p><a href="/formation/">Retourner à ma formation</a></p></div>
+  <div class="done" id="fin" hidden tabindex="-1"><h2>Merci, ton avis est bien arrivé</h2><p>Je le lis et je le publie dans les 7 jours. Pour le modifier plus tard, <span id="f-retour">reviens simplement sur cette page</span>.</p><p id="f-cours"><a href="/formation/">Retourner à ma formation</a></p></div>
 
   <section class="regles" id="regles">
     <h2>Comment fonctionnent les avis</h2>
     <ul>
-      <li><b>Qui peut écrire.</b> Seuls les élèves d’Aria Academy, reconnus par leur e-mail et leur code d’accès personnel. Un seul avis par élève.</li>
+      <li><b>Qui peut écrire.</b> Seuls les élèves d’Aria Academy, reconnus par leur e-mail et leur code d’accès, ou par un lien personnel envoyé par Maison Aria quand ils n’ont plus accès à la formation. Un seul avis par élève.</li>
       <li><b>Le contrôle.</b> Chaque avis est lu avant d’être publié. Maison Aria peut contacter son auteur par e-mail.</li>
       <li><b>Bons ou mauvais.</b> Les avis critiques sont publiés comme les autres, sans retouche du texte ni de la note.</li>
       <li><b>Ce qui est refusé.</b> Les propos injurieux ou illégaux, les données personnelles d’un tiers, la publicité et les textes sans rapport avec la formation. L’auteur reçoit la raison par e-mail et peut corriger son avis.</li>
@@ -116,11 +118,12 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
     $("a-prenom").value = j.prenom || "";
     if (j.avis) { $("a-metier").value = j.avis.metier || ""; $("a-texte").value = j.avis.texte; document.querySelector(`[name=note][value="${j.avis.note}"]`).checked = true; $("a-btn").textContent = "Modifier mon avis"; }
   };
-  // Lien reçu par e-mail (#email=…&code=…), ou élève déjà connecté sur cet appareil
+  // Lien personnel d'un ancien élève (#lien=…), lien reçu par e-mail (#email=…&code=…), ou élève déjà connecté sur cet appareil
   const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("email") && h.get("code")) { auth = { email: h.get("email").trim(), code: h.get("code").trim() }; history.replaceState(null, "", location.pathname); }
+  if (h.get("lien")) { auth = { lien: h.get("lien").trim() }; $("f-cours").hidden = true; $("f-retour").textContent = "rouvre simplement ton lien"; }
+  else if (h.get("email") && h.get("code")) { auth = { email: h.get("email").trim(), code: h.get("code").trim() }; history.replaceState(null, "", location.pathname); }
   else { try { const s = JSON.parse(localStorage.getItem("ma-learner") || "null"); if (s && s.email && s.code) auth = { email: s.email, code: s.code }; } catch (_) {} }
-  if (auth) ouvrir().catch(() => { $("i-email").value = auth.email; $("id").hidden = false; }); else $("id").hidden = false;
+  if (auth) ouvrir().catch(x => { if (auth.lien) { $("l-msg").textContent = err(x); return; } $("i-email").value = auth.email; $("id").hidden = false; }); else $("id").hidden = false;
 
   $("id").addEventListener("submit", async e => {
     e.preventDefault();

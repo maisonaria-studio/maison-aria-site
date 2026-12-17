@@ -142,7 +142,7 @@ td .mini.sure{background:var(--danger);color:#fff}
 .rlist{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
 .rlist li{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:8px;padding:8px 10px;font-size:14px}
 .rlist li span{flex:1;word-break:break-all}
-@media (max-width:640px){.bar b,.bar a{display:none}.bar .wrap{gap:8px}}
+@media (max-width:640px){.bar b,.bar a{display:none}.bar .wrap{flex-wrap:wrap;height:auto;gap:8px;padding-top:10px;padding-bottom:10px}.bar #logout{margin-left:auto}.tabs{order:3;width:100%;margin:0}.tabs button{flex:1;padding:9px 4px}}
 </style>
 </head>
 <body>
@@ -256,7 +256,14 @@ td .mini.sure{background:var(--danger);color:#fff}
     <div class="head"><div><h1>Avis des élèves</h1><p id="avStats"></p></div></div>
     <div id="avListe" style="display:grid;gap:16px"></div>
     <h2 style="margin:40px 0 6px">Demander un avis</h2>
-    <p style="color:var(--muted);margin:0 0 14px">Chaque élève a son lien personnel. Pour faire tester la formation, crée d'abord un accès dans l'onglet Formation : la personne apparaît ici avec la mention « accès offert ».</p>
+    <p style="color:var(--muted);margin:0 0 14px">Chaque élève a son lien personnel, même si son accès est coupé. Si sa fiche a été supprimée, crée-lui un lien ici : il donne son avis en 2 minutes, sans accès à la formation.</p>
+    <form class="card" id="avNew" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 16px">
+     <label style="flex:1 1 170px">Prénom et nom<input type="text" id="avNom" maxlength="120" required></label>
+     <label style="flex:1 1 210px">E-mail<input type="email" id="avMail" maxlength="160" required></label>
+     <label style="flex:1 1 150px">Mois de son accès<select id="avMois"></select></label>
+     <label style="flex:1 1 150px">Accès<select id="avAcces"><option value="offert">Offert</option><option value="achat">Acheté</option></select></label>
+     <button class="btn" type="submit">Créer le lien</button>
+    </form>
     <div class="tbl"><table id="avEleves"></table></div>
    </div>
 
@@ -512,12 +519,14 @@ function renderAvis(){
     <div class="actions">${a.statut!=="publie"?`<button class="btn" type="button" data-v="publie">Publier</button>`:""}${a.statut!=="refuse"?`<button class="btn ghost" type="button" data-v="refuse">Refuser</button>`:""}<button class="btn ghost" type="button" data-v="offert">Marquer « accès ${a.offert?"acheté":"offert"} »</button><button class="btn ghost" type="button" data-v="proche">${a.proche?"Retirer":"Ajouter"} la mention « proche »</button><button class="btn ghost" type="button" data-v="supprimer">Supprimer</button></div></div>`).join("")
     : `<div class="card"><p style="margin:0;color:var(--muted)">Aucun avis pour l'instant. Envoie ton premier lien ci-dessous.</p></div>`;
   $("avEleves").innerHTML = !AV.eleves.length ? `<tr><td style="padding:32px;text-align:center;color:var(--muted)">Aucun élève sans avis.</td></tr>`
-    : `<thead><tr><th>Élève</th><th>Accès</th><th>Leçons faites</th><th>Demande</th><th></th></tr></thead><tbody>`+AV.eleves.map(l=>`<tr data-code="${esc(l.code)}"><td><b>${esc(l.name||l.email)}</b><br><span style="color:var(--muted)">${esc(l.email)}</span></td><td>${l.offert?"Offert":"Acheté"}</td><td>${l.lecons}</td><td>${l.demande?"Envoyée le "+jourFr(l.demande):"Pas encore"}</td><td><div class="actions"><button class="btn" type="button" data-v="demander">Envoyer la demande</button><button class="btn ghost" type="button" data-v="copier">Copier le lien</button></div></td></tr>`).join("")+"</tbody>";
+    : `<thead><tr><th>Élève</th><th>Accès</th><th>Leçons faites</th><th>Demande</th><th></th></tr></thead><tbody>`+AV.eleves.map(l=>`<tr data-code="${esc(l.code)}"><td><b>${esc(l.name||l.email)}</b><br><span style="color:var(--muted)">${esc(l.email)}</span></td><td>${l.offert?"Offert":"Acheté"}${l.acces==="suspendu"?", coupé":l.acces==="ancien"?", ancien élève":""}</td><td>${l.lecons??""}</td><td>${l.demande?"Envoyée le "+jourFr(l.demande):"Pas encore"}</td><td><div class="actions"><button class="btn" type="button" data-v="demander">Envoyer la demande</button><button class="btn ghost" type="button" data-v="message">Copier le message</button><button class="btn ghost" type="button" data-v="copier">Copier le lien</button>${l.acces==="ancien"?`<button class="btn ghost" type="button" data-v="oublier">Supprimer le lien</button>`:""}</div></td></tr>`).join("")+"</tbody>";
 }
 $("tabAvis").addEventListener("click", async e=>{
   const b=e.target.closest("[data-v]"); if(!b) return;
   const v=b.dataset.v, id=b.closest("[data-id]")?.dataset.id, code=b.closest("[data-code]")?.dataset.code, l=AV.eleves.find(x=>x.code===code), a=AV.avis.find(x=>x.id===id);
   try {
+    if (v==="message") { const p=String(l.name||"").trim().split(/\s+/)[0]; await navigator.clipboard.writeText(`Bonjour${p?" "+p:""}, tu as suivi Aria Academy et j'aimerais savoir ce que tu en as pensé, en bien comme en moins bien. Ça prend 2 minutes, avec ton lien personnel : ${l.lien}\nMerci beaucoup ! Leïssa`); b.textContent="Message copié"; return; }
+    if (v==="oublier") { if(!confirm(`Supprimer le lien de ${l.name||l.email} ? Il ne pourra plus donner son avis avec.`)) return; await api({action:"deleteAvisLien",code}); }
     if (v==="copier") { await navigator.clipboard.writeText(l.lien); b.textContent="Lien copié"; return; }
     if (v==="demander") { if(!confirm(`Envoyer la demande d'avis à ${l.email} ?`)) return; b.disabled=true; await api({action:"askAvis",code}); }
     if (v==="publie") { b.disabled=true; await api({action:"setAvis",id,statut:"publie"}); }
@@ -527,6 +536,18 @@ $("tabAvis").addEventListener("click", async e=>{
     if (v==="supprimer") { if(!confirm("Supprimer définitivement cet avis ? À faire seulement si son auteur le demande.")) return; await api({action:"deleteAvis",id}); }
     await loadAvis();
   } catch(err){ b.disabled=false; alert(err.message); }
+});
+
+// Mois proposés : d'août 2026 (création de Maison Aria) à aujourd'hui, le plus récent en premier
+{ const d=new Date(); d.setDate(1); const o=[]; while(d.getFullYear()>2026||d.getMonth()>=7){ o.push(`<option value="${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}">${d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</option>`); d.setMonth(d.getMonth()-1); if(d.getFullYear()<2026) break; } $("avMois").innerHTML=o.join(""); }
+$("avNew").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const b=e.target.querySelector("button"); b.disabled=true;
+  try {
+    await api({action:"addAvisLien",lien:{name:$("avNom").value,email:$("avMail").value,achat:$("avMois").value,offert:$("avAcces").value==="offert"}});
+    e.target.reset(); await loadAvis(); $("avEleves").scrollIntoView({block:"nearest"});
+  } catch(err){ alert(err.message); }
+  b.disabled=false;
 });
 
 // ================= Tunnel de vente =================

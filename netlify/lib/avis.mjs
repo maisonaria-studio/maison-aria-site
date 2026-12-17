@@ -2,15 +2,52 @@ import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 import { SITE } from "./stripe.mjs";
 import { escHtml } from "./mail.mjs";
+import { findLearner, loadLearners } from "./galeries.mjs";
 
 // ---------- Avis des élèves ----------
-// Un avis par élève, écrit avec son code d'accès, relu avant publication, affiché 3 ans au plus.
+// Un avis par élève, écrit avec son code d'accès ou un lien personnel, relu avant publication, affiché 3 ans au plus.
 export const avis = () => getStore({ name: "academy-avis", consistency: "strong" });
 export const avisKey = l => crypto.createHash("sha256").update(String(l.code)).digest("hex").slice(0, 24);
-export const avisLink = l => `${SITE}/avis/#email=${encodeURIComponent(l.email)}&code=${encodeURIComponent(l.code)}`;
+export const avisLink = l => l.lien ? `${SITE}/avis/#lien=${l.code}` : `${SITE}/avis/#email=${encodeURIComponent(l.email)}&code=${encodeURIComponent(l.code)}`;
 export const MAX_AGE = 3 * 365 * 864e5;
 // Accès créé à la main ou commande à 0 € : la mention « accès offert » est obligatoire à côté de l'avis
-export const isOffered = l => !(l.paid?.amount > 0);
+export const isOffered = l => l.lien ? l.offert !== false : !(l.paid?.amount > 0);
+
+// ---------- Anciens élèves : lien d'avis personnel ----------
+// Pour quelqu'un dont la fiche n'existe plus. Le lien sert seulement à donner un avis, il n'ouvre pas la formation.
+export const liens = () => getStore({ name: "academy-avis-liens", consistency: "strong" });
+export const LIEN_JOURS = 90;
+const jeton = t => /^[\w-]{16}$/.test(String(t || "")) ? String(t) : null;
+const perime = l => Date.now() - new Date(l.cree) > LIEN_JOURS * 864e5;
+
+export async function allLiens() {
+  const s = liens(), { blobs } = await s.list();
+  return (await Promise.all(blobs.map(x => s.get(x.key, { type: "json" })))).filter(Boolean);
+}
+export async function createLien(b) {
+  const l = { name: clean(b.name, 120), email: clean(b.email, 160).toLowerCase(), achat: String(b.achat || "") };
+  if (!l.name) return { error: "Indique le prénom de l'élève." };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(l.email)) return { error: "Adresse e-mail invalide." };
+  if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(l.achat)) return { error: "Indique le mois où l'élève a eu son accès." };
+  if ((await loadLearners()).some(x => x.email.toLowerCase() === l.email)) return { error: "Cette personne est déjà dans ta liste d'élèves : utilise son lien dans le tableau." };
+  if ((await allLiens()).some(x => x.email === l.email)) return { error: "Cette personne a déjà un lien : un seul avis par élève." };
+  const lien = { code: crypto.randomBytes(12).toString("base64url"), lien: true, name: l.name, email: l.email, created: `${l.achat}-01`, offert: b.offert !== false, cree: new Date().toISOString() };
+  await liens().setJSON(lien.code, lien);
+  return { lien };
+}
+// Auteur d'un avis : élève (même si son accès est coupé) ou porteur d'un lien personnel
+export async function findAuthor(b) {
+  if (b.lien === undefined) return findLearner(b.email, b.code, { ancien: true });
+  const t = jeton(b.lien), l = t && await liens().get(t, { type: "json" });
+  if (!l || (perime(l) && !await avis().get(avisKey(l), { type: "json" }))) return { error: "Ce lien n'est plus valable. Écris à maisonaria.contact@gmail.com pour en recevoir un autre.", status: 401 };
+  return { learner: l };
+}
+// Personnes qui n'ont pas encore donné leur avis. Les liens oubliés depuis 90 jours sont effacés, e-mail compris.
+export async function sansAvis(rows) {
+  const done = new Set(rows.map(a => a.id)), attente = [];
+  for (const l of await allLiens()) if (!done.has(avisKey(l))) { if (perime(l)) await liens().delete(l.code); else attente.push(l); }
+  return [...attente, ...(await loadLearners()).filter(l => !done.has(avisKey(l)))];
+}
 
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -43,9 +80,10 @@ const first = n => String(n || "").trim().split(/\s+/)[0] || "";
 
 export function askEmail(l) {
   const link = avisLink(l), p = first(l.name), hi = `Bonjour${p ? " " + p : ""},`;
+  const suivi = l.lien || l.active === false ? "Tu as suivi Aria Academy" : "Tu as commencé Aria Academy", perso = l.lien ? "Ce lien est personnel, ne le partage pas." : "Ce lien contient ton code personnel, ne le partage pas.";
   return { to: l.email, subject: "Ton avis sur Aria Academy, en 2 minutes",
-    text: `${hi}\n\nTu as commencé Aria Academy et j'aimerais savoir ce que tu en penses, en bien comme en moins bien. Ton retour m'aide à améliorer les leçons, et il aide les prochains élèves à se décider.\n\nDonner mon avis : ${link}\n\nUne note, quelques phrases, et c'est fini. Je publie tous les avis sincères, même critiques.\n\nCe lien contient ton code personnel, ne le partage pas.\n\nLeïssa\nMaison Aria`,
-    html: page("Qu'est-ce que tu en penses ?", `<p style="margin:0 0 14px">${escHtml(hi)}</p><p style="margin:0 0 14px">Tu as commencé Aria Academy et j'aimerais savoir ce que tu en penses, en bien comme en moins bien. Ton retour m'aide à améliorer les leçons, et il aide les prochains élèves à se décider.</p><p style="margin:22px 0"><a href="${escHtml(link)}" style="background:#0A22AE;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;display:inline-block">Donner mon avis</a></p><p style="margin:0 0 14px">Une note, quelques phrases, et c'est fini. Je publie tous les avis sincères, même critiques.</p><p style="margin:0;font-size:14px;color:#5A648F">Ce lien contient ton code personnel, ne le partage pas.</p>`) };
+    text: `${hi}\n\n${suivi} et j'aimerais savoir ce que tu en penses, en bien comme en moins bien. Ton retour m'aide à améliorer les leçons, et il aide les prochains élèves à se décider.\n\nDonner mon avis : ${link}\n\nUne note, quelques phrases, et c'est fini. Je publie tous les avis sincères, même critiques.\n\n${perso}\n\nLeïssa\nMaison Aria`,
+    html: page("Qu'est-ce que tu en penses ?", `<p style="margin:0 0 14px">${escHtml(hi)}</p><p style="margin:0 0 14px">${suivi} et j'aimerais savoir ce que tu en penses, en bien comme en moins bien. Ton retour m'aide à améliorer les leçons, et il aide les prochains élèves à se décider.</p><p style="margin:22px 0"><a href="${escHtml(link)}" style="background:#0A22AE;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;display:inline-block">Donner mon avis</a></p><p style="margin:0 0 14px">Une note, quelques phrases, et c'est fini. Je publie tous les avis sincères, même critiques.</p><p style="margin:0;font-size:14px;color:#5A648F">${perso}</p>`) };
 }
 export function refusedEmail(l, motif) {
   const link = avisLink(l), p = first(l.name), hi = `Bonjour${p ? " " + p : ""},`;

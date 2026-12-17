@@ -1,7 +1,9 @@
 import { loadEvents, saveEvents, photos, json, isAdmin, slug, files, loadCourse, saveCourse, loadLearners, saveLearners, newCode } from "../lib/galeries.mjs";
 import { funnelStats } from "../lib/funnel.mjs";
-import { avis, avisKey, avisLink, allAvis, isOffered, askEmail, refusedEmail } from "../lib/avis.mjs";
+import { avis, avisKey, avisLink, allAvis, isOffered, askEmail, refusedEmail, liens, allLiens, createLien, sansAvis } from "../lib/avis.mjs";
 import { sendMail, mailReady } from "../lib/mail.mjs";
+
+const ligneAvis = l => ({ code: l.code, name: l.name, email: l.email, created: l.created, offert: isOffered(l), acces: l.lien ? "ancien" : l.active === false ? "suspendu" : "actif", lecons: l.lien ? null : (l.done || []).length, demande: l.avisDemande || null, lien: avisLink(l) });
 
 // Actions de l'espace dédié (protégées par ADMIN_PASSWORD)
 export default async req => {
@@ -127,10 +129,16 @@ export default async req => {
 
     // ----- Avis des élèves -----
     case "listAvis": {
-      const [rows, learners] = await Promise.all([allAvis(), loadLearners()]);
-      const done = new Set(rows.map(a => a.id));
-      return json({ avis: rows, eleves: learners.filter(l => l.active !== false && !done.has(avisKey(l))).map(l => ({ code: l.code, name: l.name, email: l.email, created: l.created, offert: isOffered(l), lecons: (l.done || []).length, demande: l.avisDemande || null, lien: avisLink(l) })) });
+      const rows = await allAvis();
+      return json({ avis: rows, eleves: (await sansAvis(rows)).map(ligneAvis) });
     }
+    case "addAvisLien": {
+      const r = await createLien(body.lien || {});
+      return r.error ? json({ error: r.error }, 400) : json({ ok: true, eleve: ligneAvis(r.lien) });
+    }
+    case "deleteAvisLien":
+      await liens().delete(String(body.code || ""));
+      return json({ ok: true });
     case "setAvis": {
       const store = avis(), a = await store.get(String(body.id || ""), { type: "json" });
       if (!a) return json({ error: "Avis introuvable" }, 404);
@@ -141,7 +149,7 @@ export default async req => {
         const motif = String(body.motif || "").trim().slice(0, 300);
         if (motif.length < 5) return json({ error: "Indique la raison du refus : elle est envoyée à l'élève." }, 400);
         a.statut = "refuse"; a.motif = motif;
-        const l = (await loadLearners()).find(x => avisKey(x) === a.id);
+        const l = [...await loadLearners(), ...await allLiens()].find(x => avisKey(x) === a.id);
         if (l && mailReady()) await sendMail(refusedEmail(l, motif));
       }
       await store.setJSON(a.id, a);
@@ -149,14 +157,15 @@ export default async req => {
     }
     case "deleteAvis":
       await avis().delete(String(body.id || ""));
+      for (const l of await allLiens()) if (avisKey(l) === body.id) await liens().delete(l.code);
       return json({ ok: true });
     case "askAvis": {
-      const learners = await loadLearners(), l = learners.find(x => x.code === body.code);
+      const learners = await loadLearners(), l = learners.find(x => x.code === body.code) || (await allLiens()).find(x => x.code === body.code);
       if (!l) return json({ error: "Élève introuvable" }, 404);
       if (!mailReady()) return json({ error: "L'envoi d'e-mails n'est pas configuré" }, 503);
       await sendMail(askEmail(l));
       l.avisDemande = new Date().toISOString().slice(0, 10);
-      await saveLearners(learners);
+      if (l.lien) await liens().setJSON(l.code, l); else await saveLearners(learners);
       return json({ ok: true, demande: l.avisDemande });
     }
 

@@ -1,16 +1,17 @@
-import { json, findLearner } from "../lib/galeries.mjs";
-import { avis, avisKey, readAvis, publicAvis } from "../lib/avis.mjs";
+import { json } from "../lib/galeries.mjs";
+import { avis, avisKey, readAvis, publicAvis, findAuthor } from "../lib/avis.mjs";
 import { sendMail, mailReady } from "../lib/mail.mjs";
 import { SITE } from "../lib/stripe.mjs";
 
 // GET  → avis publiés (page de vente)
+// L'auteur s'identifie avec { email, code } ou { lien } (ancien élève)
 // POST { email, code } → avis déjà écrit par l'élève
 // POST { email, code, prenom, metier, note, texte, accord } → envoi, relu avant publication
 export default async req => {
   if (req.method === "GET") return json(await publicAvis());
   if (req.method !== "POST") return json({ error: "Méthode non autorisée" }, 405);
   const b = await req.json().catch(() => ({}));
-  const r = await findLearner(b.email, b.code);
+  const r = await findAuthor(b);
   if (r.error) return json({ error: r.error }, r.status);
   const store = avis(), key = avisKey(r.learner), old = await store.get(key, { type: "json" });
   if (b.texte === undefined) return json({ prenom: old?.prenom || String(r.learner.name || "").trim().split(/\s+/)[0] || "", avis: old ? { metier: old.metier, note: old.note, texte: old.texte, statut: old.statut } : null });

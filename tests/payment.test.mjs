@@ -254,6 +254,31 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   await adm({ action: "setAvis", id: m.id, statut: "publie" }); P = await pub(); assert.equal(P.avis[0].offert, true); assert.equal(P.moyenne, 2);
   await adm({ action: "setAvis", id: m.id, proche: true }); P = await pub(); assert.equal(P.n, 1); assert.equal(P.avis[0].proche, true); assert.equal(P.notes, 0); assert.equal(P.moyenne, null); // proche : affiché, hors moyenne
   await post({ ...ok, email: "marc@x.fr", code: "ARIA-BBBB-2222", prenom: "Marc", note: 3 }); await adm({ action: "setAvis", id: m.id, statut: "publie" }); assert.equal((await pub()).avis[0].proche, true); // modifié par son auteur : la mention reste
+  // Anciens élèves : accès coupé ou fiche supprimée, ils donnent leur avis avec un lien personnel qui n'ouvre pas la formation
+  const courseFn = (await imp("netlify/functions/course.mjs")).default;
+  const l2 = await loadLearners(); l2.push({ code: "ARIA-CCCC-3333", name: "Léa Blanc", email: "lea@x.fr", created: "2026-11-20", active: false, done: [] }, { code: "ARIA-DDDD-4444", name: "Tom Vidal", email: "tom@x.fr", created: "2026-11-02", active: true, expires: "2026-12-01", done: [] }); await saveLearners(l2);
+  assert.equal((await post({ ...ok, email: "lea@x.fr", code: "ARIA-CCCC-3333", prenom: "Léa" })).status, 200, "accès suspendu : avis possible");
+  assert.equal((await post({ email: "tom@x.fr", code: "ARIA-DDDD-4444" })).status, 200, "accès expiré : avis possible");
+  L = await (await adm({ action: "listAvis" })).json(); assert.ok(L.eleves.some(e => e.email === "tom@x.fr"));
+  for (const bad of [{ email: "pas-un-mail" }, { name: " " }, { achat: "hier" }]) assert.equal((await adm({ action: "addAvisLien", lien: { name: "Nora Sy", email: "nora@x.fr", achat: "2026-11", offert: true, ...bad } })).status, 400);
+  assert.equal((await adm({ action: "addAvisLien", lien: { name: "Inès Roux", email: "INES@x.fr", achat: "2026-12", offert: false } })).status, 400, "déjà dans la liste : pas de second avis");
+  let N = await (await adm({ action: "addAvisLien", lien: { name: "Nora Sy", email: "Nora@x.fr", achat: "2026-11", offert: true } })).json(); const tk = N.eleve.lien.split("#lien=")[1];
+  assert.ok(tk.length >= 16); assert.equal(N.eleve.offert, true); assert.ok(!N.eleve.lien.includes("nora"));
+  assert.equal((await adm({ action: "addAvisLien", lien: { name: "Nora", email: "nora@x.fr", achat: "2026-11", offert: true } })).status, 400, "un seul lien par personne");
+  assert.equal((await post({ lien: "x".repeat(16) })).status, 401); assert.equal((await post({ lien: "../../academy" })).status, 401);
+  assert.equal((await (await post({ lien: tk })).json()).prenom, "Nora");
+  assert.notEqual((await courseFn(new Request("https://x/api/course", { method: "POST", body: JSON.stringify({ action: "login", email: "nora@x.fr", code: tk }) }))).status, 200, "le lien n'ouvre pas la formation");
+  await adm({ action: "askAvis", code: tk }); assert.equal(sent.at(-1).to, "nora@x.fr"); assert.match(sent.at(-1).text, /Tu as suivi Aria Academy/); assert.ok(sent.at(-1).text.includes(N.eleve.lien)); assert.ok(!/code personnel/.test(sent.at(-1).text));
+  const { email: _e, code: _c, ...sans } = ok; assert.equal((await post({ ...sans, lien: tk, prenom: "Nora", note: 4 })).status, 200);
+  L = await (await adm({ action: "listAvis" })).json(); const o = L.avis.find(x => x.prenom === "Nora"); assert.equal(o.offert, true); assert.equal(o.achat, "2026-11-01"); assert.ok(!L.eleves.some(e => e.email === "nora@x.fr"));
+  await adm({ action: "setAvis", id: o.id, statut: "refuse", motif: "Le texte cite une autre personne." }); assert.equal(sent.at(-1).to, "nora@x.fr"); assert.ok(sent.at(-1).text.includes(N.eleve.lien));
+  await adm({ action: "setAvis", id: o.id, statut: "publie" }); P = await pub(); assert.ok(P.avis.some(x => x.prenom === "Nora") && !JSON.stringify(P).includes(tk) && !JSON.stringify(P).includes("nora@x.fr"));
+  await adm({ action: "deleteAvis", id: o.id }); assert.equal((await post({ lien: tk })).status, 401, "avis retiré : le lien et l'e-mail sont effacés aussi");
+  N = await (await adm({ action: "addAvisLien", lien: { name: "Gaël", email: "gael@x.fr", achat: "2026-10", offert: false } })).json(); const tp = N.eleve.code;
+  const { liens } = await imp("netlify/lib/avis.mjs"); const vieux = await liens().get(tp, { type: "json" }); vieux.cree = new Date(Date.now() - 91 * 864e5).toISOString(); await liens().setJSON(tp, vieux);
+  assert.equal((await post({ lien: tp })).status, 401, "lien valable 90 jours"); await adm({ action: "listAvis" }); assert.equal(await liens().get(tp, { type: "json" }), null, "lien oublié : effacé");
+  N = await (await adm({ action: "addAvisLien", lien: { name: "Zoé", email: "zoe@x.fr", achat: "2026-10", offert: false } })).json(); await adm({ action: "deleteAvisLien", code: N.eleve.code }); assert.equal((await post({ lien: N.eleve.code })).status, 401);
+  console.log("✓ anciens élèves : lien d'avis personnel, sans accès à la formation, un seul avis, 90 jours, effaçable");
   console.log("✓ avis : code d'élève obligatoire, relecture, refus motivé, accès offert signalé, aucune donnée privée publiée");
 }
 

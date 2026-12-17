@@ -174,10 +174,12 @@ export function newCode() {
 export const normCode = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 // Retrouve un élève valide à partir de son e-mail et de son code
-export async function findLearner(email, code) {
+// ancien : accès suspendu ou expiré accepté (donner son avis), jamais pour ouvrir la formation
+export async function findLearner(email, code, { ancien = false } = {}) {
   const learners = await loadLearners();
   const l = learners.find(x => x.email.toLowerCase() === String(email || "").trim().toLowerCase() && normCode(x.code) === normCode(code));
   if (!l) return { error: "E-mail ou code d'accès incorrect.", status: 401 };
+  if (ancien) return { learner: l, learners };
   if (!l.active) return { error: "Ton accès est suspendu. Contacte Maison Aria.", status: 403 };
   if (l.expires && new Date(l.expires + "T23:59:59") < new Date()) return { error: "Ton accès a expiré. Contacte Maison Aria pour le prolonger.", status: 403 };
   return { learner: l, learners };
