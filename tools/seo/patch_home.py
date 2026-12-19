@@ -40,7 +40,7 @@ s = s.replace('<img src="/img/maison-aria-studio-creatif.webp" alt="Maison Aria"
 T_OLD = "Maison Aria Studio · Studio créatif dans le Golfe de Saint-Tropez"
 T_NEW = "Maison Aria · Communication, photo et vidéo à Saint-Tropez"
 D_OLD = "Maison Aria Studio, studio créatif dans le Golfe de Saint-Tropez : réseaux sociaux, shooting photo, vidéo, logo et identité visuelle, automatisation IA, 3D et formations. Devis rapide."
-D_NEW = "Studio créatif dans le Golfe de Saint-Tropez : community manager, photographe, vidéaste, drone, logo et identité visuelle, automatisation IA. Devis gratuit."
+D_NEW = "Studio créatif dans le Golfe de Saint-Tropez : community manager, photographe, vidéaste, drone, logo et identité visuelle, formation IA en ligne. Devis gratuit."
 s = s.replace(T_OLD, T_NEW).replace(D_OLD, D_NEW)
 s = s.replace('<h1 class="sr">Maison Aria, studio créatif</h1>',
               '<h1 class="sr">Maison Aria, studio créatif dans le Golfe de Saint-Tropez : communication, réseaux sociaux, photo, vidéo et IA</h1>')
@@ -71,7 +71,7 @@ if 'id="studio-local"' not in s:
       <div class="loc">
         <div>
           <p>Basée au Plan-de-la-Tour, Maison Aria accompagne les commerces, restaurants, hôtels, artisans, indépendants et marques du Golfe de Saint-Tropez dans toute leur communication : <a href="/expertises/strategie-reseaux-sociaux/">gestion des réseaux sociaux</a>, <a href="/expertises/photographie-creation-de-contenu/">shooting photo</a>, <a href="/expertises/video-montage/">vidéo et Réels</a>, <a href="/expertises/captation-videaste/">captation et drone</a>, <a href="/expertises/identite-visuelle-graphisme/">logo et identité visuelle</a>.</p>
-          <p>Le studio aide aussi les entreprises à gagner du temps grâce à l’<a href="/expertises/intelligence-artificielle-automatisation/">intelligence artificielle et à l’automatisation</a>, et forme leurs équipes avec <a href="/aria-academy/">Aria Academy, la formation en ligne pour automatiser son entreprise sans coder</a>. Shootings, tournages et rendez-vous se font sur place ; le graphisme, la stratégie, le montage et l’IA se font aussi à distance, partout en France.</p>
+          <p>Le studio forme aussi les entrepreneurs à l’intelligence artificielle avec <a href="/aria-academy/">Aria Academy, la formation en ligne pour automatiser son entreprise sans coder</a>. Shootings, tournages et rendez-vous se font sur place ; le graphisme, la stratégie et le montage se font aussi à distance, partout en France.</p>
         </div>
         <div>
           <h3>Zones d’intervention</h3>

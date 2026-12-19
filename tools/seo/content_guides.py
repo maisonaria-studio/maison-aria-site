@@ -119,8 +119,8 @@ GUIDES = {
 <li><b>Reporting</b> : chaque lundi, un résumé de la semaine (ventes, demandes, rendez-vous) envoyé automatiquement.</li>
 <li><b>Réseaux sociaux</b> : idées de publications générées à partir de votre calendrier, programmées après validation.</li>
 </ul>
-<h2>Se faire accompagner ou apprendre à le faire</h2>
-<p>Deux options s'offrent à vous. Vous pouvez confier la mise en place à Maison Aria : <a href="/prestations/audit-ia/">audit IA</a> pour identifier les priorités, <a href="/prestations/automatisation-simple/">automatisation simple</a> ou <a href="/prestations/workflow-ia/">workflow IA complet</a>. Ou apprendre à le faire vous-même avec <a href="/aria-academy/">Aria Academy</a>, la formation en ligne qui reprend toute cette méthode en 9 modules, avec vidéos, fiches pratiques et cas concrets.</p>
+<h2>Apprendre à le faire vous-même</h2>
+<p><a href="/aria-academy/">Aria Academy</a>, la formation en ligne de Maison Aria, reprend toute cette méthode en 9 modules, avec vidéos, fiches pratiques et cas concrets. Elle coûte 97 €, avec un accès à vie.</p>
 """,
  faq=[("Faut-il savoir coder pour automatiser son entreprise ?","Non. Les outils d'automatisation sans code comme Zapier, Make ou n8n se configurent sans programmation."),
       ("Quelles tâches automatiser en premier ?","Celles qui sont répétitives, fréquentes, basées sur des règles claires et peu risquées, avec un fort gain de temps."),

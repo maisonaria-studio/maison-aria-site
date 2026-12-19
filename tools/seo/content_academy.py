@@ -56,6 +56,5 @@ ACADEMY = {
         ("Y a-t-il un cadeau à l’inscription ?", "Oui. Avec votre code d’accès, vous recevez le guide « Les 50 prompts qui font gagner du temps » : 50 prompts prêts à copier dans ChatGPT, Claude ou Gemini pour vos clients, vos e-mails, vos réseaux sociaux et votre administratif."),
         ("La formation parle-t-elle du RGPD et de l’AI Act ?", "Oui. Une leçon entière est consacrée à la sécurité : quelles données confier à l’IA, comment protéger les informations de vos clients et quelles obligations prévoit le règlement européen sur l’IA."),
         ("Obtient-on une attestation à la fin ?", "Oui. Une fois toutes les leçons terminées, les quiz des modules validés (70 % minimum) et l’évaluation finale réussie (75 % minimum), vous obtenez une attestation de réussite à votre nom, téléchargeable en PDF. Chaque attestation porte un numéro unique que n’importe qui peut vérifier sur le site."),
-        ("Puis-je être accompagné pour automatiser à ma place ?", "Oui. Maison Aria propose aussi un audit IA, des automatisations simples et des workflows IA réalisés pour vous. La formation reste la solution la plus économique pour devenir autonome."),
     ],
 }

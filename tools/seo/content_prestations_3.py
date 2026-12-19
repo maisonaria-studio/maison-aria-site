@@ -1,58 +1,8 @@
-# Contenus SEO · IA & automatisation, 3D, Captation, Impression 3D, Formations
+# Contenus SEO · Captation (IA, 3D et impression 3D retirées le 19/12/2026)
 
-P5 = {
-"audit-ia": dict(
- kw="Audit IA pour TPE et PME",
- meta="Audit IA : identifiez les tâches à automatiser dans votre entreprise et les bons outils. Plan d'action concret, sans jargon. Dès 120 €. Var et à distance.",
- txt="Tout le monde parle d'intelligence artificielle, mais par où commencer quand on dirige une petite entreprise ? L'audit IA part de votre quotidien réel : Maison Aria passe en revue vos processus (devis, relances, e-mails, réseaux sociaux, facturation, planning), repère les tâches répétitives qui vous coûtent le plus de temps et recommande les outils et automatisations adaptés à votre niveau et à votre budget. Vous repartez avec un plan d'action priorisé.",
- qui=["Dirigeants de TPE et PME débordés","Indépendants qui font tout seuls","Commerces et prestataires de services","Entreprises curieuses de l'IA mais sans temps pour se former"],
- faq=[("Faut-il des connaissances techniques ?","Non. L'audit est pensé pour des dirigeants non techniques ; les recommandations sont expliquées simplement."),
-      ("L'audit se fait-il à distance ?","Oui, en visio ou sur place dans le Golfe de Saint-Tropez."),
-      ("Que se passe-t-il après l'audit ?","Vous pouvez appliquer le plan vous-même, suivre la formation Aria Academy ou confier la mise en place à Maison Aria.")]),
-"automatisation-simple": dict(
- kw="Automatisation de tâches sans code (Zapier, Make, n8n)",
- meta="Mise en place d'une automatisation sans code pour supprimer une tâche répétitive : formulaire, e-mail, CRM, tableur. Dès 150 €, testée et documentée.",
- txt="Copier les demandes de contact dans un tableau, envoyer le même e-mail de confirmation, créer un dossier pour chaque nouveau client : ces petites tâches finissent par prendre des heures chaque semaine. Maison Aria conçoit et configure une automatisation sans code qui relie vos outils (formulaire, Gmail, Google Sheets, Notion, agenda, CRM) pour qu'elle s'exécute toute seule. Elle est testée, documentée et expliquée pour que vous restiez maître de votre système.",
- qui=["Entreprises qui reçoivent des demandes en ligne","Prestataires qui envoient des devis et relances","Commerces qui gèrent des réservations","Toute personne qui refait la même tâche chaque semaine"],
- faq=[("Quels outils utilisez-vous ?","Des outils sans code reconnus comme Zapier, Make ou n8n, choisis selon vos outils existants et votre budget."),
-      ("Y a-t-il un abonnement à payer ?","Certains outils ont une offre gratuite suffisante ; sinon le coût est annoncé avant la mise en place."),
-      ("Et si quelque chose ne fonctionne plus ?","L'automatisation est documentée ; un accompagnement peut être prévu pour la maintenance.")]),
-"workflow-ia": dict(
- kw="Workflow IA sur mesure pour entreprise",
- meta="Workflow IA reliant vos outils et étapes de travail : demandes, devis, e-mails, reporting, avec l'IA intégrée. Dès 300 €. Maison Aria, Var et à distance.",
- txt="Quand plusieurs étapes s'enchaînent (une demande arrive, on qualifie, on prépare un devis, on relance, on facture), il est possible de construire un workflow complet qui fluidifie tout le parcours. Maison Aria cartographie le processus, choisit les outils, construit les automatisations et y intègre l'IA là où elle apporte vraiment quelque chose : résumer, classer, rédiger un brouillon de réponse, extraire des informations d'un document. Le workflow est testé et transmis avec sa documentation.",
- qui=["PME qui veulent gagner des heures chaque semaine","Agences et prestataires de services","Établissements qui traitent beaucoup de demandes","Entreprises qui ont déjà testé une automatisation simple"],
- faq=[("L'IA remplace-t-elle la validation humaine ?","Non. Les étapes sensibles (envoi d'un devis, réponse à un client) restent validées par vous."),
-      ("Mes données sont-elles protégées ?","Le choix des outils tient compte du RGPD et de la sensibilité de vos données."),
-      ("Combien de temps pour mettre en place un workflow ?","Selon la complexité ; le planning est fixé dans le devis.")]),
-"pack-de-prompts-personnalises": dict(
- kw="Pack de prompts ChatGPT personnalisés pour votre métier",
- meta="Bibliothèque de prompts ChatGPT et Claude adaptée à votre activité : communication, rédaction, organisation, tâches métier. Dès 80 €.",
- txt="ChatGPT, Claude ou Gemini donnent des réponses moyennes quand on leur pose des questions vagues. Un bon prompt, construit avec le contexte de votre entreprise, change tout. Maison Aria rédige une bibliothèque de prompts sur mesure pour vos tâches récurrentes (posts, e-mails clients, fiches produits, comptes rendus, idées de contenus) et un guide pour les utiliser et les adapter. Vos réponses deviennent plus cohérentes, plus rapides et à votre image.",
- qui=["Indépendants qui utilisent déjà ChatGPT","Équipes qui veulent un usage homogène de l'IA","Commerciaux et chargés de communication","Dirigeants qui veulent gagner du temps à l'écrit"],
- faq=[("Les prompts fonctionnent-ils avec tous les assistants ?","Oui, ils sont rédigés pour fonctionner avec les principaux assistants (ChatGPT, Claude, Gemini)."),
-      ("Sous quelle forme sont-ils livrés ?","Dans un document ou un espace Notion organisé par usage, avec un guide."),
-      ("Puis-je apprendre à écrire mes propres prompts ?","Oui, c'est l'objet du module 4 de la formation Aria Academy.")]),
-}
+P5 = {}   # prestations IA retirées le 19/12/2026 : seule la formation Aria Academy reste
 
-P6 = {
-"modelisation-3d-simple": dict(
- kw="Modélisation 3D d'objet simple",
- meta="Modélisation 3D d'objets simples à partir de vos croquis, cotes ou références, pour visualisation ou impression 3D. Dès 100 €. Var et à distance.",
- txt="Vous avez une idée d'objet, une pièce à remplacer ou un croquis sur un coin de table ? Maison Aria la transforme en modèle 3D précis à partir de vos dimensions et références, avec un logiciel de CAO professionnel (Fusion 360). Le fichier peut servir à visualiser votre projet, à le présenter ou à le fabriquer en impression 3D.",
- qui=["Particuliers avec une pièce à recréer","Créateurs qui prototypent","Commerces qui veulent un objet sur mesure","Artisans et makers"],
- faq=[("Quels fichiers livrez-vous ?","Des formats standards comme STL, OBJ ou STEP selon l'usage."),
-      ("Faut-il des plans précis ?","Des cotes et des photos suffisent souvent ; un échange permet de préciser."),
-      ("Pouvez-vous aussi imprimer l'objet ?","Oui, l'impression 3D peut être réalisée par Maison Aria.")]),
-"modelisation-3d-avancee": dict(
- kw="Modélisation 3D avancée et prototypage",
- meta="Modélisation 3D avancée : pièces détaillées, assemblages, contraintes techniques, vérification des dimensions. Dès 180 €. Maison Aria.",
- txt="Pour un objet à plusieurs pièces, avec des emboîtements, des tolérances ou des contraintes d'usage, la modélisation demande plus de méthode. Maison Aria étudie votre cahier des charges, construit chaque pièce et l'assemblage, vérifie les dimensions et ajuste le modèle jusqu'à ce qu'il corresponde à votre besoin. Idéal pour un prototype avant fabrication.",
- qui=["Porteurs de projet et inventeurs","Petites entreprises qui prototypent","Designers et architectes d'intérieur","Pièces techniques sur mesure"],
- faq=[("Pouvez-vous imprimer un prototype ?","Oui, un prototype peut être imprimé pour tester l'objet en main."),
-      ("Signez-vous un accord de confidentialité ?","Sur demande, pour protéger votre projet."),
-      ("Combien de modifications ?","Elles sont prévues dans le devis selon la complexité.")]),
-}
+P6 = {}   # modélisation 3D retirée le 19/12/2026
 
 P7 = {
 "captation-video": dict(
@@ -89,31 +39,6 @@ P7 = {
       ("Livrez-vous photos et vidéos ?","Oui, selon ce qui est prévu dans le devis.")]),
 }
 
-P8 = {
-"impression-3d-objet": dict(
- kw="Impression 3D à Saint-Tropez et dans le Var",
- meta="Service d'impression 3D dans le Golfe de Saint-Tropez : prototypes, accessoires, objets personnalisés, à partir de votre fichier ou d'un modèle créé. Dès 40 €.",
- txt="Vous avez un fichier 3D ou une idée d'objet ? Maison Aria vérifie le modèle, le prépare pour l'impression, règle les paramètres (matière, remplissage, orientation) et imprime votre pièce, puis retire les supports et réalise une finition simple. C'est la solution idéale pour un prototype, une pièce de rechange, un accessoire personnalisé ou un petit objet de décoration.",
- qui=["Particuliers et bricoleurs","Créateurs et porteurs de projet","Commerces (présentoirs, accessoires)","Associations et écoles"],
- faq=[("Quels fichiers acceptez-vous ?","Principalement les fichiers STL, OBJ ou 3MF. Si vous n'avez pas de fichier, la modélisation 3D peut être réalisée."),
-      ("Quelle taille maximale ?","Elle dépend de l'imprimante ; les grandes pièces peuvent être imprimées en plusieurs parties."),
-      ("Quelles matières ?","Des plastiques courants comme le PLA ou le PETG, choisis selon l'usage.")]),
-"plaques-elements-3d": dict(
- kw="Plaques et signalétique personnalisées en impression 3D",
- meta="Plaques, signalétique et supports personnalisés en impression 3D pour professionnels : texte, logo, dimensions sur mesure. Dès 100 €.",
- txt="Plaque de porte, signalétique de chambre d'hôtes, support de QR code pour les tables, présentoir de comptoir : l'impression 3D permet de créer des éléments sur mesure, à votre image, en petite série. Maison Aria définit avec vous les dimensions, intègre votre texte ou votre logo, modélise et imprime les pièces.",
- qui=["Hôtels, gîtes et chambres d'hôtes","Restaurants (supports QR code, numéros de table)","Bureaux et cabinets","Boutiques"],
- faq=[("Peut-on faire une petite série ?","Oui, l'impression 3D est adaptée aux petites séries personnalisées."),
-      ("Les pièces résistent-elles à l'extérieur ?","Selon la matière choisie ; précisez l'usage lors du devis."),
-      ("Peut-on choisir la couleur ?","Oui, selon les matières disponibles.")]),
-"enseigne-decoration": dict(
- kw="Logo 3D et enseigne décorative",
- meta="Votre logo en relief imprimé en 3D : décoration de bureau, fond vidéo, petite enseigne ou cadeau d'entreprise. Dès 80 €. Maison Aria.",
- txt="Votre logo mérite aussi d'exister en vrai. Maison Aria transforme votre identité en objet en relief, utilisable comme décoration de bureau ou de comptoir, fond de vidéo pour vos lives et tournages, petite enseigne ou cadeau d'entreprise. Le logo est adapté au volume, modélisé aux bonnes dimensions puis imprimé et fini.",
- qui=["Commerces et salons (comptoir, vitrine)","Créateurs de contenu (fond de vidéo)","Entreprises (cadeaux, événements)","Bureaux et espaces d'accueil"],
- faq=[("Tous les logos peuvent-ils être imprimés en 3D ?","La plupart, avec parfois une simplification des détails trop fins."),
-      ("Quelle taille ?","Selon votre usage ; les grandes dimensions peuvent être assemblées."),
-      ("Peut-on avoir plusieurs couleurs ?","Oui, selon les matières disponibles et la conception.")]),
-}
+P8 = {}   # impression 3D retirée le 19/12/2026
 
 P9 = {}   # la seule formation est Aria Academy, en ligne : elle a sa propre page /aria-academy/

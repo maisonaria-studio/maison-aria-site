@@ -24,6 +24,67 @@
   to = "/aria-academy/"
   status = 301
 
+# Prestations retirées le 19/12/2026 : l'IA (sauf la formation en ligne) vers Aria Academy, la 3D vers le catalogue
+[[redirects]]
+  from = "/expertises/intelligence-artificielle-automatisation/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/audit-ia/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/automatisation-simple/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/workflow-ia/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/pack-de-prompts-personnalises/"
+  to = "/aria-academy/"
+  status = 301
+
+[[redirects]]
+  from = "/expertises/modelisation-3d/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/expertises/impression-3d/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/modelisation-3d-simple/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/modelisation-3d-avancee/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/impression-3d-objet/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/plaques-elements-3d/"
+  to = "/prestations/"
+  status = 301
+
+[[redirects]]
+  from = "/prestations/enseigne-decoration/"
+  to = "/prestations/"
+  status = 301
+
 [[headers]]
   for = "/formation/*"
   [headers.values]

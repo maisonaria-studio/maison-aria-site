@@ -192,7 +192,7 @@ for slug, it in ITEMS.items():
 <div class="box"><h3>Le résultat</h3><p>{e(it["res"][:1].upper() + it["res"][1:])}</p></div></section>
 <section class="grid2"><div><h2>Pour qui ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in d["qui"])}</ul></div><div><h2>Comment ça se passe ?</h2>{STEPS}</div></section>
 {fq}
-<section><h2>Où intervient Maison Aria ?</h2><p>Dans tout le Golfe de Saint-Tropez et ses alentours, de Saint-Tropez à Fréjus et Saint-Raphaël. Les prestations réalisables à distance (graphisme, stratégie, montage, IA) sont proposées partout en France.</p>{zones_chips()}</section>
+<section><h2>Où intervient Maison Aria ?</h2><p>Dans tout le Golfe de Saint-Tropez et ses alentours, de Saint-Tropez à Fréjus et Saint-Raphaël. Les prestations réalisables à distance (graphisme, stratégie, montage) sont proposées partout en France.</p>{zones_chips()}</section>
 {f'<section><h2>Autres prestations · {e(c["label"])}</h2><div class="cards">{"".join(card(x) for x in others)}</div><p class="meta"><a href="/expertises/{c["slug"]}/">Voir toute l’expertise {e(c["label"])} →</a></p></section>' if others else ''}
 {band()}</main>
 """
@@ -202,6 +202,10 @@ for slug, it in ITEMS.items():
 # ---------- Expertises ----------
 DEVIS_CTA = '<a class="btn" href="/#contact">Demander un devis gratuit ↗</a>'
 ACADEMY_CTA = '<a class="btn" href="/aria-academy/">Voir la formation ↗</a>'
+# Avis des élèves (affichés par /js/avis-google.js, décrits à Google dans #ld-produit)
+AVIS_CSS = '.avis .cards{list-style:none;padding:0;margin:26px 0 0}.avis blockquote{margin:0;font:500 18px/1.5 var(--display);white-space:pre-line}.avis .note{font:800 20px var(--display);margin-bottom:8px}.avis .qui{font-weight:700;margin-top:14px}.avis .infos{font-size:14px;color:#2B3A9A;margin-top:4px}'
+AVIS_SECTION = '<section id="avis" class="avis" hidden><h2>Ce que les élèves en disent</h2><p class="lead" id="avis-t"></p><ul id="avis-l" class="cards"></ul><p class="meta">Avis écrits par des élèves reconnus par leur code ou leur lien personnel, relus avant publication, du plus récent au plus ancien. <a href="/avis/#regles">Comment ça marche</a></p></section>'
+AVIS_HEAD = '<script type="application/ld+json" id="ld-produit">{"@context": "https://schema.org", "@type": "Product", "@id": "https://maisonaria-studio.com/aria-academy/#formation", "name": "Aria Academy, formation en ligne pour automatiser son entreprise avec l’IA", "description": "Formation en ligne sans coder : 9 modules, 43 leçons, quiz, attestation et communauté Discord. Accès à vie.", "image": "https://maisonaria-studio.com/formation-ia/partage.png", "brand": {"@type": "Brand", "name": "Maison Aria"}, "offers": {"@type": "Offer", "price": "97.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://maisonaria-studio.com/aria-academy/"}}</script><script src="/js/avis-google.js" defer></script>'
 ACADEMY_STEPS = '<ol class="steps"><li><b>Vous achetez en ligne</b>, en une fois, par carte, Apple Pay ou Google Pay.</li><li><b>Vous recevez vos identifiants</b> par e-mail dès le paiement validé.</li><li><b>Vous avancez à votre rythme</b>, depuis un ordinateur ou un téléphone.</li><li><b>Vous obtenez votre attestation</b> après l’évaluation finale.</li></ol>'
 GUIDE_LINKS = {
     "strategie-reseaux-sociaux": ["tarif-community-manager", "idees-reels-restaurant-commerce", "optimiser-fiche-google-business-profile"],
@@ -209,8 +213,7 @@ GUIDE_LINKS = {
     "captation-videaste": ["prix-video-professionnelle-entreprise"],
     "photographie-creation-de-contenu": ["prix-shooting-photo-professionnel", "optimiser-fiche-google-business-profile"],
     "identite-visuelle-graphisme": ["prix-logo-identite-visuelle"],
-    "intelligence-artificielle-automatisation": ["automatiser-son-entreprise-avec-l-ia", "zapier-make-n8n-comparatif", "chatgpt-entreprise-usages-concrets", "ia-rgpd-entreprise"],
-    "formations-ia": ["ai-act-formation-ia-obligatoire", "automatiser-son-entreprise-avec-l-ia", "comment-ecrire-un-bon-prompt"],
+    "formations-ia": ["automatiser-son-entreprise-avec-l-ia", "chatgpt-entreprise-usages-concrets", "comment-ecrire-un-bon-prompt", "zapier-make-n8n-comparatif", "ia-rgpd-entreprise", "ai-act-formation-ia-obligatoire"],
 }
 for c in CATS:
     d = EXPERTISES[c["slug"]]
@@ -222,7 +225,7 @@ for c in CATS:
         {"@type": "ListItem", "position": i + 1, "url": SITE + url_of(x["slug"]), "name": x["sub"]} for i, x in enumerate(items)]}
     svc = {"@context": "https://schema.org", "@type": "Service", "name": d["h1"], "serviceType": c["label"], "provider": ORG, "areaServed": AREA_LD, "url": SITE + path}
     guides = "".join(f'<a class="card" href="/guides/{g}/"><b>{e(GUIDES[g]["h1"])}</b><span>{e(short(GUIDES[g]["lead"]))}</span><em>Lire le guide</em></a>' for g in GUIDE_LINKS.get(c["slug"], []))
-    extra = '<p class="meta"><a href="/aria-academy/">Découvrir le programme complet d’Aria Academy →</a></p>' if c["slug"] in ("formations-ia", "intelligence-artificielle-automatisation") else ""
+    extra = '<p class="meta"><a href="/aria-academy/">Découvrir le programme complet d’Aria Academy →</a></p>' if c["slug"] == "formations-ia" else ""
     body = f"""<main class="wrap">{cr}<p class="eyebrow">Maison Aria {"Visuals" if c["u"] == "visuals" else "Studio"}</p><h1>{e(d["h1"])}</h1>
 <div class="prose">{"".join(f'<p class="lead">{e(p)}</p>' if i == 0 else f"<p>{e(p)}</p>" for i, p in enumerate(d["intro"]))}</div>
 <div class="ctas">{ACADEMY_CTA if c["slug"] == "formations-ia" else DEVIS_CTA}</div>
@@ -241,11 +244,11 @@ cr, cr_ld = crumbs([("Accueil", "/"), ("Prestations", None)])
 secs = "".join(f'<section><h2><a href="/expertises/{c["slug"]}/">{e(c["label"])}</a></h2><div class="cards">{"".join(card(x) for x in c["items"])}</div></section>' for c in CATS)
 n = sum(len(c["items"]) for c in CATS)
 body = f"""<main class="wrap">{cr}<p class="eyebrow">Catalogue</p><h1>Toutes les prestations Maison Aria</h1>
-<p class="lead">{n} prestations de communication, photo, vidéo, graphisme, intelligence artificielle et 3D, pour les entreprises du Golfe de Saint-Tropez et d’ailleurs. Tarifs « à partir de », devis gratuit et sur mesure.</p>
+<p class="lead">{n} prestations de communication, photo, vidéo et graphisme, avec la formation en ligne Aria Academy, pour les entreprises du Golfe de Saint-Tropez et d’ailleurs. Tarifs « à partir de », devis gratuit et sur mesure.</p>
 <section><h2>Formules mensuelles de création de contenu</h2><div class="cards">{"".join(f'<a class="card" href="/formules/{p["code"].lower()}/"><b>{e(p["code"].title())} · {e(p["sub"])}</b><span>{e(", ".join(f"{a} {b}" for a, b in p["vol"]))} par mois</span><em>dès {p["price"]} € / mois</em></a>' for p in PLANS)}</div></section>
 {secs}{band()}</main>
 """
-write(path, head("Prestations : réseaux sociaux, photo, vidéo, logo, IA | Maison Aria", "Les 53 prestations de Maison Aria dans le Golfe de Saint-Tropez : réseaux sociaux, shooting photo, vidéo, logo, identité visuelle, automatisation IA, 3D et formation en ligne.", path, [cr_ld]) + header("/prestations/") + body + footer())
+write(path, head("Prestations : réseaux sociaux, photo, vidéo, logo | Maison Aria", f"Les {n} prestations de Maison Aria dans le Golfe de Saint-Tropez : réseaux sociaux, shooting photo, vidéo, drone, logo, identité visuelle et formation IA en ligne.", path, [cr_ld]) + header("/prestations/") + body + footer())
 
 # ---------- Formules ----------
 FORMULE_FAQ = [("Les formules sont-elles sans engagement ?", "Les formules se renouvellent chaque mois ; les conditions (préavis notamment) sont détaillées dans les CGV."),
@@ -289,7 +292,7 @@ for s, z in ZONES.items():
 path = "/zones/"
 cr, cr_ld = crumbs([("Accueil", "/"), ("Zones d’intervention", None)])
 body = f"""<main class="wrap">{cr}<p class="eyebrow">Golfe de Saint-Tropez et alentours</p><h1>Zones d’intervention de Maison Aria</h1>
-<p class="lead">Basée au Plan-de-la-Tour, Maison Aria se déplace dans tout le Golfe de Saint-Tropez, ainsi qu’à Fréjus et Saint-Raphaël, pour les shootings, tournages et rendez-vous. Graphisme, stratégie, montage et automatisation se font aussi à distance, partout en France.</p>
+<p class="lead">Basée au Plan-de-la-Tour, Maison Aria se déplace dans tout le Golfe de Saint-Tropez, ainsi qu’à Fréjus et Saint-Raphaël, pour les shootings, tournages et rendez-vous. Graphisme, stratégie et montage se font aussi à distance, partout en France.</p>
 <section><div class="cards">{"".join(f'<a class="card" href="/zones/{s}/"><b>{e(z["ville"])}</b><span>{e(short(z["intro"][0]))}</span><em>Voir la page</em></a>' for s, z in ZONES.items())}</div></section>{band()}</main>
 """
 write(path, head("Zones d'intervention : Golfe de Saint-Tropez, Fréjus, Saint-Raphaël | Maison Aria", "Maison Aria intervient à Saint-Tropez, Sainte-Maxime, Grimaud, Cogolin, Ramatuelle, Gassin, Cavalaire, La Croix-Valmer, Le Plan-de-la-Tour, Fréjus et Saint-Raphaël.", path, [cr_ld]) + header() + body + footer())
@@ -346,11 +349,12 @@ body = f"""<main class="wrap">{cr}<article><p class="eyebrow">Formation en ligne
 <section class="grid2"><div><h2>Comment se déroule la formation ?</h2><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in A["format"])}</ul></div>
 <div><h2>Qui anime la formation ?</h2><div class="prose"><p>{e(A["formatrice"])}</p></div></div></section>
 <section><h2>Pourquoi apprendre à automatiser ?</h2><div class="prose">{"".join(f"<p>{e(p)}</p>" for p in A["pourquoi"])}<p>Pour un premier aperçu de la méthode, lisez le guide <a href="/guides/automatiser-son-entreprise-avec-l-ia/">Automatiser son entreprise avec l’IA sans coder</a>. Pour aller plus loin : <a href="/guides/chatgpt-entreprise-usages-concrets/">20 usages concrets de ChatGPT en entreprise</a>, <a href="/guides/comment-ecrire-un-bon-prompt/">comment écrire un bon prompt</a>, <a href="/guides/zapier-make-n8n-comparatif/">Zapier, Make ou n8n</a> et <a href="/guides/ai-act-formation-ia-obligatoire/">la formation à l’IA est-elle obligatoire ?</a></p></div></section>
+{AVIS_SECTION}
 {fq}
-<section><h2>Préférez-vous que Maison Aria le fasse pour vous ?</h2><div class="cards">{card(ITEMS["audit-ia"])}{card(ITEMS["automatisation-simple"])}{card(ITEMS["workflow-ia"])}</div></section>
 {band("Prêt à automatiser votre entreprise ?", "Achetez Aria Academy en ligne : vous recevez vos identifiants par e-mail dès le paiement validé.", "/formation-ia/#acheter", "Acheter la formation ↗")}</main>
 """
-write(path, head(A["title"], A["meta"], path, [course, cr_ld, fq_ld]) + header("/aria-academy/") + body + footer())
+page = head(A["title"], A["meta"], path, [course, cr_ld, fq_ld]).replace("/*seo-v2*/\n", "/*seo-v2*/\n" + AVIS_CSS + "\n", 1).replace("</head>", AVIS_HEAD + "</head>", 1)
+write(path, page + header("/aria-academy/") + body + footer())
 
 # ---------- Sitemap ----------
 old = PUB / "prestations" / ACADEMY_SLUG

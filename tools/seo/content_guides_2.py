@@ -67,7 +67,7 @@ GUIDES2 = {
 
 <h2>Passer à la vitesse supérieure : automatiser</h2>
 <p>Ces usages font gagner du temps à chaque fois que vous ouvrez l'outil. L'étape suivante consiste à relier l'IA à vos outils pour que certaines tâches se fassent <b>sans vous</b> : une demande de devis qui arrive dans un tableau, un brouillon de réponse préparé automatiquement, un récapitulatif hebdomadaire envoyé chaque lundi. C'est ce que détaille notre guide <a href="/guides/automatiser-son-entreprise-avec-l-ia/">Automatiser son entreprise avec l'IA sans coder</a>, et notre comparatif <a href="/guides/zapier-make-n8n-comparatif/">Zapier, Make ou n8n</a>.</p>
-<p>Pour apprendre la méthode pas à pas, <a href="/aria-academy/">Aria Academy</a> propose une formation en ligne en 9 modules : panorama des assistants IA, méthode pour écrire des prompts efficaces, bibliothèque de prompts métier, puis automatisations sans code. Elle est accessible dès 390 €.</p>
+<p>Pour apprendre la méthode pas à pas, <a href="/aria-academy/">Aria Academy</a> propose une formation en ligne en 9 modules : panorama des assistants IA, méthode pour écrire des prompts efficaces, bibliothèque de prompts métier, puis automatisations sans code. Elle coûte 97 €, avec un accès à vie.</p>
 """,
  faq=[("ChatGPT gratuit suffit-il pour une entreprise ?","Pour découvrir et pour des usages ponctuels, la version gratuite suffit souvent. Pour un usage quotidien en équipe, les offres professionnelles apportent plus de capacité et de meilleures garanties sur les données."),
       ("Quel assistant IA choisir : ChatGPT, Claude, Mistral ou Gemini ?","Ils se valent sur la plupart des usages courants. Le meilleur choix dépend de vos outils (Google, Microsoft), de vos exigences sur les données et de votre préférence de style. L'essentiel est d'apprendre à bien formuler ses demandes."),
@@ -127,7 +127,7 @@ GUIDES2 = {
 <li><b>Post réseaux sociaux</b> : <i>« Voici 3 de mes anciennes publications [EXEMPLES]. Dans le même ton, écris une publication sur [SUJET] pour [RÉSEAU], avec une accroche forte en première ligne et un appel à l'action à la fin. »</i></li>
 <li><b>Procédure</b> : <i>« Je veux déléguer la tâche suivante : [TÂCHE]. Pose-moi des questions une par une jusqu'à pouvoir écrire une procédure que quelqu'un d'autre pourra suivre sans moi. »</i></li>
 </ul>
-<p>La méthode pour écrire des prompts efficaces et la construction d'une bibliothèque de prompts métier font partie du module 4 d'<a href="/aria-academy/">Aria Academy</a>, la formation en ligne pour utiliser l'IA dans son entreprise sans coder. Pour une équipe, Maison Aria propose aussi des <a href="/prestations/pack-de-prompts-personnalises/">packs de prompts personnalisés</a>.</p>
+<p>La méthode pour écrire des prompts efficaces et la construction d'une bibliothèque de prompts métier font partie du module 4 d'<a href="/aria-academy/">Aria Academy</a>, la formation en ligne pour utiliser l'IA dans son entreprise sans coder.</p>
 """,
  faq=[("Qu'est-ce qu'un prompt ?","C'est la consigne que vous donnez à un assistant IA comme ChatGPT, Claude ou Mistral. Sa qualité détermine en grande partie la qualité de la réponse."),
       ("Faut-il écrire des prompts très longs ?","Non : il faut écrire des prompts complets. Pour une tâche simple, deux ou trois phrases avec le contexte, la tâche et le format suffisent."),
@@ -177,7 +177,7 @@ GUIDES2 = {
 
 <h2>Notre conseil : commencez petit</h2>
 <p>Le meilleur outil est celui que vous utiliserez vraiment. Choisissez <b>une seule</b> tâche répétitive, construisez-la, laissez-la tourner deux semaines, mesurez le temps gagné, puis passez à la suivante. Et surtout, décrivez d'abord la tâche étape par étape : une automatisation ne fait qu'exécuter un processus clair (c'est la méthode détaillée dans <a href="/guides/automatiser-son-entreprise-avec-l-ia/">Automatiser son entreprise avec l'IA sans coder</a>).</p>
-<p>Dans <a href="/aria-academy/">Aria Academy</a>, les ateliers sont réalisés pas à pas dans n8n, avec un tableau de correspondance pour retrouver chaque bouton dans Make et Zapier : vous apprenez la logique, pas un seul logiciel. Si vous préférez déléguer, Maison Aria réalise aussi des <a href="/prestations/automatisation-simple/">automatisations</a> et des <a href="/prestations/workflow-ia/">workflows IA</a> sur mesure.</p>
+<p>Dans <a href="/aria-academy/">Aria Academy</a>, les ateliers sont réalisés pas à pas dans n8n, avec un tableau de correspondance pour retrouver chaque bouton dans Make et Zapier : vous apprenez la logique, pas un seul logiciel.</p>
 """,
  faq=[("Quel est l'outil d'automatisation le plus simple ?","Zapier est généralement le plus simple pour un premier pas : interface guidée et très large catalogue d'applications."),
       ("Faut-il savoir coder pour utiliser n8n ?","Non, n8n se construit aussi par blocs visuels. Il est simplement plus technique que Zapier, surtout si vous l'installez sur votre propre serveur."),
