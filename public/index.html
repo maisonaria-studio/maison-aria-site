@@ -470,7 +470,6 @@ footer small{color:var(--cream-dim);font-size:14px}
       <a class="hide-m" href="#formules">Formules</a>
       <a href="#services">Services</a>
       <a class="hide-m" href="#portfolio">Portfolio</a>
-      <a href="#galeries">Galeries</a>
       <a class="hide-m" href="/aria-academy/">Aria Academy</a>
       <a class="cta" href="#contact">Devis</a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
@@ -481,7 +480,6 @@ footer small{color:var(--cream-dim);font-size:14px}
     <a href="#formules">Formules mensuelles</a>
     <a href="#services">Toutes les prestations</a>
     <a href="#portfolio">Portfolio</a>
-    <a href="#galeries">Vos photos</a>
     <a href="/aria-academy/">Aria Academy · formation IA</a>
     <a href="/guides/">Guides</a>
     <a href="/formation/">Espace formation</a>
@@ -525,7 +523,7 @@ footer small{color:var(--cream-dim);font-size:14px}
         </div>
         <div class="univ">
           <h3>Maison Aria Visuals 🪻</h3>
-          <p class="tags"><span>Photographie ·</span> <span>Vidéo ·</span> <span>Montage ·</span> <span>Événements ·</span> <span>Sport ·</span> <span>Galeries photo</span></p>
+          <p class="tags"><span>Photographie ·</span> <span>Vidéo ·</span> <span>Montage ·</span> <span>Événements ·</span> <span>Sport</span></p>
           <ul class="cats" id="cats-visuals"></ul>
           <a class="btn" href="#services" data-go="visuals">Voir les prestations photo &amp; vidéo <span class="arr">↗</span></a>
         </div>
@@ -574,52 +572,6 @@ footer small{color:var(--cream-dim);font-size:14px}
     </div>
   </section>
 
-  <section id="galeries">
-    <div class="wrap">
-      <h2 class="h-xl">Vos photos</h2>
-      <p class="lead">Vous avez été photographié·e par Maison Aria Visuals lors d'un événement ? Ouvrez la galerie de l'événement, choisissez vos photos et commandez-les. Les photos en ligne portent un filigrane : vous recevez les versions haute définition sans filigrane après votre règlement.</p>
-      <ol class="gal-steps">
-        <li><span class="k">1</span><b>Ouvrez la galerie</b>Choisissez votre événement dans la liste ci-dessous.</li>
-        <li><span class="k">2</span><b>Sélectionnez</b>Cliquez sur les photos qui vous plaisent pour les ajouter à votre sélection.</li>
-        <li><span class="k">3</span><b>Commandez</b>Envoyez votre sélection avec votre nom et votre e-mail. Vous recevez le RIB et le montant par e-mail.</li>
-        <li><span class="k">4</span><b>Recevez vos photos</b>Dès réception du virement, je vous envoie vos photos en haute définition, sans filigrane.</li>
-      </ol>
-      <div class="events" id="events"></div>
-      <p class="gal-foot">Vous ne trouvez pas votre événement ? <a href="#contact">Écrivez-moi</a> en indiquant l'événement et votre véhicule, bateau ou tenue, je vous envoie le lien.</p>
-
-      <!-- Vue d'une galerie -->
-      <div class="gv" id="gv" hidden>
-        <div class="gv-head">
-          <button class="back" type="button" id="gv-back">← Tous les événements</button>
-          <div>
-            <span class="date" id="gv-date"></span>
-            <h3 id="gv-title"></h3>
-            <p class="gv-info" id="gv-info"></p>
-          </div>
-        </div>
-        <p class="tarif"><b>Tarif</b> · <span id="gv-tarif"></span></p>
-        <p class="demo-note" id="gv-demo" hidden>Aperçu : ces images sont des exemples. Tes photos filigranées remplaceront ces vignettes une fois ajoutées.</p>
-        <div class="pgrid" id="pgrid"></div>
-      </div>
-    </div>
-
-    <!-- Barre de sélection -->
-    <div class="selbar" id="selbar" hidden>
-      <div class="selbar-in">
-        <span id="sel-count"></span>
-        <button type="button" class="linkbtn" id="sel-clear">Vider</button>
-        <button type="button" class="btn" id="sel-order">Commander <span class="arr">↗</span></button>
-      </div>
-    </div>
-
-    <!-- Visionneuse -->
-    <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visionneuse photo">
-      <button type="button" class="lb-x" id="lb-x" aria-label="Fermer">×</button>
-      <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Photo précédente">‹</button>
-      <figure><img id="lb-img" alt="" draggable="false"><figcaption><span id="lb-ref"></span><button type="button" class="btn" id="lb-sel"></button></figcaption></figure>
-      <button type="button" class="lb-nav next" id="lb-next" aria-label="Photo suivante">›</button>
-    </div>
-
     <!-- Demande d'accès Aria Academy -->
     <div class="ov" id="acOv" hidden role="dialog" aria-modal="true" aria-labelledby="ac-title">
       <div class="panel">
@@ -645,31 +597,6 @@ footer small{color:var(--cream-dim);font-size:14px}
         <p class="ov-how">Déjà inscrit·e ? <a href="/formation/">Accéder à l'espace formation</a></p>
       </div>
     </div>
-
-    <!-- Commande -->
-    <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov-title">
-      <div class="panel">
-        <button type="button" class="lb-x" id="ov-x" aria-label="Fermer">×</button>
-        <h3 id="ov-title">Votre commande</h3>
-        <p class="ov-ev" id="ov-ev"></p>
-        <ul class="ov-list" id="ov-list"></ul>
-        <p class="ov-total" id="ov-total"></p>
-        <form id="oform" novalidate>
-          <label>Nom et prénom<input id="o-name" required autocomplete="name"></label>
-          <label>E-mail<input id="o-email" type="email" required autocomplete="email"></label>
-          <label>Téléphone (facultatif)<input id="o-tel" type="tel" autocomplete="tel"></label>
-          <label>Message (facultatif)<textarea id="o-msg" placeholder="Une précision sur votre commande…"></textarea></label>
-          <label class="check"><input type="checkbox" id="o-cgv" required><span>J'ai lu et j'accepte les <a href="#cgv">conditions générales de vente</a> et la <a href="#propriete-intellectuelle">licence d'utilisation des photos</a>.</span></label>
-          <label class="check"><input type="checkbox" id="o-retract" required><span>Je demande l'envoi de mes photos dès réception de mon paiement et je reconnais perdre mon droit de rétractation une fois les fichiers envoyés.</span></label>
-          <p class="small-print">Vos données servent uniquement à traiter votre commande. <a href="#confidentialite">Politique de confidentialité</a>.</p>
-          <button class="btn" type="submit">Envoyer ma commande <span class="arr">↗</span></button>
-          <p class="note" id="o-note" hidden></p>
-        </form>
-        <p class="ov-how">Vous recevrez par e-mail le RIB et le montant à régler. Vos photos en haute définition, sans filigrane, vous sont envoyées dès réception du virement.</p>
-      </div>
-    </div>
-    </div>
-  </section>
 
   <section id="methode">
     <div class="wrap">
@@ -835,8 +762,7 @@ footer small{color:var(--cream-dim);font-size:14px}
   <tbody>
     <tr><td>Répondre à vos demandes et établir un devis</td><td>Mesures précontractuelles prises à votre demande</td></tr>
     <tr><td>Donner accès à la formation en ligne et suivre la progression</td><td>Exécution du contrat</td></tr>
-    <tr><td>Réaliser les prestations, gérer les commandes de photos, facturer</td><td>Exécution du contrat et obligations légales comptables</td></tr>
-    <tr><td>Présenter et proposer à la vente les photos d'événements dans les galeries</td><td>Intérêt légitime de Maison Aria, avec possibilité de retrait sur simple demande</td></tr>
+    <tr><td>Réaliser les prestations et facturer</td><td>Exécution du contrat et obligations légales comptables</td></tr>
     <tr><td>Présenter des réalisations dans le portfolio et sur les réseaux sociaux</td><td>Accord du client ou de la personne photographiée</td></tr>
     <tr><td>Afficher les publications Instagram sur le site</td><td>Votre consentement (bandeau cookies)</td></tr>
     <tr><td>Envoyer la série d'e-mails « 5 prompts », dont le dernier présente Aria Academy</td><td>Votre consentement, retiré en un clic dans chaque e-mail</td></tr>
@@ -853,7 +779,6 @@ footer small{color:var(--cream-dim);font-size:14px}
   <li>Données clients : pendant la relation commerciale, puis 3 ans.</li>
   <li>Comptes de formation en ligne : pendant la durée de l'accès, puis 3 ans.</li>
   <li>Devis signés, factures et pièces comptables : 10 ans (article L123-22 du Code de commerce).</li>
-  <li>Photos des galeries d'événements : <span data-l="galerieDuree"></span> après l'événement, sauf demande de retrait anticipé.</li>
   <li>Série d'e-mails « 5 prompts » : 1 an après l'inscription, ou jusqu'à votre désinscription.</li>
   <li>Données techniques de mesure d'un achat : effacées dès que la vente est enregistrée, et au plus tard sous 30 jours.</li>
   <li>Journaux de connexion : 12 mois au maximum.</li>
@@ -872,7 +797,7 @@ footer small{color:var(--cream-dim);font-size:14px}
 <p>Lorsque des données sont transférées hors de l'Union européenne, ces transferts sont encadrés par des garanties appropriées : décision d'adéquation (Data Privacy Framework UE–États-Unis) ou clauses contractuelles types de la Commission européenne.</p>
 
 <h2>6. Droit à l'image et retrait d'une photo</h2>
-<p>Toute personne apparaissant sur une photo publiée dans une galerie, dans le portfolio ou sur les réseaux de Maison Aria peut en demander le retrait à tout moment, en écrivant à maisonaria.contact@gmail.com et en indiquant la référence de la photo (par exemple VST-012). Le retrait est effectué dans les meilleurs délais.</p>
+<p>Toute personne apparaissant sur une photo publiée dans le portfolio ou sur les réseaux de Maison Aria peut en demander le retrait à tout moment, en écrivant à maisonaria.contact@gmail.com et en indiquant la photo concernée. Le retrait est effectué dans les meilleurs délais.</p>
 <p>Les photos sur lesquelles un mineur est identifiable ne sont diffusées qu'avec l'accord de ses représentants légaux ou de la structure organisatrice ayant recueilli cet accord.</p>
 
 <h2>7. Vos droits</h2>
@@ -925,32 +850,28 @@ footer small{color:var(--cream-dim);font-size:14px}
 </ul>
 <p>Le droit moral de l'auteur est inaliénable : les œuvres ne peuvent pas être dénaturées, et la mention « © Maison Aria » est appréciée lorsque le support le permet. Les fichiers sources et de travail (rushs, fichiers Photoshop, Illustrator, projets de montage) ne sont pas remis, sauf mention contraire au devis.</p>
 
-<h2>3. Photos achetées dans les galeries</h2>
-<p>L'achat d'une photo dans une galerie d'événement donne droit à une <b>licence d'usage personnel et non commercial</b> : impression privée, partage sur vos réseaux sociaux personnels (la mention @maisonaria_visuals est appréciée).</p>
-<p>Tout usage commercial ou professionnel (entreprise, sponsor, club, presse, publicité) nécessite une licence spécifique sur devis. Il est interdit d'utiliser, de recadrer pour masquer le filigrane ou de retirer le filigrane des photos affichées dans les galeries.</p>
-
-<h2>4. Portfolio</h2>
+<h2>3. Portfolio</h2>
 <p>Sauf refus écrit du client ou clause de confidentialité, Maison Aria peut présenter les réalisations effectuées dans son portfolio, sur ce site et sur ses réseaux sociaux.</p>
 
-<h2>5. Éléments fournis par le client</h2>
+<h2>4. Éléments fournis par le client</h2>
 <p>Le client garantit détenir les droits sur les éléments qu'il fournit (logos, textes, images, musiques) ainsi que les autorisations des personnes et des lieux filmés ou photographiés à sa demande.</p>
 </template>
 
 <template id="t-cgv">
 <h2 class="doc-h1">Conditions générales de vente</h2>
-<p class="upd">Prestations de services et vente de photographies · Dernière mise à jour : <span data-l="maj"></span></p>
+<p class="upd">Prestations de services et formation en ligne · Dernière mise à jour : <span data-l="maj"></span></p>
 
 <h2>Article 1 · Objet</h2>
-<p>Les présentes conditions s'appliquent à toutes les prestations proposées par Maison Aria (<span data-l="nom"></span>, <span data-l="statut"></span>, SIRET <span data-l="siret"></span>, <span data-l="adresse"></span>) : stratégie et réseaux sociaux, photographie, vidéo et montage, identité visuelle et graphisme, formation en ligne Aria Academy, formules mensuelles, ainsi qu'à la vente de photographies via les galeries du site. Elles s'adressent aux clients professionnels comme aux particuliers. Toute commande implique leur acceptation.</p>
+<p>Les présentes conditions s'appliquent à toutes les prestations proposées par Maison Aria (<span data-l="nom"></span>, <span data-l="statut"></span>, SIRET <span data-l="siret"></span>, <span data-l="adresse"></span>) : stratégie et réseaux sociaux, photographie, vidéo et montage, identité visuelle et graphisme, formation en ligne Aria Academy, formules mensuelles. Elles s'adressent aux clients professionnels comme aux particuliers. Toute commande implique leur acceptation.</p>
 
 <h2>Article 2 · Devis et commande</h2>
-<p>Chaque prestation fait l'objet d'un devis gratuit, valable 30 jours. La commande est ferme à réception du devis signé avec la mention « bon pour accord » et du versement de l'acompte. La formation en ligne Aria Academy fait exception : elle s'achète directement sur le site, sans devis (article 12).</p>
+<p>Chaque prestation fait l'objet d'un devis gratuit, valable 30 jours. La commande est ferme à réception du devis signé avec la mention « bon pour accord » et du versement de l'acompte. La formation en ligne Aria Academy fait exception : elle s'achète directement sur le site, sans devis (article 11).</p>
 
 <h2>Article 3 · Prix</h2>
 <p>Les tarifs affichés sur le site sont des prix de départ (« à partir de »). Le prix définitif est celui du devis accepté, sauf pour Aria Academy, vendue au prix ferme affiché au moment de l'achat. Les prix sont exprimés en euros. <span data-l="tva"></span>. Des frais de déplacement peuvent s'appliquer en dehors du Golfe de Saint-Tropez : ils sont indiqués au devis.</p>
 
 <h2>Article 4 · Paiement</h2>
-<p>Sauf mention contraire au devis, un acompte de <span data-l="acompte"></span> est versé à la commande et le solde à la livraison, par virement bancaire. Les fichiers définitifs sont livrés après paiement intégral. Aria Academy se paie en totalité à la commande, en ligne (article 12).</p>
+<p>Sauf mention contraire au devis, un acompte de <span data-l="acompte"></span> est versé à la commande et le solde à la livraison, par virement bancaire. Les fichiers définitifs sont livrés après paiement intégral. Aria Academy se paie en totalité à la commande, en ligne (article 11).</p>
 <p>Pour les clients professionnels, tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce). Aucun escompte n'est accordé en cas de paiement anticipé.</p>
 
 <h2>Article 5 · Formules mensuelles</h2>
@@ -966,18 +887,7 @@ footer small{color:var(--cream-dim);font-size:14px}
 <h2>Article 8 · Annulation et report</h2>
 <p>Le client peut reporter une séance une fois sans frais s'il prévient au moins 48 heures à l'avance. En cas d'annulation par le client après la commande, l'acompte reste acquis à Maison Aria. En cas d'empêchement de Maison Aria (force majeure, maladie, météo rendant la prestation impossible), la prestation est reportée à une date convenue ou les sommes versées sont remboursées.</p>
 
-<h2>Article 9 · Vente de photos via les galeries</h2>
-<ul>
-  <li>Les photos des galeries d'événements sont présentées en basse définition, avec filigrane.</li>
-  <li>Le tarif, dégressif selon le nombre de photos commandées, est affiché dans chaque galerie : 7 € la première photo, puis 1 € de moins par photo jusqu'à la cinquième (25 € les 5 photos), puis 3 € par photo supplémentaire.</li>
-  <li>Le client sélectionne ses photos et envoie sa commande via le formulaire. Maison Aria lui adresse par e-mail la confirmation, le montant et ses coordonnées bancaires (RIB).</li>
-  <li>Le paiement s'effectue par virement sous 7 jours ; passé ce délai, la commande peut être annulée.</li>
-  <li>Les photos en haute définition, sans filigrane, sont envoyées par e-mail ou lien de téléchargement dans les 7 jours suivant la réception du paiement.</li>
-  <li>Les photos achetées sont soumises à la licence d'usage personnel décrite dans la page <a href="#propriete-intellectuelle">Propriété intellectuelle</a>.</li>
-  <li>Les galeries restent en ligne <span data-l="galerieDuree"></span> après l'événement.</li>
-</ul>
-
-<h2>Article 10 · Droit de rétractation (clients particuliers)</h2>
+<h2>Article 9 · Droit de rétractation (clients particuliers)</h2>
 <p>Pour un contrat conclu à distance ou hors établissement, le client consommateur dispose d'un délai de 14 jours à compter de la conclusion du contrat pour se rétracter, sans avoir à se justifier (article L221-18 du Code de la consommation), en adressant sa décision par e-mail à maisonaria.contact@gmail.com.</p>
 <p>Ce droit ne peut pas être exercé :</p>
 <ul>
@@ -987,16 +897,16 @@ footer small{color:var(--cream-dim);font-size:14px}
 </ul>
 <p>Si le client demande que la prestation commence avant la fin du délai puis se rétracte, il verse un montant proportionnel au service déjà fourni (article L221-25).</p>
 
-<h2>Article 11 · Responsabilité</h2>
+<h2>Article 10 · Responsabilité</h2>
 <p>Maison Aria est tenue à une obligation de moyens. Sa responsabilité ne peut être engagée pour l'usage que le client fait des contenus livrés, ni pour les éléments fournis par le client.</p>
 
-<h2>Article 12 · Formation en ligne</h2>
+<h2>Article 11 · Formation en ligne</h2>
 <p><b>Aria Academy (formation en ligne).</b> Le programme et la durée indicative sont présentés sur la page <a href="/aria-academy/">Aria Academy</a>. La formation s'achète directement sur le site, au prix affiché au moment de la commande, en euros toutes taxes comprises (<span data-l="tva"></span>). Le paiement s'effectue en ligne, en une fois, par carte bancaire ou portefeuille électronique, via la plateforme sécurisée Stripe ; Maison Aria n'a jamais accès aux coordonnées bancaires du client. La commande est ferme dès la validation du paiement. Le code d'accès personnel est envoyé à l'adresse e-mail indiquée lors de la commande dès la confirmation du paiement, accompagné de la confirmation de la commande ; une facture est également transmise par e-mail. L'accès est accordé à vie, c'est-à-dire pour toute la durée d'exploitation de la formation par Maison Aria. Il comprend, sans supplément, toutes les mises à jour et évolutions de la formation (nouvelles leçons, nouveaux modules, nouvelles ressources), même si son prix de vente augmente par la suite. Un guide PDF offert est envoyé avec le code d'accès. L'accès est personnel : le code ne peut être ni partagé ni cédé, et un accès utilisé par plusieurs personnes peut être suspendu.</p>
 
-<h2>Article 13 · Propriété intellectuelle et données personnelles</h2>
+<h2>Article 12 · Propriété intellectuelle et données personnelles</h2>
 <p>Voir les pages <a href="#propriete-intellectuelle">Propriété intellectuelle</a> et <a href="#confidentialite">Politique de confidentialité</a>.</p>
 
-<h2>Article 14 · Médiation et litiges</h2>
+<h2>Article 13 · Médiation et litiges</h2>
 <p>En cas de litige, le client est invité à contacter d'abord Maison Aria pour trouver une solution amiable. Le client consommateur peut recourir gratuitement au médiateur de la consommation : <span data-l="mediateur"></span>.</p>
 <p>Les présentes conditions sont soumises au droit français. Pour les clients professionnels, tout litige relève des tribunaux compétents du ressort du domicile professionnel de Maison Aria.</p>
 </template>
@@ -1005,7 +915,6 @@ footer small{color:var(--cream-dim);font-size:14px}
 <!-- Formulaires déclarés pour Netlify Forms (invisibles) -->
 <form name="contact" data-netlify="true" hidden><input name="nom"><input name="email"><input name="telephone"><input name="entreprise"><input name="prestation"><textarea name="message"></textarea></form>
 <form name="formation" data-netlify="true" hidden><input name="nom"><input name="email"><input name="telephone"><textarea name="message"></textarea><input name="acceptation"></form>
-<form name="commande" data-netlify="true" hidden><input name="evenement"><input name="photos"><input name="nombre"><input name="total"><input name="nom"><input name="email"><input name="telephone"><textarea name="message"></textarea><input name="acceptation"></form>
 
 <script>
 const IS_LIVE = "netlify" === "netlify";
@@ -1025,7 +934,7 @@ const LEGAL = {
   acompte: "30 %",
   preavis: "un mois",
   galerieDuree: "12 mois",
-  maj: "16 décembre 2026"
+  maj: "21 décembre 2026"
 };
 // 1) Fils Instagram : sur behold.so, crée un flux par compte et colle chaque identifiant ("Feed ID").
 const INSTAGRAM = [
@@ -1034,11 +943,6 @@ const INSTAGRAM = [
   {handle:"maisonaria_visuals", name:"Maison Aria Visuals 🪻", bio:"Photographie · Vidéo · Événements · Sport", feedId:"Brw7hx1mihDovWbZDtjc",
    tiles:[["Événements","Les Voiles de Saint-Tropez"],["Automobile","Rêves Auto"],["Sport","En mouvement"],["Vidéo","Aftermovie"]]}
 ];
-// 2) Galeries photo : elles se gèrent depuis l'espace dédié (ton-domaine.fr/admin), rien à modifier ici.
-//    Lien direct à imprimer en QR code sur tes cartes : https://ton-domaine.fr/#g-<id> (le lien exact est affiché dans l'espace dédié).
-// 3) Tarif des photos : 1re photo 7 €, puis 1 € de moins par photo jusqu'à la 5e (5 photos = 25 €), puis 3 € par photo supplémentaire.
-const PHOTO_PRICES = [7, 6, 5, 4, 3];   // prix de la 1re, 2e, 3e, 4e et 5e photo
-const PHOTO_PRICE_AFTER = 3;           // prix de chaque photo à partir de la 6e
 /* ============================= */
 
 const PLANS = [
@@ -1251,7 +1155,7 @@ document.getElementById("doc-x").addEventListener("click",closeDoc);
 document.addEventListener("click",e=>{
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const id = a.getAttribute("href").slice(1);
-  if (DOCS.includes(id)) { e.preventDefault(); if (!ov.hidden) closeOrder(); openDoc(id); }
+  if (DOCS.includes(id)) { e.preventDefault(); openDoc(id); }
   else if (!docEl.hidden) closeDoc();
 });
 document.addEventListener("keydown",e=>{ if (e.key==="Escape" && !docEl.hidden) closeDoc(); });
@@ -1281,157 +1185,6 @@ async function sendForm(formName, fields, subject, bodyText){
     `<span aria-hidden="true">${[...w].map(ch=>`<span class="l" style="--i:${i++}">${ch}</span>`).join("")}</span>`).join("");
   document.getElementById("wm").addEventListener("click",()=>{mark.classList.remove("anim");void mark.offsetWidth;mark.classList.add("anim");});
 })();
-
-// Galeries
-const pad = n => String(n).padStart(3,"0");
-const EX_COLORS = [["#0A22AE","#2F5FD8"],["#F0993F","#E0822A"],["#071A8C","#0A22AE"],["#2F5FD8","#F0993F"],["#F4F1EA","#CFD6F5"]];
-function exampleImg(n){
-  const c=document.createElement("canvas"); c.width=800; c.height=1000; const x=c.getContext("2d");
-  const [a,b]=EX_COLORS[n%EX_COLORS.length]; const g=x.createLinearGradient(0,0,800,1000); g.addColorStop(0,a); g.addColorStop(1,b);
-  x.fillStyle=g; x.fillRect(0,0,800,1000);
-  const dark = a!=="#F4F1EA";
-  x.fillStyle = dark?"rgba(244,241,234,.9)":"#0A22AE"; x.font="800 150px sans-serif"; x.textAlign="center"; x.fillText(pad(n),400,560);
-  x.font="600 36px sans-serif"; x.fillText("EXEMPLE",400,640);
-  x.save(); x.translate(400,500); x.rotate(-Math.PI/6); x.fillStyle = dark?"rgba(244,241,234,.18)":"rgba(10,34,174,.15)"; x.font="800 54px sans-serif";
-  for(let y=-900;y<900;y+=150) x.fillText("MAISON ARIA   MAISON ARIA   MAISON ARIA",0,y); x.restore();
-  return c.toDataURL("image/jpeg",.8);
-}
-const priceFor = n => { let s=0; for(let k=0;k<n;k++) s += k<PHOTO_PRICES.length ? PHOTO_PRICES[k] : PHOTO_PRICE_AFTER; return s; };
-const TARIF = "1 photo 7 € · 2 photos 13 € · 3 photos 18 € · 4 photos 22 € · 5 photos 25 € · puis 3 € par photo";
-const LIVE = FORMS === "netlify";
-const frDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d||"") ? new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}) : (d||"");
-let GALLERIES = [];
-const evWrap = document.getElementById("events");
-function initGalleries(list, demo){
-  GALLERIES = list.map(e=>{
-    const g = {...e, date: frDate(e.date), demo};
-    g.n = demo ? 12 : e.photos.length;
-    g.num = i => demo ? i : e.photos[i-1];
-    g.src = i => demo ? (g._ex ||= {}, g._ex[i] ||= exampleImg(i)) : `/api/photo/${e.id}/${g.num(i)}`;
-    g.ref = i => `${g.code}-${pad(g.num(i))}`;
-    g.coverSrc = demo ? "" : (e.cover ? `/api/photo/${e.id}/${e.cover}` : "");
-    return g;
-  });
-  evWrap.innerHTML = GALLERIES.length ? GALLERIES.map(g=>`<button type="button" class="event" data-g="${g.id}">
-    <div class="cover">${g.coverSrc?`<img src="${g.coverSrc}" alt="" loading="lazy">`:`<span class="ph">${esc(g.title)}</span>`}</div>
-    <div class="body"><span class="date">${esc(g.date)}</span><h3>${esc(g.title)}</h3><span class="lieu">${esc(g.lieu)} · ${g.n} photos</span>
-    <span class="go">Ouvrir la galerie ↗</span></div>
-  </button>`).join("") : `<p class="gal-empty">Les prochaines galeries arrivent très bientôt.</p>`;
-    const h=location.hash.replace(/^#g-/,""); if(h && h!==location.hash) openGallery(h);
-}
-const gv=document.getElementById("gv"), pgrid=document.getElementById("pgrid"), selbar=document.getElementById("selbar");
-const lb=document.getElementById("lb"), lbImg=document.getElementById("lb-img"), ov=document.getElementById("ov");
-let cur=null, lbIdx=1; const picks=new Map(); // id -> Set
-const setOf = g => picks.get(g.id) || (picks.set(g.id,new Set()), picks.get(g.id));
-const euros = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2});
-
-function openGallery(id, scroll=true){
-  const g = GALLERIES.find(x=>x.id===id); if(!g||!g.n) return;
-  cur=g;
-  document.getElementById("gv-date").textContent=g.date;
-  document.getElementById("gv-title").textContent=g.title;
-  document.getElementById("gv-info").textContent=`${g.lieu} · ${g.n} photos · Cliquez sur une photo pour l'agrandir, sur ✓ pour la sélectionner.`;
-  document.getElementById("gv-demo").hidden=!g.demo;
-  document.getElementById("gv-tarif").textContent=TARIF;
-  const s=setOf(g);
-  pgrid.innerHTML = Array.from({length:g.n},(_,k)=>k+1).map(i=>`
-    <div class="ph-tile${s.has(i)?" on":""}" data-i="${i}">
-      <img src="${g.src(i)}" alt="Photo ${g.ref(i)}" loading="lazy" draggable="false">
-      <span class="ref">${g.ref(i)}</span>
-      <button type="button" class="pick" aria-pressed="${s.has(i)}" aria-label="Sélectionner la photo ${g.ref(i)}">✓</button>
-    </div>`).join("");
-  evWrap.hidden=true; document.querySelector(".gal-steps").hidden=true; document.querySelector(".gal-foot").hidden=true;
-  gv.hidden=false; updateBar();
-  try{history.replaceState(null,"","#g-"+g.id);}catch(_){}
-  if(scroll) document.getElementById("galeries").scrollIntoView({behavior:"smooth"});
-}
-function closeGallery(){
-  cur=null; gv.hidden=true; selbar.hidden=true; evWrap.hidden=false;
-  document.querySelector(".gal-steps").hidden=false; document.querySelector(".gal-foot").hidden=false;
-  try{history.replaceState(null,"","#galeries");}catch(_){}
-  document.getElementById("galeries").scrollIntoView({behavior:"smooth"});
-}
-function toggle(i){
-  const s=setOf(cur); s.has(i)?s.delete(i):s.add(i);
-  const t=pgrid.querySelector(`[data-i="${i}"]`);
-  if(t){t.classList.toggle("on",s.has(i));t.querySelector(".pick").setAttribute("aria-pressed",s.has(i));}
-  updateBar(); if(!lb.hidden) showLb(lbIdx);
-}
-function updateBar(){
-  const n=cur?setOf(cur).size:0;
-  selbar.hidden = !cur || n===0;
-  document.getElementById("sel-count").textContent = `${n} photo${n>1?"s":""} sélectionnée${n>1?"s":""} · ${euros(priceFor(n))}`;
-}
-evWrap.addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(b) openGallery(b.dataset.g);});
-document.getElementById("gv-back").addEventListener("click",closeGallery);
-pgrid.addEventListener("click",e=>{
-  const t=e.target.closest(".ph-tile"); if(!t) return; const i=+t.dataset.i;
-  if(e.target.closest(".pick")) toggle(i); else showLb(i);
-});
-pgrid.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG") e.preventDefault();});
-document.getElementById("sel-clear").addEventListener("click",()=>{setOf(cur).clear(); openGallery(cur.id,false);});
-
-// Visionneuse
-function showLb(i){
-  lbIdx=((i-1+cur.n)%cur.n)+1;
-  lbImg.src=cur.src(lbIdx); lbImg.alt="Photo "+cur.ref(lbIdx);
-  document.getElementById("lb-ref").textContent=`${cur.ref(lbIdx)} · ${lbIdx} / ${cur.n}`;
-  const on=setOf(cur).has(lbIdx), b=document.getElementById("lb-sel");
-  b.textContent= on?"✓ Sélectionnée":"Sélectionner cette photo"; b.classList.toggle("on",on);
-  if(lb.hidden){lb.hidden=false;document.body.classList.add("lock");document.getElementById("lb-x").focus();}
-}
-function closeLb(){lb.hidden=true;document.body.classList.remove("lock");}
-document.getElementById("lb-x").addEventListener("click",closeLb);
-document.getElementById("lb-prev").addEventListener("click",()=>showLb(lbIdx-1));
-document.getElementById("lb-next").addEventListener("click",()=>showLb(lbIdx+1));
-document.getElementById("lb-sel").addEventListener("click",()=>toggle(lbIdx));
-lb.addEventListener("click",e=>{if(e.target===lb) closeLb();});
-lbImg.addEventListener("contextmenu",e=>e.preventDefault());
-let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-lb.addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showLb(lbIdx+(d<0?1:-1));tx=null;});
-document.addEventListener("keydown",e=>{
-  if(!lb.hidden){ if(e.key==="Escape")closeLb(); if(e.key==="ArrowRight")showLb(lbIdx+1); if(e.key==="ArrowLeft")showLb(lbIdx-1); if(e.key===" "){e.preventDefault();toggle(lbIdx);} }
-  else if(!ov.hidden && e.key==="Escape") closeOrder();
-});
-
-// Commande
-function renderOrder(){
-  const s=[...setOf(cur)].sort((a,b)=>a-b);
-  document.getElementById("ov-ev").textContent=`${cur.title} · ${cur.date}`;
-  document.getElementById("ov-list").innerHTML=s.map(i=>`<li><img src="${cur.src(i)}" alt="">${cur.ref(i)}<button type="button" data-rm="${i}" aria-label="Retirer ${cur.ref(i)}">×</button></li>`).join("");
-  document.getElementById("ov-total").textContent=`${s.length} photo${s.length>1?"s":""} · total ${euros(priceFor(s.length))}`;
-  if(!s.length) closeOrder();
-}
-function openOrder(){ if(!setOf(cur).size) return; renderOrder(); ov.hidden=false; document.body.classList.add("lock"); document.getElementById("o-name").focus(); }
-function closeOrder(){ ov.hidden=true; document.body.classList.remove("lock"); }
-document.getElementById("sel-order").addEventListener("click",openOrder);
-document.getElementById("ov-x").addEventListener("click",closeOrder);
-ov.addEventListener("click",e=>{ if(e.target===ov) closeOrder(); const r=e.target.closest("[data-rm]"); if(r){toggle(+r.dataset.rm);renderOrder();} });
-document.getElementById("oform").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim(), note=document.getElementById("o-note");
-  const name=v("o-name"), email=v("o-email");
-  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){note.hidden=false;note.textContent="Merci d'indiquer votre nom et une adresse e-mail valide.";return;}
-  if(!document.getElementById("o-cgv").checked||!document.getElementById("o-retract").checked){note.hidden=false;note.textContent="Merci de cocher les deux cases pour valider votre commande.";return;}
-  const s=[...setOf(cur)].sort((a,b)=>a-b), refs=s.map(i=>cur.ref(i)).join(", ");
-  const total = euros(priceFor(s.length));
-  const fields={evenement:`${cur.title} (${cur.date})`, photos:refs, nombre:String(s.length), total, nom:name, email, telephone:v("o-tel"), message:v("o-msg"), acceptation:`CGV et licence acceptées, renonciation au droit de rétractation à l'envoi des fichiers (${new Date().toLocaleString("fr-FR")})`};
-  const body=`Commande de photos\n\nÉvénement : ${fields.evenement}\nPhotos (${s.length}) : ${refs}\nTotal : ${total}\n\nNom : ${name}\nE-mail : ${email}\nTéléphone : ${fields.telephone||"-"}\n\n${fields.message}\n\n${fields.acceptation}`;
-  const how = await sendForm("commande", fields, `Commande photos : ${cur.title} (${s.length})`, body);
-  note.hidden=false;
-  note.innerHTML = how==="sent"
-    ? `<b>Commande envoyée, merci ${esc(name)} !</b> Vous allez recevoir par e-mail le RIB et le montant à régler. Vos photos sans filigrane vous seront envoyées dès réception du virement.`
-    : `Votre messagerie s'ouvre avec la commande pré-remplie : cliquez sur Envoyer pour la transmettre. Si rien ne s'ouvre, envoyez la liste <b>${esc(refs)}</b> à <b>${EMAIL}</b>.`;
-  if(how==="sent"){ setOf(cur).clear(); openGallery(cur.id,false); }
-});
-
-// Lien direct vers une galerie (QR code sur les cartes)
-// Chargement des galeries : depuis l'espace dédié sur le site en ligne, exemples dans l'aperçu
-if (LIVE) fetch("/api/events").then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>initGalleries(list,false));
-else initGalleries([
-  {id:"voiles-saint-tropez", code:"VST", title:"Les Voiles de Saint-Tropez", lieu:"Port de Saint-Tropez", date:"2026-09-26", photos:[]},
-  {id:"reves-auto", code:"RAS", title:"Rêves Auto", lieu:"Sainte-Maxime", date:"2026-09-26", photos:[]}
-], true);
 
 // Formulaire
 const sel = document.getElementById("f-svc");
@@ -1547,7 +1300,7 @@ document.getElementById("copy").addEventListener("click",e=>{
   mark("section .lead"); mark(".plans-note");
   mark(".hero .intro"); mark(".hero .ctas .btn",undefined,.12); mark(".hero .facts");
   document.querySelectorAll(".univ").forEach((el,i)=>{el.classList.add("rv", i?"rv-r":"rv-l");});
-  mark(".plan",undefined,.14); mark(".step",undefined,.12); mark(".gal-steps li",undefined,.1);
+  mark(".plan",undefined,.14); mark(".step",undefined,.12);
   mark(".filters"); mark("#contact form"); mark("#portfolio .wrap > *:not(.h-xl)",undefined,.1);
   const els = document.querySelectorAll(".rv");
   if (reduce || !("IntersectionObserver" in window)) { els.forEach(e=>e.classList.add("in")); return; }

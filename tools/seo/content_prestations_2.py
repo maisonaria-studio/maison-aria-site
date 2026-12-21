@@ -36,19 +36,18 @@ P3 = {
 "photographie-sportive": dict(
  kw="Photographe sportif dans le Var",
  meta="Photographe sportif pour clubs, compétitions et événements dans le Var et le Golfe de Saint-Tropez : action, portraits, ambiance. Dès 120 €.",
- txt="Photographier le sport demande d'anticiper l'action : le départ, le geste décisif, la joie à l'arrivée. Maison Aria couvre vos entraînements, compétitions et événements sportifs avec des images dynamiques, mais aussi des portraits d'athlètes et des photos d'ambiance pour faire vivre votre club. Les photos peuvent être vendues à l'unité aux participants via les galeries en ligne Maison Aria.",
+ txt="Photographier le sport demande d'anticiper l'action : le départ, le geste décisif, la joie à l'arrivée. Maison Aria couvre vos entraînements, compétitions et événements sportifs avec des images dynamiques, mais aussi des portraits d'athlètes et des photos d'ambiance pour faire vivre votre club.",
  qui=["Clubs sportifs et associations","Organisateurs de courses et compétitions","Coachs et salles de sport","Régates et sports nautiques"],
- faq=[("Les participants peuvent-ils acheter leurs photos ?","Oui, grâce aux galeries photo en ligne de Maison Aria, chaque participant peut retrouver et acheter ses photos."),
-      ("Couvrez-vous les sports nautiques ?","Oui, selon les conditions d'accès au plan d'eau."),
+ faq=[("Couvrez-vous les sports nautiques ?","Oui, selon les conditions d'accès au plan d'eau."),
       ("Faites-vous aussi la vidéo ?","Oui, un aftermovie ou une couverture photo et vidéo peut être prévu.")]),
 "photographie-evenementielle": dict(
  kw="Photographe événementiel à Saint-Tropez",
  meta="Photographe événementiel dans le Golfe de Saint-Tropez : soirées, séminaires, inaugurations, événements privés. Images naturelles. Dès 120 €.",
- txt="Un bon reportage événementiel raconte l'événement sans le perturber. Maison Aria se fond dans le décor pour capter les moments forts, les échanges spontanés, les détails de décoration et l'ambiance générale. Les photos servent ensuite à remercier vos invités, à communiquer après l'événement et à promouvoir la prochaine édition. Une galerie en ligne peut être mise à disposition des participants.",
+ txt="Un bon reportage événementiel raconte l'événement sans le perturber. Maison Aria se fond dans le décor pour capter les moments forts, les échanges spontanés, les détails de décoration et l'ambiance générale. Les photos servent ensuite à remercier vos invités, à communiquer après l'événement et à promouvoir la prochaine édition.",
  qui=["Entreprises (séminaires, soirées, lancements)","Particuliers (anniversaires, fêtes privées)","Associations et collectivités","Organisateurs d'événements et wedding planners"],
  faq=[("Combien de temps restez-vous sur place ?","La durée est définie selon votre programme ; le tarif de départ correspond à une courte couverture."),
       ("Sous combien de temps les photos sont-elles livrées ?","Le délai est fixé dans le devis ; une sélection rapide peut être prévue pour publier le lendemain."),
-      ("Les invités peuvent-ils récupérer les photos ?","Oui, via une galerie en ligne Maison Aria.")]),
+      ("Les invités peuvent-ils récupérer les photos ?","Oui, les photos vous sont livrées en haute définition, prêtes à être partagées avec vos invités.")]),
 "retouche-photo": dict(
  kw="Retouche photo professionnelle",
  meta="Retouche photo pro à distance : lumière, couleurs, recadrage, corrections légères, export haute qualité. Dès 10 € par photo. Maison Aria.",
