@@ -126,6 +126,8 @@ label.c input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
 @media(min-width:900px){.buy{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px}}
 
 .who{display:grid;gap:16px;max-width:64ch}.who p{font-size:clamp(18px,1.8vw,21px)}
+.who-row{display:grid;gap:clamp(24px,4vw,48px);align-items:center}.who-pic{margin:0;max-width:280px}.who-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--line);box-shadow:var(--shadow)}
+@media(min-width:860px){.who-row{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
 .faq{margin-top:32px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:700 19px/1.35 var(--display)}
@@ -296,10 +298,13 @@ footer button{background:none;border:0;padding:8px 0;color:inherit;font:inherit;
 
 <section class="light">
   <div class="wrap">
+    <div class="who-row">
+    <figure class="who-pic"><img src="leissa.webp" width="480" height="600" loading="lazy" alt="Leïssa, fondatrice de Maison Aria, à son bureau"></figure>
     <div class="who">
       <h2>Je m’appelle Leïssa</h2>
       <p>J’ai fondé Maison Aria, un studio de communication, de photo et de vidéo dans le Golfe de Saint-Tropez. Je gère seule les devis, les plannings et les contenus, et je m’appuie sur l’IA tous les jours pour y arriver.</p>
       <p>Aria Academy, c’est ma méthode, leçon après leçon. C’est ma voix que tu entends dans les vidéos. Une question avant d’acheter ? Écris-moi à <a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a>.</p>
+    </div>
     </div>
     <div class="faq" style="margin-top:var(--gap)">
       <details><summary>Il faut savoir coder ?</summary><p>Non. Si tu sais utiliser une messagerie et un tableur, tu peux suivre la formation. Les ateliers se font clic par clic, avec des modèles à importer.</p></details>
