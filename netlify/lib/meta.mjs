@@ -2,13 +2,16 @@ import crypto from "node:crypto";
 import { SITE } from "./stripe.mjs";
 
 // ---------- Mesure des publicités Instagram (Meta) ----------
-// Variables Netlify (facultatives : sans elles, rien n'est chargé ni envoyé) :
-//   META_PIXEL_ID     numéro de l'ensemble de données (15 ou 16 chiffres) dans le Gestionnaire d'évènements
+// Le pixel se charge seulement après l'accord donné dans le bandeau cookies. Variables Netlify :
+//   META_PIXEL_ID     (facultatif) autre numéro d'ensemble de données ; par défaut, PIXEL_PAR_DEFAUT ci-dessous
 //   META_CAPI_TOKEN   jeton d'accès de l'API Conversions, généré au même endroit
 //   META_TEST_CODE    code de test (TEST12345), seulement pendant une vérification
 // Rien ne part chez Meta sans l'accord donné dans le bandeau cookies.
 
-export const pixelId = () => (/^\d{10,20}$/.test(process.env.META_PIXEL_ID || "") ? process.env.META_PIXEL_ID : null);
+// Pixel « Maison Aria · site web » (portefeuille Maison Aria | Visuals, relié au compte publicitaire 1326329656240945).
+// Ce numéro n'est pas secret : il s'affiche dans le code de toute page qui charge le pixel. META_PIXEL_ID le remplace s'il est défini.
+export const PIXEL_PAR_DEFAUT = "2259671104958940";
+export const pixelId = () => { const v = process.env.META_PIXEL_ID || PIXEL_PAR_DEFAUT; return /^\d{10,20}$/.test(v) ? v : null; };
 const VERSION = process.env.META_API_VERSION || "v26.0";
 const hash = s => crypto.createHash("sha256").update(String(s).trim().toLowerCase()).digest("hex");
 

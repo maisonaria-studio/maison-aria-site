@@ -178,7 +178,11 @@ const REQ = "8f3c2a10-4b5d-4e6f-9a7b-1c2d3e4f5a6b";
   const TR = { ad: "Réel Devis", campaign: "academy", source: "instagram", ads: true, fbp: "fb.1.1700000000000.123456", fbc: "fb.1.1700000000000.AbC-d_1" };
   const paid = (id, req) => pay(id, id.toLowerCase() + "@x.fr", { metadata: { produit: "aria-academy", nom: "Nina", demande: req, pub: "Réel Devis", source: "instagram" } });
 
-  // Pixel non configuré : aucune donnée Meta gardée, même si le navigateur en envoie
+  // Pixel par défaut = celui du compte publicitaire ; META_PIXEL_ID="off" le coupe
+  const { pixelId } = await imp("netlify/lib/meta.mjs");
+  assert.equal(pixelId(), "2259671104958940");
+  process.env.META_PIXEL_ID = "off"; assert.equal(pixelId(), null);
+  // Pixel coupé : aucune donnée Meta gardée, même si le navigateur en envoie
   assert.equal((await buy("tunnel-0000-0000-0001", TR)).status, 200);
   const p1 = new URLSearchParams(calls.at(-1).body);
   assert.equal(p1.get("metadata[pub]"), "Réel Devis"); assert.equal(p1.get("cancel_url"), "https://maisonaria-studio.com/formation-ia/?utm_content=R%C3%A9el%20Devis#acheter");
