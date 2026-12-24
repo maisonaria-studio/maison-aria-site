@@ -10,6 +10,7 @@
     if (!d.n) return;
     const comptes = d.avis.filter(a => !a.proche);
     $("avis-t").textContent = d.notes > 1 ? `${String(d.moyenne).replace(".", ",")} sur 5, d’après ${d.notes} avis.` : "Les premiers retours.";
+    $("avis-l").replaceChildren();   // la page contient déjà les avis connus à sa construction : on les remplace par la liste à jour
     for (const a of d.avis) {
       const li = el("li", "", "box");
       li.append(el("p", `${a.note} sur 5`, "note"), el("blockquote", a.texte), el("p", `${a.prenom}${a.metier ? ", " + a.metier : ""}`, "qui"),

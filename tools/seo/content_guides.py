@@ -5,7 +5,7 @@ GUIDES = {
 "prix-shooting-photo-professionnel": dict(
  title="Prix d'un shooting photo professionnel : ce qui fait varier le tarif",
  h1="Combien coûte un shooting photo professionnel ?",
- meta="Prix d'un shooting photo pro pour une entreprise : durée, retouche, nombre de photos, droits d'utilisation. Repères concrets et exemples de tarifs dans le Golfe de Saint-Tropez.",
+ meta="Prix d'un shooting photo pro pour une entreprise : durée, retouche, nombre de photos, droits. Repères et exemples de tarifs dans le Golfe de Saint-Tropez.",
  lead="Entre une séance express et une journée de production, le prix d'un shooting photo professionnel peut varier du simple au quintuple. Voici ce qui fait réellement le tarif, pour comparer les devis et choisir la bonne formule.",
  body="""
 <h2>Les 5 éléments qui font le prix d'un shooting</h2>
@@ -51,7 +51,7 @@ GUIDES = {
 "tarif-community-manager": dict(
  title="Tarif d'un community manager pour TPE : prix, missions, formules",
  h1="Combien coûte un community manager pour une petite entreprise ?",
- meta="Tarif d'un community manager pour TPE, commerce ou restaurant : missions incluses, prestation ponctuelle ou formule mensuelle, exemples de prix dans le Golfe de Saint-Tropez.",
+ meta="Tarif d'un community manager pour TPE, commerce ou restaurant : missions, prestation ponctuelle ou formule mensuelle, exemples de prix dans le Golfe.",
  lead="Confier ses réseaux sociaux à un professionnel est souvent le premier investissement en communication d'une petite entreprise. Encore faut-il savoir ce que l'on paie. Voici comment se construit le tarif d'un community manager et comment choisir la formule adaptée.",
  body="""
 <h2>Ce que fait (vraiment) un community manager</h2>
@@ -92,7 +92,7 @@ GUIDES = {
 "automatiser-son-entreprise-avec-l-ia": dict(
  title="Automatiser son entreprise avec l'IA sans coder : la méthode",
  h1="Automatiser son entreprise avec l'IA sans coder : la méthode en 5 étapes",
- meta="Comment automatiser les tâches répétitives de son entreprise avec l'IA, sans compétences techniques : audit, choix des tâches, processus, outils sans code et mesure des gains.",
+ meta="Comment automatiser les tâches répétitives de son entreprise avec l'IA, sans coder : audit, choix des tâches, processus, outils et mesure des gains.",
  lead="Relancer un devis, répondre aux mêmes questions, recopier des informations d'un outil à l'autre : dans une petite entreprise, ces tâches prennent facilement plusieurs heures par semaine. Bonne nouvelle, une grande partie peut aujourd'hui être automatisée sans écrire une ligne de code. Voici la méthode, étape par étape.",
  body="""
 <h2>1. Mesurer avant d'automatiser</h2>

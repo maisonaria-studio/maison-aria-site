@@ -1,9 +1,29 @@
-# Contenu de la page publique /aria-academy/ (page de vente + SEO de la formation)
+# Contenu de la page publique /aria-academy/ (page de vente + SEO/GEO de la formation)
+# {price} est remplacé par le prix lu dans le catalogue (index.html) : ne jamais écrire le prix en dur ici.
+# Requêtes visées (relevées dans les suggestions Google, déc. 2026) : formation IA pour indépendants / auto-entrepreneur /
+# freelance / TPE / artisan, formation IA en ligne, formation automatisation IA sans coder.
 ACADEMY = {
-    "title": "Formation IA en ligne : automatiser son entreprise | Aria Academy",
-    "meta": "Aria Academy, formation en ligne pour automatiser son entreprise grâce à l'IA, sans coder : 9 modules, 43 leçons, 50 vidéos et démos, quiz, attestation et Discord. 97 €, accès à vie.",
-    "h1": "Aria Academy : la formation en ligne pour automatiser son entreprise grâce à l’IA, sans coder",
-    "lead": "Identifiez les tâches qui vous font perdre du temps, transformez-les en processus clairs, puis automatisez-les avec l’intelligence artificielle et des outils sans code comme Zapier, Make ou n8n. Une formation concrète, pensée pour les indépendants, les TPE et les PME, à suivre à votre rythme.",
+    "title": "Formation IA pour indépendants et TPE · {price} | Aria Academy",
+    "meta": "Aria Academy, la formation IA en ligne pour indépendants, artisans et TPE : automatisez devis, relances et e-mails sans coder. 43 leçons, {price}, accès à vie.",
+    "eyebrow": "Formation en ligne · Maison Aria",
+    "h1": "Aria Academy : la formation IA en ligne pour indépendants et TPE",
+    "lead": "Apprenez à confier à l’intelligence artificielle vos réponses aux demandes de devis, vos relances et vos e-mails, puis à les automatiser avec des outils sans code comme Zapier, Make ou n8n. Une méthode concrète, à suivre à votre rythme, sans compétence technique.",
+    # Définition autonome : doit se comprendre seule, sans le reste de la page (moteurs de recherche et assistants IA)
+    "brief": "Aria Academy est la formation en ligne de Maison Aria qui apprend aux indépendants, auto-entrepreneurs, artisans, commerçants et dirigeants de TPE à automatiser leurs tâches répétitives avec l’intelligence artificielle, sans coder. En {nb_m} modules et {nb_l} leçons (environ 15 heures, dont 8 heures de pratique), vous apprenez à repérer les tâches qui vous prennent du temps, à les décrire en procédures claires, à créer vos propres assistants IA avec ChatGPT, Claude ou Gemini, puis à les relier à votre messagerie, votre agenda et vos documents avec Zapier, Make ou n8n. La formation coûte {price}, payés en une fois, avec un accès à vie et les mises à jour comprises.",
+    "facts": [
+        ("Prix", "{price}, en une seule fois (TVA non applicable, article 293 B du CGI)"),
+        ("Format", "100 % en ligne, à votre rythme, sur ordinateur ou téléphone"),
+        ("Durée", "environ 15 heures, dont 8 heures de pratique guidée"),
+        ("Contenu", "{nb_m} modules, {nb_l} leçons écrites avec vidéo, 7 démonstrations filmées, 5 ateliers pas à pas, {fiches} fiches pratiques"),
+        ("Niveau", "débutant : aucune compétence technique, aucune ligne de code"),
+        ("Outils", "ChatGPT, Claude, Gemini ; Zapier, Make et n8n"),
+        ("Accès", "à vie, mises à jour comprises"),
+        ("Validation", "un quiz par module, une évaluation finale et une attestation de réussite vérifiable en ligne"),
+        ("Entraide", "communauté Discord"),
+        ("Financement", "paiement direct en ligne ; formation non éligible au CPF"),
+        ("Formatrice", "Leïssa Vedel, fondatrice de Maison Aria"),
+        ("Langue", "français"),
+    ],
     "fiches": 30,
     "teaches": [
         "Identifier et prioriser les tâches répétitives à automatiser",
@@ -16,9 +36,9 @@ ACADEMY = {
         "Mesurer le temps gagné et faire adopter les automatisations par son équipe",
     ],
     "qui": [
-        "Indépendants, freelances et micro-entrepreneurs qui font tout eux-mêmes",
-        "Dirigeants de TPE et PME qui veulent libérer du temps à leur équipe",
-        "Commerces, restaurants et prestataires noyés sous les devis, e-mails et relances",
+        "Indépendants, freelances, auto-entrepreneurs et micro-entrepreneurs qui font tout eux-mêmes",
+        "Artisans, commerçants, restaurateurs et prestataires noyés sous les devis, les e-mails et les relances",
+        "Dirigeants de TPE et de PME qui veulent libérer du temps à leur équipe",
         "Assistants, office managers et responsables administratifs",
         "Débutants : aucune compétence technique ni en programmation n’est nécessaire",
     ],
@@ -29,6 +49,23 @@ ACADEMY = {
         "Vos premières automatisations qui tournent toutes seules",
         "Un processus complet de votre entreprise automatisé et mesuré à la fin de la formation",
     ],
+    # Les trois automatisations construites en atelier (captures de la formation, compte de démonstration)
+    "build": [
+        ("brouillon.webp", 640, 380, "Capture de n8n : la réponse rédigée par l’IA pour Thomas, du Domaine des Vignes",
+         "La réponse aux demandes de devis", "Une demande arrive. L’IA prépare un brouillon avec le prénom du client, son projet et trois questions utiles. Elle n’annonce jamais de prix : vous relisez, puis vous envoyez."),
+        ("relance.webp", 648, 506, "Capture de n8n : chaque lundi à 9 h, les demandes non traitées sont triées selon leur budget",
+         "Le tri du lundi matin", "Chaque lundi à 9 h, les demandes oubliées ressortent. Au-dessus du montant que vous fixez, vous recevez une alerte ; en dessous, le client reçoit un message."),
+        ("agent.webp", 628, 416, "Capture d’une conversation : l’assistant confirme la réservation d’un créneau à Julie",
+         "L’assistant qui réserve vos créneaux", "Un client écrit. L’assistant lit votre planning, propose les créneaux libres et réserve celui qu’il choisit. Si on lui demande un tarif, il renvoie vers vous."),
+    ],
+    "lecon": {
+        "h2": "Regardez une leçon en entier",
+        "intro": "Quatre minutes, à l’écran et commentées par la formatrice : vous voyez comment l’IA rédige la réponse à une demande de devis, puis vous l’envoie pour relecture. C’est une vraie leçon du module 7, la même que celle des élèves.",
+        "note": "L’IA prépare, vous relisez et vous envoyez. Le client ne reçoit rien sans vous.",
+        "name": "Leçon offerte d’Aria Academy : une IA qui rédige vos réponses aux demandes de devis",
+        "date": "2026-12-16",
+        "duration": "PT4M7S",
+    },
     "format": [
         "43 leçons écrites et illustrées, chacune accompagnée d’une courte vidéo commentée",
         "7 démonstrations filmées à l’écran, clic par clic, dans n8n et sur la plateforme",
@@ -47,14 +84,20 @@ ACADEMY = {
         "L’intelligence artificielle et les outils d’automatisation sans code permettent aujourd’hui de confier une bonne partie de ce travail à des scénarios qui tournent seuls, sans savoir programmer. Encore faut-il savoir quoi automatiser, dans quel ordre, et comment le faire de façon fiable et conforme au RGPD : c’est exactement ce que la formation vous apprend, étape par étape.",
     ],
     "faq": [
+        ("À qui s’adresse Aria Academy ?", "Aux indépendants, freelances, auto-entrepreneurs, artisans, commerçants et dirigeants de TPE qui passent trop de temps sur leurs devis, leurs e-mails, leurs relances et leur administratif. La formation est pensée pour les débutants : aucune compétence technique n’est demandée."),
         ("Faut-il savoir coder pour suivre Aria Academy ?", "Non. Toute la formation utilise des outils sans code (no-code) et des assistants IA grand public. Si vous savez utiliser une messagerie et un tableur, vous pouvez suivre la formation."),
         ("Quels outils sont utilisés dans la formation ?", "Les assistants IA comme ChatGPT, Claude ou Gemini, et les outils d’automatisation Zapier, Make et n8n. La formation explique comment choisir selon votre budget, en privilégiant les offres gratuites ou peu coûteuses."),
+        ("Faut-il payer d’autres outils ou un abonnement à ChatGPT ?", "Non pour démarrer : la plupart des exercices sont réalisables avec des offres gratuites, et vous pouvez commencer avec les offres gratuites de Make ou de Zapier et avec l’essai gratuit de n8n. Pour brancher une IA dans une automatisation, l’usage est facturé à part par son éditeur : en général moins d’un centime par brouillon d’e-mail avec un petit modèle."),
         ("Combien de temps faut-il pour suivre la formation ?", "La formation se suit à votre rythme. Comptez environ 15 heures au total, dont 8 heures de pratique guidée (ateliers et exercices sur votre entreprise) : par exemple deux créneaux par semaine pendant 4 à 6 semaines."),
+        ("Combien coûte Aria Academy ?", "La formation en ligne coûte {price}, payés en une seule fois. L’accès est à vie et comprend toutes les mises à jour, même si le prix de la formation augmente ensuite."),
+        ("Aria Academy est-elle éligible au CPF ?", "Non. Aria Academy n’est pas finançable par le CPF : elle ne prépare pas à une certification enregistrée au RNCP ou au Répertoire spécifique. Elle se règle directement en ligne, {price} en une fois, sans dossier à monter, et votre facture vous est envoyée par e-mail."),
         ("Comment accéder à la formation ?", "Cliquez sur « Acheter la formation », indiquez votre nom et votre e-mail, puis payez en ligne par carte, Apple Pay ou Google Pay (paiement sécurisé par Stripe). Votre code d’accès personnel vous est envoyé par e-mail dès le paiement validé, avec votre facture. Vous vous connectez ensuite à l’espace élève avec votre e-mail et ce code."),
-        ("Combien coûte Aria Academy ?", "La formation en ligne coûte 97 €, payés en une seule fois. L’accès est à vie et comprend toutes les mises à jour, même si le prix de la formation augmente ensuite."),
+        ("Peut-on voir une leçon avant d’acheter ?", "Oui. Une leçon complète de quatre minutes est en accès libre sur cette page : elle montre, à l’écran, comment l’IA rédige la réponse à une demande de devis et vous l’envoie pour relecture."),
         ("Que se passe-t-il quand la formation évolue ?", "Vous en profitez automatiquement. Votre accès est à vie : les nouvelles leçons, les nouveaux outils et les mises à jour sont inclus, sans rien payer de plus, même si le prix de la formation augmente."),
         ("Y a-t-il un cadeau à l’inscription ?", "Oui. Avec votre code d’accès, vous recevez le guide « Les 50 prompts qui font gagner du temps » : 50 prompts prêts à copier dans ChatGPT, Claude ou Gemini pour vos clients, vos e-mails, vos réseaux sociaux et votre administratif."),
         ("La formation parle-t-elle du RGPD et de l’AI Act ?", "Oui. Une leçon entière est consacrée à la sécurité : quelles données confier à l’IA, comment protéger les informations de vos clients et quelles obligations prévoit le règlement européen sur l’IA."),
-        ("Obtient-on une attestation à la fin ?", "Oui. Une fois toutes les leçons terminées, les quiz des modules validés (70 % minimum) et l’évaluation finale réussie (75 % minimum), vous obtenez une attestation de réussite à votre nom, téléchargeable en PDF. Chaque attestation porte un numéro unique que n’importe qui peut vérifier sur le site."),
+        ("Obtient-on une attestation à la fin ?", "Oui. Une fois toutes les leçons terminées, les quiz des modules validés (70 % minimum) et l’évaluation finale réussie (75 % minimum), vous obtenez une attestation de réussite à votre nom, téléchargeable en PDF. Chaque attestation porte un numéro unique que n’importe qui peut vérifier sur le site. Il s’agit d’une attestation de réussite, pas d’une certification professionnelle enregistrée."),
+        ("Quelle différence avec les formations gratuites et les vidéos en ligne ?", "Les ressources gratuites présentent en général les outils un par un. Aria Academy suit une méthode complète, dans l’ordre : l’audit de votre semaine, le choix des tâches à automatiser, les procédures, les assistants IA, les automatisations puis la mesure du temps gagné, avec des ateliers pas à pas, des modèles prêts à importer, des quiz et une attestation."),
+        ("Qui a créé Aria Academy ?", "Leïssa Vedel, fondatrice de Maison Aria, studio créatif du Golfe de Saint-Tropez. Elle gère seule ses devis, ses plannings et ses contenus en s’appuyant sur l’IA tous les jours, et c’est sa voix que l’on entend dans les vidéos de la formation."),
     ],
 }

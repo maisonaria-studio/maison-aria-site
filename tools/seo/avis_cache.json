@@ -1,0 +1,106 @@
+{
+ "n": 9,
+ "notes": 9,
+ "moyenne": 5,
+ "avis": [
+  {
+   "prenom": "Valentin",
+   "metier": "Coach sportif",
+   "note": 5,
+   "texte": "Je n’avais pas le temps de répondre aux messages, et grâce à aria Academy j’ai construit un assistant qui propose mes créneaux qui relancent des demandes oubliées et ça change tout. Merci 🙏",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-12-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Lindy",
+   "metier": "Agent immobilier",
+   "note": 5,
+   "texte": "Cette formation a été très enrichissante! En tant qu’agent immobilier je gagne un temps précieux dans la prospection, la gestion des mails, les relances et suivi des prospects. Tout est clair et applicable directement dans son activité pro et même perso 💪🏼🤩 Un grand merci 🙏",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-11-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Patrice",
+   "metier": "Mécanicien",
+   "note": 5,
+   "texte": "Super formation, je passe beaucoup de temps à gérer mes demandes de devis, répondre aux clients, organiser les rdv etc .. Et grâce à vous j’ai pu automatiser pleins de tâches et je peux me concentrer sur mon travail !!",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-11-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Sheïlys",
+   "metier": "prothesiste ongulaire",
+   "note": 5,
+   "texte": "J’ai appris pleins de choses, ça me facilite la vie et je passe plus toutes mes journées sur mon téléphones !! Merci à Aria académy 😚",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-12-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Gérard",
+   "metier": "Pilote",
+   "note": 5,
+   "texte": "Top pour mes E mail, partenariats, mes sponsors 👍",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-10-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Stéphane",
+   "metier": "Menuisier",
+   "note": 5,
+   "texte": "Franchement je ne pensais pouvoir automatiser autant de choses dans mon métiers, ça me simplifie énormément de choses un vrai coup de pouce !! Merci",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-12-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Ingrid",
+   "metier": "Location bateau",
+   "note": 5,
+   "texte": "Merci à Aria Academy ! Formation très complète avec des vidéos, des cours, des quizz, des démonstrations. Je recommande à 100%.",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-12-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Gaëlle",
+   "metier": "Gérante de camping",
+   "note": 5,
+   "texte": "Très utile tant dans le travail que dans le personnel, j’ai pu comprendre l’IA, tout est très bien expliqué. J’ai pu automatiser tellement de tâches, ça change la vie.",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-10-01",
+   "publie": "2026-12-23",
+   "maj": null
+  },
+  {
+   "prenom": "Tessa",
+   "metier": "Créatrice UGC",
+   "note": 5,
+   "texte": "En tant que créatrice UGC, je jongle entre la création de contenu, les échanges avec les marques, les propositions de collaborations et les relances. Je ne me rendais pas compte de tout ce que je pouvais automatiser pour éviter de perdre du temps sur toutes ces petites tâches. Merci à vous !",
+   "offert": false,
+   "proche": false,
+   "achat": "2026-10-01",
+   "publie": "2026-12-23",
+   "maj": null
+  }
+ ]
+}

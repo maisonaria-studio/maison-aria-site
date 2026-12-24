@@ -1,0 +1,41 @@
+# Maison Aria Studio
+
+> Maison Aria est un studio créatif du Golfe de Saint-Tropez (communication, réseaux sociaux, photo, vidéo, identité visuelle), fondé par Leïssa Vedel. Il édite Aria Academy, une formation IA en ligne pour indépendants et TPE : 9 modules, 43 leçons, environ 15 heures, 97 € en une fois, accès à vie.
+
+Les prix, le programme et les avis à jour sont ceux des pages ci-dessous.
+
+## Formation en ligne
+- [Aria Academy, formation IA en ligne pour indépendants et TPE](https://maisonaria-studio.com/aria-academy/): programme complet, prix, questions fréquentes, avis d’élèves et leçon en accès libre
+- [Fiche Aria Academy en Markdown](https://maisonaria-studio.com/aria-academy.md): la même fiche, en texte brut
+
+## Guides · Intelligence artificielle & automatisation
+- [Formation IA pour auto-entrepreneur, freelance ou TPE : laquelle choisir ?](https://maisonaria-studio.com/guides/formation-ia-auto-entrepreneur/): Gratuite, courte en ligne, certifiante CPF ou intensive : comment choisir sa formation IA quand on est auto-entrepreneur, freelance ou dirigeant de TPE.
+- [Combien coûte une formation IA ? Les prix relevés, du gratuit au CPF](https://maisonaria-studio.com/guides/prix-formation-ia/): Prix d'une formation IA : gratuite, en ligne à moins de 300 €, certifiante CPF de 1 650 à 4 500 €. Exemples relevés en décembre 2026 et reste à charge CPF.
+- [Automatiser son entreprise avec l'IA sans coder : la méthode en 5 étapes](https://maisonaria-studio.com/guides/automatiser-son-entreprise-avec-l-ia/): Comment automatiser les tâches répétitives de son entreprise avec l'IA, sans coder : audit, choix des tâches, processus, outils et mesure des gains.
+- [ChatGPT en entreprise : 20 usages concrets pour gagner du temps](https://maisonaria-studio.com/guides/chatgpt-entreprise-usages-concrets/): 20 usages concrets de ChatGPT, Claude ou Mistral pour une TPE ou PME : exemples de demandes à copier, limites à connaître et précautions pour vos données.
+- [Comment écrire un bon prompt : la méthode en 6 éléments, avec exemples](https://maisonaria-studio.com/guides/comment-ecrire-un-bon-prompt/): Écrire un bon prompt pour ChatGPT ou Claude : la méthode en 6 éléments, des exemples avant/après et des modèles prêts à l'emploi pour les pros.
+- [Zapier, Make ou n8n : quel outil d'automatisation choisir pour une TPE ?](https://maisonaria-studio.com/guides/zapier-make-n8n-comparatif/): Zapier, Make ou n8n : comparatif pour automatiser une TPE sans coder. Fonctionnement, facturation, simplicité, IA et données : lequel choisir ?
+- [AI Act : la formation à l'IA est-elle obligatoire pour votre entreprise ?](https://maisonaria-studio.com/guides/ai-act-formation-ia-obligatoire/): Article 4 de l'AI Act : ce que les entreprises doivent faire pour la maîtrise de l'IA, ce qu'a changé la réforme de 2026 et un plan d'action pour TPE.
+- [IA et RGPD : utiliser ChatGPT en entreprise sans mettre vos données en danger](https://maisonaria-studio.com/guides/ia-rgpd-entreprise/): Utiliser ChatGPT en entreprise en respectant le RGPD : données à ne jamais partager, anonymisation, réglages, offres pro et charte IA.
+
+## Guides · Communication, photo & vidéo
+- [Combien coûte un shooting photo professionnel ?](https://maisonaria-studio.com/guides/prix-shooting-photo-professionnel/): Prix d'un shooting photo pro pour une entreprise : durée, retouche, nombre de photos, droits. Repères et exemples de tarifs dans le Golfe de Saint-Tropez.
+- [Combien coûte un community manager pour une petite entreprise ?](https://maisonaria-studio.com/guides/tarif-community-manager/): Tarif d'un community manager pour TPE, commerce ou restaurant : missions, prestation ponctuelle ou formule mensuelle, exemples de prix dans le Golfe.
+- [15 idées de Réels Instagram pour restaurants et commerces](https://maisonaria-studio.com/guides/idees-reels-restaurant-commerce/): Idées de Réels Instagram et TikTok pour restaurants, bars, boutiques et commerces : coulisses, produits, équipe, saison. Simples à tourner, efficaces pour la portée.
+- [Combien coûte une vidéo professionnelle pour une entreprise ?](https://maisonaria-studio.com/guides/prix-video-professionnelle-entreprise/): Prix d'une vidéo pro pour une entreprise : Réel, film promotionnel, interview, drone. Ce qui fait le tarif et des repères dans le Golfe de Saint-Tropez.
+- [Combien coûtent un logo et une identité visuelle pour une petite entreprise ?](https://maisonaria-studio.com/guides/prix-logo-identite-visuelle/): Prix d'un logo et d'une identité visuelle pour une TPE : ce qui est inclus, les fichiers à exiger, les droits d'auteur et des repères de tarifs.
+- [Fiche Google Business Profile : 10 actions pour attirer plus de clients locaux](https://maisonaria-studio.com/guides/optimiser-fiche-google-business-profile/): Optimiser sa fiche Google Business Profile : catégories, horaires de saison, photos, avis, publications. 10 actions pour les commerces du Golfe.
+
+## Prestations du studio
+- [Toutes les prestations et leurs tarifs](https://maisonaria-studio.com/prestations/): communication, réseaux sociaux, photo, vidéo et graphisme, tarifs « à partir de »
+- [Stratégie & réseaux sociaux](https://maisonaria-studio.com/expertises/strategie-reseaux-sociaux/)
+- [Vidéo & montage](https://maisonaria-studio.com/expertises/video-montage/)
+- [Photographie & création de contenu](https://maisonaria-studio.com/expertises/photographie-creation-de-contenu/)
+- [Identité visuelle & graphisme](https://maisonaria-studio.com/expertises/identite-visuelle-graphisme/)
+- [Captation & vidéaste](https://maisonaria-studio.com/expertises/captation-videaste/)
+- [Zones d’intervention](https://maisonaria-studio.com/zones/): Golfe de Saint-Tropez, Fréjus et Saint-Raphaël
+
+## Contact
+- E-mail : maisonaria.contact@gmail.com
+- Téléphone : 06 09 48 20 58
+- Instagram : https://www.instagram.com/maisonaria_studio/

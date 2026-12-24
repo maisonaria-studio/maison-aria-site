@@ -2,6 +2,18 @@
   publish = "public"
   functions = "netlify/functions"
 
+# Fiches en texte brut pour les assistants IA : lisibles, mais hors des résultats de recherche (la page HTML fait foi)
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
@@ -21,6 +33,12 @@
 
 [[redirects]]
   from = "/prestations/formation-personnalisee/"
+  to = "/aria-academy/"
+  status = 301
+
+# Page d'expertise « Formations IA » fusionnée avec /aria-academy/ le 24/12/2026 (une seule page par recherche)
+[[redirects]]
+  from = "/expertises/formations-ia/"
   to = "/aria-academy/"
   status = 301
 
