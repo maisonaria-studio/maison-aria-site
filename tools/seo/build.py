@@ -123,7 +123,7 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
 def head(title, desc, path, ld=(), robots=None, og_type="website", image=None):
     url = SITE + path
     if len(title) > 66:   # au-delà, Google tronque : on garde le mot-clé, on retire la marque
-        title = re.sub(r" \| Maison Aria( Studio| Visuals)?$", "", title)
+        title = re.sub(r" \| Maison Aria( Studio)?$", "", title)
     lds = "".join(f'<script type="application/ld+json">{ld_json(x)}</script>' for x in ld)
     og_img = f'<meta property="og:image" content="{SITE}{image}">' if image else f'<meta property="og:image" content="{SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     rob = f'<meta name="robots" content="{robots}">' if robots else '<meta name="robots" content="index, follow, max-image-preview:large">'
@@ -152,7 +152,7 @@ def footer():
 <div><h2>Expertises</h2><ul>{exp}</ul></div>
 <div><h2>Zones d'intervention</h2><ul>{zon}<li><a href="/zones/">Toutes les zones</a></li></ul></div>
 <div><h2>Ressources</h2><ul><li><a href="/aria-academy/">Aria Academy, formation IA en ligne</a></li><li><a href="/guides/formation-ia-auto-entrepreneur/">Quelle formation IA choisir ?</a></li><li><a href="/#formules">Formules mensuelles</a></li>{gui}<li><a href="/formation/">Espace élève</a></li></ul></div>
-<div><h2>Maison Aria</h2><ul><li>Studio créatif · Le Plan-de-la-Tour (83120)</li><li><a href="tel:+33609482058">06 09 48 20 58</a></li><li><a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a></li><li><a href="https://www.instagram.com/maisonaria_studio/" rel="noopener">Instagram Studio</a></li><li><a href="https://www.instagram.com/maisonaria_visuals/" rel="noopener">Instagram Visuals</a></li></ul></div>
+<div><h2>Maison Aria</h2><ul><li>Studio créatif · Le Plan-de-la-Tour (83120)</li><li><a href="tel:+33609482058">06 09 48 20 58</a></li><li><a href="mailto:maisonaria.contact@gmail.com">maisonaria.contact@gmail.com</a></li><li><a href="https://www.instagram.com/maisonaria_studio/" rel="noopener">Instagram</a></li></ul></div>
 </div><div class="legal"><span>© {datetime.date.today().year} Maison Aria · Studio créatif dans le Golfe de Saint-Tropez</span><span><a href="/#mentions-legales">Mentions légales</a> · <a href="/#confidentialite">Confidentialité</a> · <a href="/#cgv">CGV</a></span></div></div></footer></body></html>
 """
 
@@ -250,7 +250,7 @@ for c in CATS:
     svc = {"@context": "https://schema.org", "@type": "Service", "name": d["h1"], "serviceType": c["label"], "provider": ORG, "areaServed": AREA_LD, "url": SITE + path}
     guides = "".join(f'<a class="card" href="/guides/{g}/"><b>{e(GUIDES[g]["h1"])}</b><span>{e(short(GUIDES[g]["lead"]))}</span><em>Lire le guide</em></a>' for g in GUIDE_LINKS.get(c["slug"], []))
     extra = '<p class="meta"><a href="/aria-academy/">Découvrir le programme complet d’Aria Academy →</a></p>' if c["slug"] == "formations-ia" else ""
-    body = f"""<main class="wrap">{cr}<p class="eyebrow">Maison Aria {"Visuals" if c["u"] == "visuals" else "Studio"}</p><h1>{e(d["h1"])}</h1>
+    body = f"""<main class="wrap">{cr}<p class="eyebrow">{"Photo et vidéo" if c["u"] == "photo-video" else "Communication"} · Maison Aria Studio</p><h1>{e(d["h1"])}</h1>
 <div class="prose">{"".join(f'<p class="lead">{e(p)}</p>' if i == 0 else f"<p>{e(p)}</p>" for i, p in enumerate(d["intro"]))}</div>
 <div class="ctas">{ACADEMY_CTA if c["slug"] == "formations-ia" else DEVIS_CTA}</div>
 <section><h2>{"La formation en ligne" if c["slug"] == "formations-ia" else f"{len(items)} prestation" + ("s" if len(items) > 1 else "") + " " + e(c["label"].lower())}</h2><div class="cards">{"".join(card(x) for x in items)}</div>{extra}</section>

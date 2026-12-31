@@ -47,7 +47,7 @@ ZONES = {
       ("Le Plan-de-la-Tour est-il loin ?","Non, Maison Aria est basée au Plan-de-la-Tour, à proximité immédiate de Cogolin.")]),
 "ramatuelle-gassin": dict(
  ville="Ramatuelle et Gassin",
- title="Photographe et vidéaste à Ramatuelle et Gassin | Maison Aria Visuals",
+ title="Photographe et vidéaste à Ramatuelle et Gassin | Maison Aria Studio",
  meta="Photo, vidéo et réseaux sociaux à Ramatuelle et Gassin : plages de Pampelonne, domaines viticoles, hôtels et villas. Maison Aria, devis gratuit.",
  intro=["Ramatuelle et Gassin concentrent certains des lieux les plus recherchés du Golfe : la plage de Pampelonne et ses établissements, les domaines viticoles des Côtes de Provence, des hôtels et des villas d'exception, des villages perchés au panorama remarquable.",
         "Pour ces adresses, l'image fait partie de l'expérience vendue. Maison Aria réalise des films promotionnels, des photos d'établissement, des contenus pour les réseaux sociaux et des aftermovies d'événements qui transmettent l'atmosphère du lieu."],
